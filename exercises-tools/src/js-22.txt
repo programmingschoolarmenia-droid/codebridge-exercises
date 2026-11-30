@@ -1,0 +1,768 @@
+# easy
+@ Առաջին նոր տարրը
+JS-ով ստեղծիր `p` (`createElement`), մեջը գրիր «Ես նոր եմ» և ավելացրու `body`-ին (`appendChild`)։
+html:
+<h1>Էջ</h1>
+end
+sol:
+let p = document.createElement("p");
+p.innerHTML = "Ես նոր եմ";
+document.querySelector("body").appendChild(p);
+end
+test:
+eq($$("p").length, 1);
+eq($("p").innerHTML, "Ես նոր եմ");
+end
+@ Վերնագիր
+Ստեղծիր `h2` և ավելացրու `#box`-ի մեջ։
+html:
+<div id="box"></div>
+end
+sol:
+let h = document.createElement("h2");
+h.innerHTML = "Ողջույն";
+document.querySelector("#box").appendChild(h);
+end
+test:
+ok($("#box h2"), "h2 չկա box-ում");
+end
+@ Ոճով տարր
+Ստեղծիր `div` 100×100, նարնջագույն, և ավելացրու էջին։
+html:
+<h1>Տուփ</h1>
+end
+sol:
+let d = document.createElement("div");
+d.style.width = "100px";
+d.style.height = "100px";
+d.style.backgroundColor = "orange";
+document.querySelector("body").appendChild(d);
+end
+test:
+eq($("div").style.backgroundColor, "orange");
+end
+@ Class-ով տարր
+Ստեղծիր `div` և `classList.add`-ով տուր `.card` class-ը։
+html:
+<style>.card { padding: 20px; border: 2px solid #3399ff; }</style>
+end
+sol:
+let d = document.createElement("div");
+d.classList.add("card");
+d.innerHTML = "Քարտ";
+document.querySelector("body").appendChild(d);
+end
+test:
+ok($(".card"), "card չկա");
+end
+@ Ցիկլով 5 տարր
+Ցիկլով ստեղծիր 5 `li` (`Կետ 1`...) և ավելացրու `ul`-ին։
+html:
+<ul></ul>
+end
+sol:
+let u = document.querySelector("ul");
+for (let i = 1; i <= 5; i++) {
+  let li = document.createElement("li");
+  li.innerHTML = `Կետ ${i}`;
+  u.appendChild(li);
+}
+end
+test:
+eq($$("li").length, 5);
+eq($$("li")[4].innerHTML, "Կետ 5");
+end
+@ Զանգվածից ցուցակ
+`animals` զանգվածից `forEach`-ով ստեղծիր `li`-ներ։
+html:
+<ul></ul>
+end
+sol:
+let animals = ["կատու", "շուն", "ձի"];
+let u = document.querySelector("ul");
+animals.forEach(function (a) {
+  let li = document.createElement("li");
+  li.innerHTML = a;
+  u.appendChild(li);
+});
+end
+test:
+eq($$("li").length, 3);
+eq($$("li")[2].innerHTML, "ձի");
+end
+@ Կոճակը ավելացնում է
+Կոճակ «Ավելացնել»։ Ամեն սեղմելիս նոր `p` «Նոր տող» է ավելանում `#list`-ին։
+html:
+<button>Ավելացնել</button>
+<div id="list"></div>
+end
+sol:
+document.querySelector("button").onclick = function () {
+  let p = document.createElement("p");
+  p.innerHTML = "Նոր տող";
+  document.querySelector("#list").appendChild(p);
+};
+end
+test:
+click("button");
+click("button");
+eq($$("#list p").length, 2);
+end
+@ Ինփութից li
+Ինփութ և կոճակ։ Սեղմելիս ինփութի տեքստով նոր `li` է ավելանում։
+html:
+<input>
+<button>Ավելացնել</button>
+<ul></ul>
+end
+sol:
+document.querySelector("button").onclick = function () {
+  let li = document.createElement("li");
+  li.innerHTML = document.querySelector("input").value;
+  document.querySelector("ul").appendChild(li);
+};
+end
+test:
+type("input", "Հաց");
+click("button");
+eq($("li").innerHTML, "Հաց");
+end
+@ Նկար JS-ով
+Ստեղծիր `img`, տուր `src` (`img.src = "cat.svg"`) և `width`, ավելացրու էջին։
+html:
+<h2>Նկար</h2>
+end
+sol:
+let i = document.createElement("img");
+i.src = "cat.svg";
+i.style.width = "150px";
+document.querySelector("body").appendChild(i);
+end
+test:
+ok($("img") && $("img").src.endsWith("cat.svg"), "նկար չկա");
+end
+@ Հղում JS-ով
+Ստեղծիր `a`, տուր `href` և տեքստ, ավելացրու էջին։
+html:
+<p>Հղում՝ </p>
+end
+sol:
+let a = document.createElement("a");
+a.href = "https://www.google.com";
+a.innerHTML = "Google";
+document.querySelector("p").appendChild(a);
+end
+test:
+eq($("p a").innerHTML, "Google");
+end
+@ Կոճակ JS-ով
+Ստեղծիր նոր կոճակ, որը սեղմելիս `alert`-ով գրում է «Ես նոր կոճակ եմ»։
+html:
+<div id="place"></div>
+end
+sol:
+let b = document.createElement("button");
+b.innerHTML = "Սեղմիր";
+b.onclick = function () {
+  alert("Ես նոր կոճակ եմ");
+};
+document.querySelector("#place").appendChild(b);
+end
+test:
+click("#place button");
+eq(alerts[0], "Ես նոր կոճակ եմ");
+end
+@ Աստղերի տող
+Ցիկլով ստեղծիր 10 `span` «⭐»-ով։
+html:
+<div id="stars"></div>
+end
+sol:
+let s = document.querySelector("#stars");
+for (let i = 0; i < 10; i++) {
+  let x = document.createElement("span");
+  x.innerHTML = "⭐";
+  s.appendChild(x);
+}
+end
+test:
+eq($$("#stars span").length, 10);
+end
+@ Տարր տարրի մեջ
+Ստեղծիր `div.card`, նրա մեջ `h3` և `p`, հետո քարտը ավելացրու էջին։
+html:
+<style>.card { padding: 16px; border: 1px solid gray; }</style>
+end
+sol:
+let c = document.createElement("div");
+c.classList.add("card");
+let h = document.createElement("h3");
+h.innerHTML = "Կատու";
+let p = document.createElement("p");
+p.innerHTML = "Սիրում է կաթ";
+c.appendChild(h);
+c.appendChild(p);
+document.querySelector("body").appendChild(c);
+end
+test:
+eq($(".card h3").innerHTML, "Կատու");
+eq($(".card p").innerHTML, "Սիրում է կաթ");
+end
+@ Գունավոր քառակուսիներ
+`colors` զանգվածի ամեն գույնի համար ստեղծիր 60×60 `div`՝ այդ գույնով, `inline-block`։
+html:
+<div id="palette"></div>
+end
+sol:
+let colors = ["red", "gold", "green", "blue"];
+colors.forEach(function (c) {
+  let d = document.createElement("div");
+  d.style.display = "inline-block";
+  d.style.width = "60px";
+  d.style.height = "60px";
+  d.style.backgroundColor = c;
+  document.querySelector("#palette").appendChild(d);
+});
+end
+test:
+eq($$("#palette div").length, 4);
+eq($$("#palette div")[3].style.backgroundColor, "blue");
+end
+@ Աղյուսակի տող
+Ստեղծիր `tr`, նրա մեջ 2 `td` (անուն, տարիք) և ավելացրու `table`-ին։
+html:
+<table border="1"></table>
+end
+sol:
+let tr = document.createElement("tr");
+let a = document.createElement("td");
+a.innerHTML = "Անի";
+let b = document.createElement("td");
+b.innerHTML = "10";
+tr.appendChild(a);
+tr.appendChild(b);
+document.querySelector("table").appendChild(tr);
+end
+test:
+eq($$("td").length, 2);
+eq($$("td")[1].innerHTML, "10");
+end
+@ Դատարկ չէ
+Ինփութից `li` ավելացրու միայն այն դեպքում, երբ տեքստը դատարկ չէ։ Ավելացնելուց հետո ինփութը մաքրիր։
+html:
+<input>
+<button>Ավելացնել</button>
+<ul></ul>
+end
+sol:
+document.querySelector("button").onclick = function () {
+  let i = document.querySelector("input");
+  if (i.value.length > 0) {
+    let li = document.createElement("li");
+    li.innerHTML = i.value;
+    document.querySelector("ul").appendChild(li);
+    i.value = "";
+  }
+};
+end
+test:
+click("button");
+eq($$("li").length, 0);
+type("input", "Գիրք");
+click("button");
+eq($$("li").length, 1);
+eq($("input").value, "");
+end
+@ Սեղմվող li
+Ամեն նոր `li` ունի `click` իրադարձություն, որը միացնում/անջատում է `.done` class-ը։
+html:
+<style>.done { text-decoration: line-through; }</style>
+<input>
+<button>Ավելացնել</button>
+<ul></ul>
+end
+sol:
+document.querySelector("button").onclick = function () {
+  let li = document.createElement("li");
+  li.innerHTML = document.querySelector("input").value;
+  li.addEventListener("click", function () {
+    li.classList.toggle("done");
+  });
+  document.querySelector("ul").appendChild(li);
+};
+end
+test:
+type("input", "Դաս");
+click("button");
+click("li");
+ok($("li").classList.contains("done"), "չգծվեց");
+end
+@ Ջնջելու կոճակով
+Ամեն նոր `li`-ի մեջ ավելացրու «✕» կոճակ։ Սեղմելիս թաքցրու այդ `li`-ն (`display = "none"`)։
+html:
+<input>
+<button id="add">Ավելացնել</button>
+<ul></ul>
+end
+sol:
+document.querySelector("#add").onclick = function () {
+  let li = document.createElement("li");
+  li.innerHTML = document.querySelector("input").value + " ";
+  let x = document.createElement("button");
+  x.innerHTML = "✕";
+  x.onclick = function () {
+    li.style.display = "none";
+  };
+  li.appendChild(x);
+  document.querySelector("ul").appendChild(li);
+};
+end
+test:
+type("input", "Ա");
+click("#add");
+type("input", "Բ");
+click("#add");
+click($$("li button")[0]);
+eq($$("li")[0].style.display, "none");
+eq($$("li")[1].style.display, "");
+end
+@ Օբյեկտներից քարտեր
+`pets` օբյեկտների զանգվածից (`name`, `age`) ստեղծիր քարտեր `createElement`-ով։
+html:
+<div id="pets"></div>
+end
+sol:
+let pets = [{ name: "Փիսո", age: 3 }, { name: "Ռեքս", age: 5 }];
+pets.forEach(function (p) {
+  let d = document.createElement("div");
+  let h = document.createElement("h3");
+  h.innerHTML = p.name;
+  let a = document.createElement("p");
+  a.innerHTML = `${p.age} տարեկան`;
+  d.appendChild(h);
+  d.appendChild(a);
+  document.querySelector("#pets").appendChild(d);
+});
+end
+test:
+eq($$("#pets h3").length, 2);
+eq($$("#pets p")[1].innerHTML, "5 տարեկան");
+end
+@ Պատահական շրջաններ
+Կոճակը ստեղծում է նոր շրջան (40×40, կլոր) պատահական գույնով `colors` զանգվածից։
+html:
+<button>Շրջան</button>
+<div id="area"></div>
+end
+sol:
+let colors = ["red", "gold", "green", "blue", "purple"];
+document.querySelector("button").onclick = function () {
+  let d = document.createElement("div");
+  d.style.display = "inline-block";
+  d.style.width = "40px";
+  d.style.height = "40px";
+  d.style.borderRadius = "20px";
+  d.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+  document.querySelector("#area").appendChild(d);
+};
+end
+test:
+click("button");
+click("button");
+click("button");
+eq($$("#area div").length, 3);
+ok(["red", "gold", "green", "blue", "purple"].includes($("#area div").style.backgroundColor), "սխալ գույն");
+end
+@ Բազմապատկման աղյուսակ
+Հարցրու թիվ։ `createElement`-ով ստեղծիր 10 `li` աղյուսակով։
+html:
+<ul></ul>
+end
+inputs: 6
+sol:
+let n = Number(prompt("?"));
+for (let i = 1; i <= 10; i++) {
+  let li = document.createElement("li");
+  li.innerHTML = `${n} × ${i} = ${n * i}`;
+  document.querySelector("ul").appendChild(li);
+}
+end
+test:
+eq($$("li").length, 10);
+eq($$("li")[2].innerHTML, "6 × 3 = 18");
+end
+@ Հաշվիր տարրերը
+Կոճակով ավելացրու `li`-ներ։ Ամեն ավելացնելուց հետո `#count`-ում գրիր `li`-ների քանակը՝ `querySelectorAll`-ով։
+html:
+<button>Ավելացնել</button>
+<ul></ul>
+<p id="count">0</p>
+end
+sol:
+document.querySelector("button").onclick = function () {
+  let li = document.createElement("li");
+  li.innerHTML = "Նոր";
+  document.querySelector("ul").appendChild(li);
+  document.querySelector("#count").innerHTML = document.querySelectorAll("li").length;
+};
+end
+test:
+click("button");
+click("button");
+eq($("#count").innerHTML, "2");
+end
+@ Ցանց 3×3
+2 ցիկլով ստեղծիր 9 վանդակ (50×50, եզրագծով)։ Ամեն 3-ից հետո ավելացրու `br`։
+html:
+<div id="grid"></div>
+end
+sol:
+let g = document.querySelector("#grid");
+for (let i = 0; i < 3; i++) {
+  for (let j = 0; j < 3; j++) {
+    let c = document.createElement("div");
+    c.style.display = "inline-block";
+    c.style.width = "50px";
+    c.style.height = "50px";
+    c.style.border = "1px solid black";
+    g.appendChild(c);
+  }
+  g.appendChild(document.createElement("br"));
+}
+end
+test:
+eq($$("#grid div").length, 9);
+eq($$("#grid br").length, 3);
+end
+# medium
+@ Անելիքների ցուցակ
+Ինփութ, կոճակ։ Ամեն անելիք նոր `li` է՝ տեքստով, «✓» և «✕» կոճակներով։ «✓»-ը գծում է, «✕»-ը թաքցնում է։ Ցույց տուր չկատարված անելիքների քանակը։
+html:
+<style>.done { text-decoration: line-through; color: gray; }</style>
+<input>
+<button id="add">Ավելացնել</button>
+<ul></ul>
+<p>Մնաց՝ <span id="left">0</span></p>
+end
+sol:
+let left = 0;
+function update(n) {
+  left += n;
+  document.querySelector("#left").innerHTML = left;
+}
+document.querySelector("#add").onclick = function () {
+  let text = document.querySelector("input").value;
+  if (text.length === 0) {
+    return;
+  }
+  let li = document.createElement("li");
+  let span = document.createElement("span");
+  span.innerHTML = text + " ";
+  let ok = document.createElement("button");
+  ok.innerHTML = "✓";
+  let del = document.createElement("button");
+  del.innerHTML = "✕";
+  ok.onclick = function () {
+    if (!span.classList.contains("done")) {
+      span.classList.add("done");
+      update(-1);
+    }
+  };
+  del.onclick = function () {
+    if (!span.classList.contains("done")) {
+      update(-1);
+    }
+    li.style.display = "none";
+  };
+  li.appendChild(span);
+  li.appendChild(ok);
+  li.appendChild(del);
+  document.querySelector("ul").appendChild(li);
+  document.querySelector("input").value = "";
+  update(1);
+};
+end
+test:
+type("input", "Ա");
+click("#add");
+type("input", "Բ");
+click("#add");
+type("input", "Գ");
+click("#add");
+eq($("#left").innerHTML, "3");
+click($$("li")[0].children[1]);
+click($$("li")[0].children[1]);
+eq($("#left").innerHTML, "2");
+click($$("li")[1].children[2]);
+eq($("#left").innerHTML, "1");
+eq($$("li")[1].style.display, "none");
+end
+@ Խանութի քարտեր
+`products` (`name`, `price`, `img`) զանգվածից ստեղծիր քարտեր՝ նկար, անուն, գին և «Գնել» կոճակ։ «Գնել»-ը ավելացնում է գինը `#total`-ին։
+html:
+<div id="shop"></div>
+<h3>Զամբյուղ՝ <span id="total">0</span></h3>
+end
+sol:
+let products = [
+  { name: "Գնդակ", price: 3000, img: "ball.svg" },
+  { name: "Ռոբոտ", price: 9000, img: "robot.svg" }
+];
+let total = 0;
+products.forEach(function (p) {
+  let card = document.createElement("div");
+  let i = document.createElement("img");
+  i.src = p.img;
+  i.style.width = "80px";
+  let h = document.createElement("h3");
+  h.innerHTML = p.name;
+  let pr = document.createElement("p");
+  pr.innerHTML = `${p.price} դրամ`;
+  let b = document.createElement("button");
+  b.innerHTML = "Գնել";
+  b.onclick = function () {
+    total += p.price;
+    document.querySelector("#total").innerHTML = total;
+  };
+  card.appendChild(i);
+  card.appendChild(h);
+  card.appendChild(pr);
+  card.appendChild(b);
+  document.querySelector("#shop").appendChild(card);
+});
+end
+test:
+eq($$("#shop h3").length, 2);
+click($$("#shop button")[1]);
+click($$("#shop button")[0]);
+eq($("#total").innerHTML, "12000");
+end
+@ Չատ
+Ինփութ, «Ուղարկել»։ Ամեն հաղորդագրություն նոր `div` է՝ «Ես: տեքստ»։ Ամեն երկրորդ հաղորդագրությանը ավելացրու պատասխան «Ռոբոտ: Լավ է»։
+html:
+<div id="chat"></div>
+<input>
+<button>Ուղարկել</button>
+end
+sol:
+let count = 0;
+function addMsg(text) {
+  let d = document.createElement("div");
+  d.innerHTML = text;
+  document.querySelector("#chat").appendChild(d);
+}
+document.querySelector("button").onclick = function () {
+  let i = document.querySelector("input");
+  addMsg(`Ես: ${i.value}`);
+  i.value = "";
+  count++;
+  if (count % 2 === 0) {
+    addMsg("Ռոբոտ: Լավ է");
+  }
+};
+end
+test:
+type("input", "Բարև");
+click("button");
+type("input", "Ինչ կա");
+click("button");
+eq($$("#chat div").length, 3);
+eq($$("#chat div")[2].innerHTML, "Ռոբոտ: Լավ է");
+end
+@ Պատկերասրահ ընտրությամբ
+`pics` զանգվածից ստեղծիր փոքր նկարներ։ Փոքրին սեղմելիս մեծ `#main` նկարը դառնում է նույնը։
+html:
+<img id="main" src="cat.svg" alt="մեծ" style="width: 200px;">
+<div id="thumbs"></div>
+end
+sol:
+let pics = ["cat.svg", "dog.svg", "fish.svg"];
+pics.forEach(function (p) {
+  let i = document.createElement("img");
+  i.src = p;
+  i.style.width = "60px";
+  i.onclick = function () {
+    document.querySelector("#main").src = p;
+  };
+  document.querySelector("#thumbs").appendChild(i);
+});
+end
+test:
+eq($$("#thumbs img").length, 3);
+click($$("#thumbs img")[2]);
+ok($("#main").src.endsWith("fish.svg"), "մեծը չփոխվեց");
+end
+@ Գնահատականների աղյուսակ
+Ինփութներ՝ անուն և գնահատական, կոճակ։ Ամեն ավելացնելիս `table`-ում նոր `tr` է։ 9 և ավելի գնահատականի տողը կանաչ է։
+html:
+<input id="name">
+<input id="grade">
+<button>Ավելացնել</button>
+<table border="1"></table>
+end
+sol:
+document.querySelector("button").onclick = function () {
+  let tr = document.createElement("tr");
+  let a = document.createElement("td");
+  a.innerHTML = document.querySelector("#name").value;
+  let b = document.createElement("td");
+  let g = Number(document.querySelector("#grade").value);
+  b.innerHTML = g;
+  if (g >= 9) {
+    tr.style.backgroundColor = "lightgreen";
+  }
+  tr.appendChild(a);
+  tr.appendChild(b);
+  document.querySelector("table").appendChild(tr);
+};
+end
+test:
+type("#name", "Անի");
+type("#grade", "10");
+click("button");
+type("#name", "Լևոն");
+type("#grade", "6");
+click("button");
+eq($$("tr").length, 2);
+eq($$("tr")[0].style.backgroundColor, "lightgreen");
+eq($$("tr")[1].style.backgroundColor, "");
+end
+@ Պիքսել նկարիչ
+Ստեղծիր 8×8 ցանց `createElement`-ով։ Վանդակին սեղմելիս այն դառնում է ընտրված գույնը։ Գույնը ընտրվում է 3 կոճակով։
+html:
+<button class="pick">black</button><button class="pick">red</button><button class="pick">blue</button>
+<div id="grid"></div>
+end
+sol:
+let color = "black";
+document.querySelectorAll(".pick").forEach(function (b) {
+  b.onclick = function () {
+    color = b.innerHTML;
+  };
+});
+let g = document.querySelector("#grid");
+for (let i = 0; i < 8; i++) {
+  for (let j = 0; j < 8; j++) {
+    let c = document.createElement("div");
+    c.classList.add("cell");
+    c.style.display = "inline-block";
+    c.style.width = "24px";
+    c.style.height = "24px";
+    c.style.border = "1px solid lightgray";
+    c.onclick = function () {
+      c.style.backgroundColor = color;
+    };
+    g.appendChild(c);
+  }
+  g.appendChild(document.createElement("br"));
+}
+end
+test:
+eq($$(".cell").length, 64);
+click($$(".pick")[1]);
+click($$(".cell")[10]);
+eq($$(".cell")[10].style.backgroundColor, "red");
+end
+# extra
+@ Քանի՞ տարր կլինի [kind:Գուշակիր արդյունքը]
+Առանց աշխատեցնելու ասա՝ քանի `li` կլինի և ինչ կտպի։
+code:
+let u = document.querySelector("ul");
+for (let i = 0; i < 3; i++) {
+  let li = document.createElement("li");
+  li.innerHTML = i * 2;
+  if (i !== 1) {
+    u.appendChild(li);
+  }
+}
+console.log(document.querySelectorAll("li").length);
+console.log(u.innerHTML);
+end
+html:
+<ul></ul>
+end
+test:
+eq(logs[0], "2");
+eq(logs[1], "<li>0</li><li>4</li>");
+end
+@ Անտեսանելի տարր [kind:Գտիր սխալը]
+Կոճակը պետք է ավելացնի նոր `li`։ Գտիր 4 սխալը։
+code:
+document.querySelector("button").onclick = function () {
+  let li = document.createElement(li);
+  li.innerHtml = "Նոր";
+  document.querySelector("ul").appendchild();
+};
+end
+html:
+<button>Ավելացնել</button>
+<ul></ul>
+end
+sol:
+document.querySelector("button").onclick = function () {
+  let li = document.createElement("li");
+  li.innerHTML = "Նոր";
+  document.querySelector("ul").appendChild(li);
+};
+end
+test:
+click("button");
+eq($("li").innerHTML, "Նոր");
+end
+@ Փուչիկներ [kind:Մինի խաղ]
+Կոճակը ստեղծում է 5 փուչիկ (🎈) պատահական դիրքով։ Փուչիկին սեղմելիս այն թաքնվում է, միավորը ավելանում է։
+html:
+<button id="start">Սկսել</button>
+<h3>Միավոր՝ <span id="score">0</span></h3>
+<div id="sky" style="position: relative; height: 300px;"></div>
+end
+sol:
+let score = 0;
+document.querySelector("#start").onclick = function () {
+  for (let i = 0; i < 5; i++) {
+    let b = document.createElement("span");
+    b.innerHTML = "🎈";
+    b.classList.add("balloon");
+    b.style.position = "absolute";
+    b.style.fontSize = "30px";
+    b.style.left = Math.floor(Math.random() * 300) + "px";
+    b.style.top = Math.floor(Math.random() * 250) + "px";
+    b.onclick = function () {
+      b.style.display = "none";
+      score++;
+      document.querySelector("#score").innerHTML = score;
+    };
+    document.querySelector("#sky").appendChild(b);
+  }
+};
+end
+test:
+click("#start");
+eq($$(".balloon").length, 5);
+click($$(".balloon")[0]);
+click($$(".balloon")[3]);
+eq($("#score").innerHTML, "2");
+end
+@ Արագ ցուցակ [kind:Արագության մրցույթ] [min:5]
+Ո՞վ կգրի ամենաարագը։ `days` զանգվածից (շաբաթվա 7 օրը) ստեղծիր `ol` ցուցակ։ Շաբաթ և կիրակի օրերը կարմիր են։
+html:
+<ol></ol>
+end
+sol:
+let days = ["երկուշաբթի", "երեքշաբթի", "չորեքշաբթի", "հինգշաբթի", "ուրբաթ", "շաբաթ", "կիրակի"];
+days.forEach(function (d, i) {
+  let li = document.createElement("li");
+  li.innerHTML = d;
+  if (i >= 5) {
+    li.style.color = "red";
+  }
+  document.querySelector("ol").appendChild(li);
+});
+end
+test:
+eq($$("li").length, 7);
+eq($$("li")[6].style.color, "red");
+eq($$("li")[0].style.color, "");
+end
+@ Իմ գեներատորը [kind:Ազատ թեմա]
+Ստեղծիր էջ, որը ամբողջությամբ կառուցվում է JS-ով զանգվածից՝ քարտեր, կոճակներ, նկարներ։ Ավելացրու ձև, որով կարելի է ավելացնել նոր քարտ։

@@ -1,0 +1,387 @@
+# easy
+@ Ողջույն էջում
+`document.write`-ով գրիր «Բարի գալուստ իմ կայք»։
+> => Բարի գալուստ իմ կայք
+sol:
+document.write("Բարի գալուստ իմ կայք");
+end
+@ Երեք տող br-ով
+Էջում գրիր 3 տող՝ «Կարմիր», «Դեղին», «Կանաչ» (`<br>`-ով)։
+> => Կարմիր | Դեղին | Կանաչ
+sol:
+document.write("Կարմիր<br>");
+document.write("Դեղին<br>");
+document.write("Կանաչ");
+end
+@ Հաստ տեքստ էջում
+`document.write("<strong>...</strong>")`-ով գրիր հաստ «Կարևոր է»։
+> => <strong>Կարևոր է</strong>
+sol:
+document.write("<strong>Կարևոր է</strong>");
+end
+@ Հարցրու կենդանին
+Հարցրու սիրելի կենդանին և `alert`-ով ասա «Ես էլ եմ սիրում ...»։
+> կատու => Ես էլ եմ սիրում կատու
+sol:
+let animal = prompt("Սիրելի կենդանին");
+alert("Ես էլ եմ սիրում " + animal);
+end
+@ Հարցրու և էջում գրիր
+Հարցրու ընկերոջ անունը և էջում գրիր «Իմ ընկերը ... է»։
+> Դավիթ => Իմ ընկերը Դավիթ է
+sol:
+let friend = prompt("Ընկերոջ անունը");
+document.write("Իմ ընկերը " + friend + " է");
+end
+@ Թիվ + 100
+Հարցրու թիվ և ցույց տուր այն 100-ով մեծ (`Number`)։
+> 25 => 125
+> 0 => 100
+sol:
+let n = Number(prompt("Թիվ"));
+alert(n + 100);
+end
+@ Եռապատկիր
+Հարցրու թիվ և ցույց տուր եռապատիկը։
+> 7 => 21
+sol:
+let n = Number(prompt("Թիվ"));
+alert(n * 3);
+end
+@ Առանց Number-ի
+Հարցրու 2 թիվ և ցույց տուր գումարը առանց `Number`-ի։ Ի՞նչ կլինի։
+> 2 | 3 => 23
+sol:
+let a = prompt("a");
+let b = prompt("b");
+alert(a + b);
+end
+@ Տարբերություն
+Հարցրու 2 թիվ և ցույց տուր տարբերությունը։
+> 50 | 18 => 32
+sol:
+let a = Number(prompt("a"));
+let b = Number(prompt("b"));
+alert(a - b);
+end
+@ Մեծ է 10-ից
+Հարցրու թիվ և ցույց տուր՝ `n > 10`։
+> 15 => true
+> 3 => false
+sol:
+let n = Number(prompt("Թիվ"));
+alert(n > 10);
+end
+@ Փոքր կամ հավասար
+Հարցրու տարիք և ցույց տուր՝ `age <= 12`։
+> 12 => true
+> 13 => false
+sol:
+let age = Number(prompt("Տարիք"));
+alert(age <= 12);
+end
+@ Նույն բառն է
+Հարցրու բառ և ցույց տուր՝ այն հավասար է «բարև»-ին (`==`)։
+> բարև => true
+> ողջույն => false
+sol:
+let w = prompt("Բառ");
+alert(w == "բարև");
+end
+@ Հավասար չէ
+Հարցրու գույն և ցույց տուր՝ այն հավասար չէ «սև»-ին (`!=`)։
+> սպիտակ => true
+> սև => false
+sol:
+let c = prompt("Գույն");
+alert(c != "սև");
+end
+@ += միավորներ
+`let points = 10`։ `+=`-ով ավելացրու 15 և ցույց տուր։
+> => 25
+sol:
+let points = 10;
+points += 15;
+alert(points);
+end
+@ ++ քայլ
+`let steps = 0`։ 3 անգամ `steps++` և ցույց տուր։
+> => 3
+sol:
+let steps = 0;
+steps++;
+steps++;
+steps++;
+alert(steps);
+end
+@ -- կյանք
+`let lives = 5`։ 2 անգամ `lives--` և էջում գրիր «Մնաց 3 կյանք»։
+> => Մնաց 3 կյանք
+sol:
+let lives = 5;
+lives--;
+lives--;
+document.write("Մնաց " + lives + " կյանք");
+end
+@ *= աճ
+`let bacteria = 1`։ 4 անգամ `*= 2` և ցույց տուր։
+> => 16
+sol:
+let bacteria = 1;
+bacteria *= 2;
+bacteria *= 2;
+bacteria *= 2;
+bacteria *= 2;
+alert(bacteria);
+end
+@ Տեքստը += -ով
+`let text = "Ես"`։ `+=`-ով ավելացրու « սիրում եմ» և « JS»։
+> => Ես սիրում եմ JS
+sol:
+let text = "Ես";
+text += " սիրում եմ";
+text += " JS";
+alert(text);
+end
+@ Մնացորդը հարցնելով
+Հարցրու թիվ և ցույց տուր 3-ի բաժանելու մնացորդը։
+> 10 => 1
+> 9 => 0
+sol:
+let n = Number(prompt("Թիվ"));
+alert(n % 3);
+end
+@ Սենյակի մակերես հարցնելով
+Հարցրու սենյակի երկարությունն ու լայնությունը և էջում գրիր մակերեսը։
+> 5 | 4 => Մակերեսը՝ 20
+sol:
+let a = Number(prompt("Երկարություն"));
+let b = Number(prompt("Լայնություն"));
+document.write("Մակերեսը՝ " + (a * b));
+end
+@ Ամիսներ տարիներից
+Հարցրու տարիքը և ցույց տուր՝ քանի ամիս ես ապրել։
+> 10 => 120
+sol:
+let age = Number(prompt("Տարիք"));
+alert(age * 12);
+end
+@ Ծննդյան տարին
+Հարցրու տարիքը և ցույց տուր ծննդյան տարին (`2026 - age`)։
+> 11 => 2015
+sol:
+let age = Number(prompt("Տարիք"));
+alert(2026 - age);
+end
+@ Տեքստ մեծ տառերով էջում
+Հարցրու անուն և էջում գրիր `<h1>`-ով։
+> Լիլիթ => <h1>Լիլիթ</h1>
+sol:
+let name = prompt("Անուն");
+document.write("<h1>" + name + "</h1>");
+end
+@ Մեծ է թե հավասար
+Հարցրու 2 թիվ և ցույց տուր՝ առաջինը `>=` երկրորդից։
+> 5 | 5 => true
+> 4 | 9 => false
+sol:
+let a = Number(prompt("a"));
+let b = Number(prompt("b"));
+alert(a >= b);
+end
+@ Փողի հաշիվ
+Հարցրու, քանի դրամ ունես և քանի դրամ ծախսեցիր։ Ցույց տուր, ինչքան մնաց։
+> 5000 | 1800 => 3200
+sol:
+let money = Number(prompt("Ունեմ"));
+let spent = Number(prompt("Ծախսեցի"));
+alert(money - spent);
+end
+@ Լրացրու prompt-ը [kind:Լրացրու բացերը]
+Լրացրու, որ ծրագիրը հարցնի թիվ և ցույց տա կրկնապատիկը։
+code:
+let n = ___(prompt("Թիվ"));
+___(n ___ 2);
+end
+> 8 => 16
+sol:
+let n = Number(prompt("Թիվ"));
+alert(n * 2);
+end
+@ Լրացրու document.write-ը [kind:Լրացրու բացերը]
+Լրացրու, որ էջում երևա «Բարև, Աննա» և նոր տողից «Ողջույն»։
+code:
+let name = ___("Անուն");
+document.___("Բարև, " + name + "___");
+document.write("Ողջույն");
+end
+> Աննա => Բարև, Աննա | Ողջույն
+sol:
+let name = prompt("Անուն");
+document.write("Բարև, " + name + "<br>");
+document.write("Ողջույն");
+end
+@ Հաշվիր գնդակները
+`let balls = 20`։ Ընկերդ վերցրեց 5 (`-=`), հետո բերեց 8 (`+=`)։ Ցույց տուր։
+> => 23
+sol:
+let balls = 20;
+balls -= 5;
+balls += 8;
+alert(balls);
+end
+@ Կես
+Հարցրու թիվ և ցույց տուր կեսը (`/= 2`)։
+> 9 => 4.5
+sol:
+let n = Number(prompt("Թիվ"));
+n /= 2;
+alert(n);
+end
+@ Հավասար են թե ոչ
+Հարցրու 2 բառ և ցույց տուր՝ դրանք հավասար են։
+> կատու | կատու => true
+> կատու | շուն => false
+sol:
+let a = prompt("1");
+let b = prompt("2");
+alert(a == b);
+end
+# medium
+@ Հյուրանոցի հաշիվ
+Հարցրու գիշերների քանակը։ Գիշերը 15000 դրամ է, իսկ նախաճաշը՝ 2000 ամեն օր։ Էջում գրիր ընդհանուր գինը։
+> 3 => Ընդհանուրը՝ 51000 դրամ
+sol:
+let nights = Number(prompt("Գիշերներ"));
+document.write("Ընդհանուրը՝ " + (nights * 15000 + nights * 2000) + " դրամ");
+end
+@ Ռոբոտի քայլեր
+`let x = 0`։ Ռոբոտը գնաց 5 քայլ աջ (`+=`), 2 ձախ (`-=`), հետո կրկնապատկեց (`*=`)։ Էջում գրիր ամեն քայլից հետո։
+> => 5 | 3 | 6
+sol:
+let x = 0;
+x += 5;
+document.write(x + "<br>");
+x -= 2;
+document.write(x + "<br>");
+x *= 2;
+document.write(x);
+end
+@ Ժամ և րոպե րոպեներից
+Հարցրու րոպեների քանակը։ Ցույց տուր, քանի լրիվ ժամ է (`(m - m % 60) / 60`) և քանի րոպե է մնում։
+> 135 => 2 | 15
+sol:
+let m = Number(prompt("Րոպե"));
+alert((m - m % 60) / 60);
+alert(m % 60);
+end
+@ Պայուսակի քաշը
+Հարցրու 3 իրի քաշը (կգ)։ Էջում գրիր ընդհանուր քաշը և ցույց տուր՝ այն 5 կգ-ից ծանր է։
+> 2 | 1.5 | 2 => 5.5 | true
+sol:
+let a = Number(prompt("1"));
+let b = Number(prompt("2"));
+let c = Number(prompt("3"));
+let total = a + b + c;
+document.write(total + "<br>");
+document.write(total > 5);
+end
+@ Փաստաթղթի վերնագիր
+Հարցրու վերնագիր և տեքստ։ Էջում գրիր վերնագիրը `<h2>`-ով, իսկ տեքստը՝ `<p>`-ով։
+> Իմ օրը | Այսօր լավ էր => <h2>Իմ օրը</h2> | <p>Այսօր լավ էր</p>
+sol:
+let t = prompt("Վերնագիր");
+let p = prompt("Տեքստ");
+document.write("<h2>" + t + "</h2><br>");
+document.write("<p>" + p + "</p>");
+end
+@ Ջերմաստիճանի փոխարկիչ
+Հարցրու ջերմաստիճանը Ցելսիուսով և ցույց տուր Ֆարենհայթով (`c * 9 / 5 + 32`)։
+> 100 => 212
+> 0 => 32
+sol:
+let c = Number(prompt("°C"));
+alert(c * 9 / 5 + 32);
+end
+@ Խաղի մրցանակ
+`let coins = 0`։ Հարցրու, քանի աստղ հավաքեցիր։ Ամեն աստղ = 10 մետաղադրամ (`+=`)։ Հետո խանութում ծախսեցիր 25 (`-=`)։ Ցույց տուր։
+> 7 => 45
+sol:
+let coins = 0;
+let stars = Number(prompt("Աստղեր"));
+coins += stars * 10;
+coins -= 25;
+alert(coins);
+end
+@ Ո՞վ է ավելի մեծ
+Հարցրու քո և ընկերոջ տարիքը։ Էջում գրիր տարբերությունը և `>`-ով համեմատման արդյունքը։
+> 12 | 10 => 2 | true
+sol:
+let me = Number(prompt("Իմ տարիքը"));
+let f = Number(prompt("Ընկերոջ"));
+document.write((me - f) + "<br>");
+document.write(me > f);
+end
+@ Տորթի կտորներ
+Հարցրու մարդկանց քանակը։ Տորթն ունի 12 կտոր։ Ցույց տուր, ամեն մեկը քանի լրիվ կտոր կստանա և քանի կմնա։
+> 5 => 2 | 2
+sol:
+let people = Number(prompt("Մարդիկ"));
+alert((12 - 12 % people) / people);
+alert(12 % people);
+end
+@ Վազքի արագություն
+Հարցրու վազած մետրերը և վայրկյանները։ Ցույց տուր արագությունը մ/վրկ։
+> 100 | 20 => 5
+sol:
+let m = Number(prompt("Մետր"));
+let s = Number(prompt("Վայրկյան"));
+alert(m / s);
+end
+# extra
+@ Ի՞նչ կլինի էջում [kind:Գուշակիր արդյունքը]
+Առանց աշխատեցնելու գրիր, ինչ կերևա էջում։
+code:
+let a = 5;
+a += 3;
+a *= 2;
+document.write(a + "<br>");
+document.write(a > 15);
+document.write("<br>" + "a" + a);
+end
+@ Prompt-ի սխալներ [kind:Գտիր սխալը]
+Կոդը պետք է հարցնի 2 թիվ և էջում գրի գումարը։ Գտիր 4 սխալը։
+code:
+let a = prompt("a");
+let b = Number(promt("b"));
+document.writ(a + b);
+document.write("Վերջ")
+end
+sol:
+let a = Number(prompt("a"));
+let b = Number(prompt("b"));
+document.write(a + b + "<br>");
+document.write("Վերջ");
+end
+> 4 | 6 => 10 | Վերջ
+@ Ես մտածում եմ [kind:Մինի խաղ]
+Ընկերոջդ խնդրիր մտածել թիվ։ Հարցրու՝ «Գումարիր 5, ինչ ստացվեց?», հետո «Բազմապատկիր 2-ով, ինչ ստացվեց?»։ Ծրագիրը գուշակում է սկզբնական թիվը (`b / 2 - 5`)։
+> 12 | 24 => Քո թիվը 7 էր
+sol:
+let a = Number(prompt("Գումարիր 5"));
+let b = Number(prompt("Բազմապատկիր 2-ով"));
+alert("Քո թիվը " + (b / 2 - 5) + " էր");
+end
+@ Հաշվիչ 3 րոպեում [kind:Արագության մրցույթ] [min:3]
+Ո՞վ ամենաարագը կգրի։ Հարցրու 2 թիվ և էջում գրիր 4 տող՝ գումար, տարբերություն, արտադրյալ, մնացորդ։
+> 17 | 5 => 22 | 12 | 85 | 2
+sol:
+let a = Number(prompt("a"));
+let b = Number(prompt("b"));
+document.write(a + b + "<br>");
+document.write(a - b + "<br>");
+document.write(a * b + "<br>");
+document.write(a % b);
+end
+@ Իմ հարցաշարը [kind:Ազատ թեմա]
+Ստեղծիր հարցաշար 5 հարցով (`prompt`) քո ընկերոջ մասին, և պատասխաններից էջում հավաքիր գեղեցիկ պատմություն։

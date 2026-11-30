@@ -1,0 +1,197 @@
+# easy
+@ Իմ առաջին նախագիծը
+Տերմինալում գրիր `npm create vite@latest my-app`, ընտրիր React և JavaScript։ Հետո `cd my-app`, `npm install`, `npm run dev` և բացիր հղումը։
+sol:
+export default function App() {
+  return <h1>Vite + React</h1>;
+}
+end
+test:
+eq(text("h1"), "Vite + React");
+end
+@ Մաքրիր նախագիծը
+Ջնջիր `App.css`-ի և `index.css`-ի պարունակությունը, `assets/react.svg`-ն։ `App`-ը թող վերադարձնի միայն `<h1>Բարև, React</h1>`։
+sol:
+export default function App() {
+  return <h1>Բարև, React</h1>;
+}
+end
+test:
+eq(text("h1"), "Բարև, React");
+eq($$("#root *").length, 1);
+end
+@ Որտե՞ղ է App-ը [kind:Հարց]
+Բաց `main.jsx`-ը։ Գտիր տողը, որը `App`-ը դնում է էջի վրա։ Ո՞ր `id`-ով div-ի մեջ է այն հայտնվում (նայիր `index.html`-ում)։
+@ Ի՞նչ է npm-ը [kind:Հարց]
+Ի՞նչ է անում `npm install`-ը և ինչո՞ւ է `node_modules` պանակը այդքան մեծ։ Ո՞ր ֆայլում է գրված, թե ինչ փաթեթներ են պետք նախագծին։
+@ Տեքստ փոխիր
+`App`-ում գրիր քո անունը `h1`-ում և ներքևը `p` «Ես սովորում եմ React»։ Պահպանիր (Ctrl+S) և տես, թե ինչպես է էջն ինքն իրեն թարմանում։
+sol:
+export default function App() {
+  return (
+    <div>
+      <h1>Աննա</h1>
+      <p>Ես սովորում եմ React</p>
+    </div>
+  );
+}
+end
+test:
+eq(text("p"), "Ես սովորում եմ React");
+end
+@ Կարմիր կոճակ
+Ստեղծիր կոճակ «Սեղմիր ինձ»։ `App.css`-ում `.red` class-ով դարձրու այն կարմիր, սպիտակ տեքստով։ Մի մոռացիր `className`։
+css:
+.red { background: red; color: white; border: none; padding: 10px 20px; border-radius: 8px; font-size: 18px; }
+end
+sol:
+import "./App.css";
+
+export default function App() {
+  return <button className="red">Սեղմիր ինձ</button>;
+}
+end
+test:
+eq(getComputedStyle($("button")).backgroundColor, "rgb(255, 0, 0)");
+end
+@ Փոփոխական h1-ում
+`App`-ի մեջ ստեղծիր `const city = "Երևան"` և ցույց տուր `<h1>{city}</h1>`։
+sol:
+export default function App() {
+  const city = "Երևան";
+  return <h1>{city}</h1>;
+}
+end
+test:
+eq(text("h1"), "Երևան");
+end
+@ Գույն style-ով
+`h1` «Բարև» գրիր կապույտ գույնով՝ `style={{ color: "blue" }}`։
+sol:
+export default function App() {
+  return <h1 style={{ color: "blue" }}>Բարև</h1>;
+}
+end
+test:
+eq($("h1").style.color, "blue");
+end
+@ Իմ առաջին կոմպոնենտը
+`App`-ից վերև ստեղծիր `function Hello()`, որը վերադարձնում է `<h2>Ես կոմպոնենտ եմ</h2>`։ `App`-ում օգտագործիր `<Hello />`։
+sol:
+function Hello() {
+  return <h2>Ես կոմպոնենտ եմ</h2>;
+}
+
+export default function App() {
+  return <Hello />;
+}
+end
+test:
+eq(text("h2"), "Ես կոմպոնենտ եմ");
+end
+@ Նկար public պանակից
+`cat.svg`-ն դիր `public` պանակում և ցույց տուր `<img src="/cat.svg" width="150" />`։
+sol:
+export default function App() {
+  return <img src="@/cat.svg" width="150" alt="Կատու" />;
+}
+end
+test:
+ok($("img").src.endsWith("cat.svg"), "նկար չկա");
+end
+@ Կայքի վերնագիր [kind:Հարց]
+`index.html`-ում փոխիր `<title>`-ը «Իմ React կայքը»։ Որտե՞ղ ես տեսնում փոփոխությունը։
+@ Փակիր և բացիր [kind:Հարց]
+Կանգնեցրու սերվերը (`Ctrl+C`)։ Ի՞նչ է լինում էջի հետ։ Ո՞ր հրամանով նորից կմիացնես։
+# medium
+@ Ֆայլերի քարտեզ [kind:Հարց]
+Թուղթի վրա նկարիր նախագծի պանակները՝ `public`, `src`, `node_modules`, `package.json`, `index.html`, `main.jsx`, `App.jsx`։ Ամեն մեկի կողքը մեկ նախադասությամբ գրիր՝ ինչի համար է։
+@ Կոմպոնենտ առանձին ֆայլում
+Ստեղծիր `Header.jsx` ֆայլ `export default function Header()`-ով, որը ցույց է տալիս `<h1>Իմ կայքը</h1>`։ `App`-ում `import`-ով բեր և օգտագործիր `p` «Բարի գալուստ»-ից վերև։
+sol:
+function Header() {
+  return <h1>Իմ կայքը</h1>;
+}
+
+export default function App() {
+  return (
+    <div>
+      <Header />
+      <p>Բարի գալուստ</p>
+    </div>
+  );
+}
+end
+test:
+eq(text("h1"), "Իմ կայքը");
+eq(text("p"), "Բարի գալուստ");
+end
+@ Սխալը էկրանին [kind:Գտիր սխալը]
+Տեղադրիր այս կոդը։ Vite-ը կարմիր սխալ կցույց տա։ Կարդա սխալը և ուղղիր 2 խնդիրը։
+code:
+export default function App() {
+  return (
+    <h1>Բարև</h1>
+    <p>Սա իմ կայքն է
+  );
+}
+end
+sol:
+export default function App() {
+  return (
+    <div>
+      <h1>Բարև</h1>
+      <p>Սա իմ կայքն է</p>
+    </div>
+  );
+}
+end
+test:
+eq(text("p"), "Սա իմ կայքն է");
+end
+@ Կայքի քարտ
+Ստեղծիր փոքր «իմ մասին» էջ՝ `h1` անուն, նկար `avatar-a.svg`, `p` հոբբի և `App.css`-ով ձևավորված `.card` (եզրագիծ, կլոր անկյուններ, padding)։
+css:
+.card { border: 2px solid #3399ff; border-radius: 16px; padding: 20px; width: 260px; text-align: center; }
+end
+sol:
+import "./App.css";
+
+export default function App() {
+  return (
+    <div className="card">
+      <img src="@/avatar-a.svg" width="100" alt="Ավատար" />
+      <h1>Արամ</h1>
+      <p>Սիրում եմ ֆուտբոլ և կոդ</p>
+    </div>
+  );
+}
+end
+test:
+ok($(".card img") && $(".card h1") && $(".card p"), "քարտը լրիվ չէ");
+end
+# extra
+@ Ո՞վ է առաջինը [kind:Արագության մրցույթ] [min:10]
+Ո՞վ ամենաարագը զրոյից կստեղծի նոր Vite նախագիծ, կմաքրի այն և էկրանին կցույց տա կանաչ `h1` «Ես պատրաստ եմ»։
+sol:
+export default function App() {
+  return <h1 style={{ color: "green" }}>Ես պատրաստ եմ</h1>;
+}
+end
+test:
+eq($("h1").style.color, "green");
+end
+@ Ի՞նչ կերևա [kind:Գուշակիր արդյունքը]
+Առանց աշխատեցնելու ասա՝ ինչ կերևա էջում։
+code:
+const name = "Մարի";
+
+export default function App() {
+  return <h1>Բարև, name և {name}</h1>;
+}
+end
+test:
+eq(text("h1"), "Բարև, name և Մարի");
+end
+@ Իմ սիրելի բաները [kind:Ազատ թեմա]
+Նոր նախագծում ստեղծիր էջ քո սիրելի խաղի, ֆիլմի կամ կենդանու մասին՝ վերնագիր, նկար, 2 պարբերություն և `App.css`-ով գեղեցիկ ձևավորում։

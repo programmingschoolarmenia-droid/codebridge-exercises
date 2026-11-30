@@ -1,0 +1,351 @@
+# easy
+@ Մնացորդ
+`alert`-ով ցույց տուր 29 % 6։
+> => 5
+sol:
+alert(29 % 6);
+end
+@ Փոփոխականի փոփոխում
+`let coins = 10`։ `+=`-ով ավելացրու 15, `-=`-ով հանիր 5։ Ցույց տուր։
+> => 20
+sol:
+let coins = 10;
+coins += 15;
+coins -= 5;
+alert(coins);
+end
+@ Էջում վերնագիր
+Հարցրու կայքի անունը և էջում գրիր `<h1>`-ով։
+> Իմ կայքը => <h1>Իմ կայքը</h1>
+sol:
+const t = prompt("Անուն");
+document.write(`<h1>${t}</h1>`);
+end
+@ const-ը չի փոխվում
+`const PI = 3.14`։ Տպիր շառավիղ 10 շրջանի մակերեսը։
+> => 314
+sol:
+const PI = 3.14;
+console.log(PI * 10 * 10);
+end
+@ Գաղտնաբառ Wi-Fi
+Հարցրու գաղտնաբառը։ «12345678»-ի դեպքում՝ «Միացված 📶», այլապես՝ «Սխալ է»։
+> 12345678 => Միացված 📶
+> 1111 => Սխալ է
+sol:
+if (prompt("Գաղտնաբառ") === "12345678") {
+  alert("Միացված 📶");
+} else {
+  alert("Սխալ է");
+}
+end
+@ Քննության միավոր
+100՝ «Գերազանց», 50-ից բարձր՝ «Անցար», այլապես «Չանցար»։
+> 100 => Գերազանց
+> 70 => Անցար
+> 30 => Չանցար
+sol:
+const s = Number(prompt("Միավոր"));
+if (s === 100) {
+  alert("Գերազանց");
+} else if (s > 50) {
+  alert("Անցար");
+} else {
+  alert("Չանցար");
+}
+end
+@ Ոչ դատարկ անուն
+Հարցրու անուն։ Եթե դատարկ չէ `&&` 2 տառից երկար է, ասա «OK», այլապես «Սխալ»։
+> Ան => Սխալ
+> Աննա => OK
+sol:
+const n = prompt("Անուն");
+if (n !== "" && n.length > 2) {
+  alert("OK");
+} else {
+  alert("Սխալ");
+}
+end
+@ Քառակուսիներ 1-10
+Տպիր 1-ից 10 թվերի քառակուսիները մեկ տողում բացատով։
+> => 1 4 9 16 25 36 49 64 81 100
+sol:
+let s = "1";
+for (let i = 2; i <= 10; i++) {
+  s += " " + i * i;
+}
+console.log(s);
+end
+@ 123412341234
+Ներդրված ցիկլերով տպիր «123412341234»։
+> => 123412341234
+sol:
+let s = "";
+for (let r = 0; r < 3; r++) {
+  for (let i = 1; i <= 4; i++) {
+    s += i;
+  }
+}
+console.log(s);
+end
+@ Կենտերը ալերտով
+`alert`-ով հերթով ցույց տուր 1-ից 9 կենտ թվերը։
+> => 1 | 3 | 5 | 7 | 9
+sol:
+for (let i = 1; i <= 9; i += 2) {
+  alert(i);
+}
+end
+@ break 7-ին
+1-ից 20 տպիր, բայց կանգնիր 7-ի բաժանվող առաջին թվին (այն էլ տպիր)։
+> => 1 | 2 | 3 | 4 | 5 | 6 | 7
+sol:
+for (let i = 1; i <= 20; i++) {
+  console.log(i);
+  if (i % 7 === 0) {
+    break;
+  }
+}
+end
+@ Կենդանիներ ցիկլով
+5 կենդանու զանգվածը տպիր `for`-ով։
+> => կատու | շուն | ձի | կով | այծ
+sol:
+const a = ["կատու", "շուն", "ձի", "կով", "այծ"];
+for (let i = 0; i < a.length; i++) {
+  console.log(a[i]);
+}
+end
+@ Առաջին և վերջին թվի գումար
+`nums = [4, 9, 2, 6]`։ Տպիր առաջինի և վերջինի գումարը։
+> => 10
+sol:
+const nums = [4, 9, 2, 6];
+console.log(nums[0] + nums[nums.length - 1]);
+end
+@ Պատահական 20-40
+Տպիր պատահական ամբողջ թիվ 20-ից 40։
+! Number(out[0]) >= 20 && Number(out[0]) <= 40 && Number(out[0]) % 1 === 0
+sol:
+console.log(Math.floor(Math.random() * 21) + 20);
+end
+@ Կլորացումներ
+Տպիր `Math.floor(4.9)`, `Math.ceil(4.1)`, `Math.pow(4, 3)`։
+> => 4 | 5 | 64
+sol:
+console.log(Math.floor(4.9));
+console.log(Math.ceil(4.1));
+console.log(Math.pow(4, 3));
+end
+@ Ֆունկցիա «ա» տառ
+`hasA(word)` վերադարձնում է `true`, եթե բառում կա «ա» (`includes`)։
+> => true | false
+sol:
+function hasA(word) {
+  return word.includes("ա");
+}
+console.log(hasA("կատու"));
+console.log(hasA("ձուկ"));
+end
+@ Լռելյայն պարամետր
+`hello(name = "ընկեր")`։ Տպիր `hello()` և `hello("Մարի")`։
+> => Բարև, ընկեր | Բարև, Մարի
+sol:
+function hello(name = "ընկեր") {
+  console.log(`Բարև, ${name}`);
+}
+hello();
+hello("Մարի");
+end
+@ Մեքենայի օբյեկտ
+`car = { brand: "BMW", model: "X5", year: 2020 }`։ Տարին մեծացրու 1-ով և տպիր «BMW X5 2021»։
+> => BMW X5 2021
+sol:
+const car = { brand: "BMW", model: "X5", year: 2020 };
+car.year++;
+console.log(`${car.brand} ${car.model} ${car.year}`);
+end
+@ Ֆոնը կապույտ
+JS-ով էջի ֆոնը դարձրու կապույտ, իսկ `h1`-ը՝ 50px։
+html:
+<h1>Կապույտ</h1>
+end
+sol:
+document.querySelector("body").style.backgroundColor = "blue";
+document.querySelector("h1").style.fontSize = "50px";
+end
+test:
+eq(document.body.style.backgroundColor, "blue");
+eq($("h1").style.fontSize, "50px");
+end
+@ Prompt-ից պարբերություն
+Հարցրու տեքստ և դիր `p`-ի մեջ, վերջում ավելացրու ⭐⭐⭐։
+html:
+<p></p>
+end
+inputs: Բարև
+sol:
+document.querySelector("p").innerHTML = prompt("Տեքստ") + "⭐⭐⭐";
+end
+test:
+eq($("p").innerHTML, "Բարև⭐⭐⭐");
+end
+@ Enter-ով բարև
+Ինփութում Enter սեղմելիս `h2`-ում «Բարև, ...»։
+html:
+<input>
+<h2></h2>
+end
+sol:
+const inp = document.querySelector("input");
+inp.addEventListener("keydown", function (e) {
+  if (e.key === "Enter") {
+    document.querySelector("h2").innerHTML = `Բարև, ${inp.value}`;
+  }
+});
+end
+test:
+type("input", "Լևոն");
+key("Enter", "keydown", $("input"));
+eq($("h2").innerHTML, "Բարև, Լևոն");
+end
+# medium
+@ Պատահական նկար
+2 նկար (`cat.svg`, `dog.svg`)։ Էջը բացելիս ցույց տուր պատահական մեկը։
+html:
+<img width="150" alt="">
+end
+sol:
+const pics = ["cat.svg", "dog.svg"];
+document.querySelector("img").src = pics[Math.floor(Math.random() * 2)];
+end
+test:
+ok($("img").src.endsWith("cat.svg") || $("img").src.endsWith("dog.svg"), "նկար չկա");
+end
+@ Մութ ռեժիմ պահվող
+Կոճակը `toggle` է անում `.dark`-ը `body`-ի վրա և պահում վիճակը։
+html:
+<style>.dark { background: #111; color: white; }</style>
+<button>🌙</button>
+end
+sol:
+const body = document.querySelector("body");
+if (localStorage.getItem("dark") === "1") {
+  body.classList.add("dark");
+}
+document.querySelector("button").onclick = function () {
+  body.classList.toggle("dark");
+  localStorage.setItem("dark", body.classList.contains("dark") ? "1" : "0");
+};
+end
+test:
+click("button");
+---
+ok(document.body.classList.contains("dark"), "չհիշվեց");
+end
+@ Ընտրիր մեկը
+3 կոճակ (`querySelectorAll`)։ Սեղմածը ստանում է `.on`, մյուսներից հեռացվում։
+html:
+<style>.on { background: orange; }</style>
+<button>Ա</button><button>Բ</button><button>Գ</button>
+end
+sol:
+const bs = document.querySelectorAll("button");
+bs.forEach(function (b) {
+  b.onclick = function () {
+    bs.forEach((x) => x.classList.remove("on"));
+    b.classList.add("on");
+  };
+});
+end
+test:
+click($$("button")[1]);
+eq($$(".on").length, 1);
+ok($$("button")[1].classList.contains("on"), "Բ-ն չընտրվեց");
+end
+@ Հետհաշվարկ էջում
+`h1`-ում 3, 2, 1, «🎉» ամեն վայրկյան։
+html:
+<h1>3</h1>
+end
+sol:
+let n = 3;
+setInterval(() => {
+  if (n === 0) return;
+  n--;
+  document.querySelector("h1").innerHTML = n === 0 ? "🎉" : n;
+}, 1000);
+end
+test:
+tick(3000);
+eq($("h1").innerHTML, "🎉");
+end
+# extra
+@ Ո՞վ է հաղթում [kind:Գուշակիր արդյունքը]
+Ի՞նչ կտպի։
+code:
+const players = [{ n: "Ա", p: 5 }, { n: "Բ", p: 9 }, { n: "Գ", p: 9 }];
+let best = players[0];
+players.forEach(function (x) {
+  if (x.p > best.p) {
+    best = x;
+  }
+});
+console.log(best.n);
+console.log(players.length > 2 ? "շատ" : "քիչ");
+end
+@ Կոտրված էջ [kind:Գտիր սխալը]
+Կոճակը պետք է ավելացնի `li`։ Գտիր 4 սխալը։
+code:
+document.querySelector("button").onclick = function {
+  const li = document.createElement(li);
+  li.innerHTML = document.querySelector("input").value
+  document.querySelector("ul").appendchild(li);
+};
+end
+html:
+<input><button>+</button><ul></ul>
+end
+sol:
+document.querySelector("button").onclick = function () {
+  const li = document.createElement("li");
+  li.innerHTML = document.querySelector("input").value;
+  document.querySelector("ul").appendChild(li);
+};
+end
+test:
+type("input", "Ա");
+click("button");
+eq($("li").innerHTML, "Ա");
+end
+@ Գուշակիր թիվը էջում [kind:Մինի խաղ]
+Համակարգիչը մտածում է թիվ 1-20։ Ինփութով և կոճակով գուշակիր․ «⬆ Մեծ է», «⬇ Փոքր է» կամ «🎉 Գտար»։
+html:
+<input>
+<button>Ստուգել</button>
+<p></p>
+end
+sol:
+const secret = Math.floor(Math.random() * 20) + 1;
+document.querySelector("button").onclick = function () {
+  const g = Number(document.querySelector("input").value);
+  const p = document.querySelector("p");
+  if (g < secret) {
+    p.innerHTML = "⬆ Մեծ է";
+  } else if (g > secret) {
+    p.innerHTML = "⬇ Փոքր է";
+  } else {
+    p.innerHTML = "🎉 Գտար";
+  }
+};
+end
+test:
+type("input", "0");
+click("button");
+eq($("p").innerHTML, "⬆ Մեծ է");
+type("input", "21");
+click("button");
+eq($("p").innerHTML, "⬇ Փոքր է");
+end
+@ Իմ հաշվիչ հավելվածը [kind:Ազատ թեմա]
+Ստեղծիր հաշվիչ հավելված էջում՝ 2 ինփութ, 4 գործողության կոճակ, արդյունքների պատմություն (`createElement`) և պահպանում (`localStorage`)։

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<title>Տոկոսային քայլերով անիմացիա</title>
+<style>
+.area { position: relative; width: 260px; height: 200px; background-color: #eeeeee; }
+.box { position: absolute; top: 0px; left: 0px; width: 40px; height: 40px; background-color: #e53935; animation: around 4s infinite; }
+@keyframes around { 0% { transform: translate(0px, 0px); } 25% { transform: translate(220px, 0px); } 50% { transform: translate(220px, 160px); } 75% { transform: translate(0px, 160px); } 100% { transform: translate(0px, 0px); } }
+</style>
+</head>
+<body>
+<div class="area"><div class="box"></div></div>
+</body>
+</html>

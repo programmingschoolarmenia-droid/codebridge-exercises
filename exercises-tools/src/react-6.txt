@@ -1,0 +1,757 @@
+# easy
+@ Հաշվիչ +1
+Ստեղծիր `count` state (սկզբում 0) և կոճակ «+1», որը մեծացնում է այն։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [count, setCount] = useState(0);
+  return (
+    <div>
+      <h1>{count}</h1>
+      <button onClick={() => setCount(count + 1)}>+1</button>
+    </div>
+  );
+}
+end
+test:
+await click("button");
+await click("button");
+await click("button");
+eq(text("h1"), "3");
+end
+@ Հաշվիչ -1
+Հաշվիչ, որը սկսում է 10-ից և կոճակով փոքրանում է 1-ով։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [count, setCount] = useState(10);
+  return (
+    <div>
+      <h1>{count}</h1>
+      <button onClick={() => setCount(count - 1)}>-1</button>
+    </div>
+  );
+}
+end
+test:
+await click("button");
+eq(text("h1"), "9");
+end
+@ Զրոյացում
+Հաշվիչ «+1» և «Զրոյացնել» կոճակներով։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [count, setCount] = useState(0);
+  return (
+    <div>
+      <h1>{count}</h1>
+      <button onClick={() => setCount(count + 1)}>+1</button>
+      <button onClick={() => setCount(0)}>Զրոյացնել</button>
+    </div>
+  );
+}
+end
+test:
+await click("button");
+await click("button");
+await click($$("button")[1]);
+eq(text("h1"), "0");
+end
+@ Բարև ↔ Ցտեսություն
+Կոճակը տեքստը փոխում է «Բարև»-ի և «Ցտեսություն»-ի միջև։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [text, setText] = useState("Բարև");
+  return (
+    <div>
+      <h1>{text}</h1>
+      <button onClick={() => setText(text === "Բարև" ? "Ցտեսություն" : "Բարև")}>Փոխել</button>
+    </div>
+  );
+}
+end
+test:
+await click("button");
+eq(text("h1"), "Ցտեսություն");
+await click("button");
+eq(text("h1"), "Բարև");
+end
+@ Ցույց տուր / Թաքցրու
+Կոճակը ցույց է տալիս կամ թաքցնում գաղտնի պարբերությունը։ Կոճակի տեքստն էլ փոխվի։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [show, setShow] = useState(false);
+  return (
+    <div>
+      <button onClick={() => setShow(!show)}>{show ? "Թաքցնել" : "Ցույց տալ"}</button>
+      {show && <p>🤫 Գաղտնիք՝ վաղը պիցցա ենք ուտելու</p>}
+    </div>
+  );
+}
+end
+test:
+ok(!$("p"), "սկզբում պետք է թաքնված լինի");
+await click("button");
+ok($("p"), "չերևաց");
+eq(text("button"), "Թաքցնել");
+end
+@ Կարմիր ↔ կապույտ
+Տեքստ, որի գույնը կոճակով փոխվում է կարմիրից կապույտ և հակառակը։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [color, setColor] = useState("red");
+  return (
+    <div>
+      <h1 style={{ color }}>Գույնզգույն</h1>
+      <button onClick={() => setColor(color === "red" ? "blue" : "red")}>Փոխել գույնը</button>
+    </div>
+  );
+}
+end
+test:
+eq($("h1").style.color, "red");
+await click("button");
+eq($("h1").style.color, "blue");
+end
+@ Միացված / Անջատված
+Boolean state `isOn`։ Ցույց տուր «ՄԻԱՑՎԱԾ» կանաչով կամ «ԱՆՋԱՏՎԱԾ» մոխրագույնով։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [isOn, setIsOn] = useState(false);
+  return (
+    <div>
+      <h2 style={{ color: isOn ? "green" : "gray" }}>{isOn ? "ՄԻԱՑՎԱԾ" : "ԱՆՋԱՏՎԱԾ"}</h2>
+      <button onClick={() => setIsOn(!isOn)}>⏻</button>
+    </div>
+  );
+}
+end
+test:
+eq(text("h2"), "ԱՆՋԱՏՎԱԾ");
+await click("button");
+eq(text("h2"), "ՄԻԱՑՎԱԾ");
+end
+@ Գիշեր և ցերեկ
+Կոճակը ամբողջ `div`-ի ֆոնը փոխում է սպիտակից սև (և տեքստը՝ հակառակը)։ Կոճակին՝ 🌙 կամ ☀️։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [dark, setDark] = useState(false);
+  return (
+    <div style={{ background: dark ? "black" : "white", color: dark ? "white" : "black", padding: "40px" }}>
+      <h2>{dark ? "Գիշեր" : "Ցերեկ"}</h2>
+      <button onClick={() => setDark(!dark)}>{dark ? "☀️" : "🌙"}</button>
+    </div>
+  );
+}
+end
+test:
+await click("button");
+eq($("#root div").style.backgroundColor, "black");
+end
+@ Կրկնապատկիր
+Թիվ (սկզբում 1) և կոճակ «×2»։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [n, setN] = useState(1);
+  return (
+    <div>
+      <h1>{n}</h1>
+      <button onClick={() => setN(n * 2)}>×2</button>
+    </div>
+  );
+}
+end
+test:
+await click("button");
+await click("button");
+await click("button");
+eq(text("h1"), "8");
+end
+@ Կիսիր
+Թիվ (սկզբում 100) և կոճակ «÷2»։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [n, setN] = useState(100);
+  return (
+    <div>
+      <h1>{n}</h1>
+      <button onClick={() => setN(n / 2)}>÷2</button>
+    </div>
+  );
+}
+end
+test:
+await click("button");
+await click("button");
+eq(text("h1"), "25");
+end
+@ Like և Dislike
+Երկու առանձին state՝ 👍 և 👎 հաշվիչներով։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [likes, setLikes] = useState(0);
+  const [dislikes, setDislikes] = useState(0);
+  return (
+    <div>
+      <button onClick={() => setLikes(likes + 1)}>👍 {likes}</button>
+      <button onClick={() => setDislikes(dislikes + 1)}>👎 {dislikes}</button>
+    </div>
+  );
+}
+end
+test:
+await click("button");
+await click("button");
+await click($$("button")[1]);
+eq($$("button").map((b) => b.textContent).join(","), "👍 2,👎 1");
+end
+@ Մինչև 5
+Կոճակը մեծացնում է թիվը, բայց միայն մինչև 5։ 5-ից հետո ոչինչ չի փոխվում։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [n, setN] = useState(0);
+  return (
+    <div>
+      <h1>{n}</h1>
+      <button onClick={() => setN(n < 5 ? n + 1 : n)}>+1</button>
+    </div>
+  );
+}
+end
+test:
+for (let i = 0; i < 8; i++) await click("button");
+eq(text("h1"), "5");
+end
+@ Մեկ անգամ սեղմվող կոճակ
+Կոճակ «Ստանալ նվեր 🎁»։ Սեղմելուց հետո այն `disabled` է դառնում, և տեքստը փոխվում է «Նվերը ստացված է ✅»։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [got, setGot] = useState(false);
+  return (
+    <button disabled={got} onClick={() => setGot(true)}>
+      {got ? "Նվերը ստացված է ✅" : "Ստանալ նվեր 🎁"}
+    </button>
+  );
+}
+end
+test:
+await click("button");
+ok($("button").disabled, "կոճակը չանջատվեց");
+eq(text("button"), "Նվերը ստացված է ✅");
+end
+@ Պատահական թիվ
+Կոճակը ցույց է տալիս նոր պատահական թիվ 1-ից 100։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [n, setN] = useState(0);
+  return (
+    <div>
+      <h1>{n}</h1>
+      <button onClick={() => setN(Math.floor(Math.random() * 100) + 1)}>🎲 Նոր թիվ</button>
+    </div>
+  );
+}
+end
+test:
+await click("button");
+const v = Number(text("h1"));
+ok(v >= 1 && v <= 100, "թիվը 1-100 չէ");
+end
+@ Պատահական էմոջի
+Կոճակը զանգվածից ընտրում է պատահական էմոջի և ցույց տալիս մեծ։
+sol:
+import { useState } from "react";
+
+const emojis = ["🐶", "🐱", "🦊", "🐼", "🐸", "🦄"];
+
+export default function App() {
+  const [e, setE] = useState("❓");
+  return (
+    <div>
+      <p style={{ fontSize: "80px", margin: 0 }}>{e}</p>
+      <button onClick={() => setE(emojis[Math.floor(Math.random() * emojis.length)])}>Խառնել</button>
+    </div>
+  );
+}
+end
+test:
+await click("button");
+ok(["🐶", "🐱", "🦊", "🐼", "🐸", "🦄"].includes(text("p")), "անհայտ էմոջի");
+end
+@ Երկու նկար
+Կոճակը նկարը փոխում է `cat.svg`-ի և `dog.svg`-ի միջև։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [isCat, setIsCat] = useState(true);
+  return (
+    <div>
+      <img src={isCat ? "@/cat.svg" : "@/dog.svg"} width="150" alt="" />
+      <br />
+      <button onClick={() => setIsCat(!isCat)}>Փոխել</button>
+    </div>
+  );
+}
+end
+test:
+await click("button");
+ok($("img").src.endsWith("dog.svg"), "նկարը չփոխվեց");
+end
+@ Լամպ
+Կոճակը միացնում/անջատում է լամպը՝ 💡 դեղին ֆոնի վրա կամ 🌑 մուգ ֆոնի վրա։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [on, setOn] = useState(false);
+  return (
+    <div style={{ background: on ? "gold" : "#333", padding: "30px", textAlign: "center", width: "200px", borderRadius: "16px" }}>
+      <p style={{ fontSize: "70px", margin: 0 }}>{on ? "💡" : "🌑"}</p>
+      <button onClick={() => setOn(!on)}>{on ? "Անջատել" : "Միացնել"}</button>
+    </div>
+  );
+}
+end
+test:
+await click("button");
+eq(text("p"), "💡");
+end
+@ Մեծացրու տառը
+Կոճակներ «A+» և «A−»։ Տեքստի `fontSize`-ը state-ում է (սկզբում 20) և փոխվում է 4-ով։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [size, setSize] = useState(20);
+  return (
+    <div>
+      <button onClick={() => setSize(size + 4)}>A+</button>
+      <button onClick={() => setSize(size - 4)}>A−</button>
+      <p style={{ fontSize: size + "px" }}>Ես մեծանում եմ</p>
+    </div>
+  );
+}
+end
+test:
+await click("button");
+await click("button");
+eq($("p").style.fontSize, "28px");
+end
+@ Քայլ օբյեկտով
+Օբյեկտ state՝ `{ count: 0, step: 5 }`։ Կոճակը `count`-ը մեծացնում է `step`-ով (`{ ...data, count: data.count + data.step }`)։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [data, setData] = useState({ count: 0, step: 5 });
+  return (
+    <div>
+      <h1>{data.count}</h1>
+      <button onClick={() => setData({ ...data, count: data.count + data.step })}>+{data.step}</button>
+    </div>
+  );
+}
+end
+test:
+await click("button");
+await click("button");
+eq(text("h1"), "10");
+end
+@ Like / Dislike օբյեկտով
+Մեկ օբյեկտ state՝ `{ likes: 0, dislikes: 0 }` և երկու կոճակ։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [votes, setVotes] = useState({ likes: 0, dislikes: 0 });
+  return (
+    <div>
+      <button onClick={() => setVotes({ ...votes, likes: votes.likes + 1 })}>👍 {votes.likes}</button>
+      <button onClick={() => setVotes({ ...votes, dislikes: votes.dislikes + 1 })}>👎 {votes.dislikes}</button>
+    </div>
+  );
+}
+end
+test:
+await click($$("button")[1]);
+await click($$("button")[1]);
+await click("button");
+eq($$("button").map((b) => b.textContent).join(","), "👍 1,👎 2");
+end
+@ X կոորդինատ
+Օբյեկտ state `{ x: 0, y: 0 }`։ Կոճակներ «→» (x+10) և «↓» (y+10)։ Ցույց տուր «x: 10, y: 0»։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [pos, setPos] = useState({ x: 0, y: 0 });
+  return (
+    <div>
+      <p>x: {pos.x}, y: {pos.y}</p>
+      <button onClick={() => setPos({ ...pos, x: pos.x + 10 })}>→</button>
+      <button onClick={() => setPos({ ...pos, y: pos.y + 10 })}>↓</button>
+    </div>
+  );
+}
+end
+test:
+await click("button");
+await click($$("button")[1]);
+await click($$("button")[1]);
+eq(text("p"), "x: 10, y: 20");
+end
+@ Փոխանակիր գույները
+Օբյեկտ `{ text: "white", bg: "purple" }`։ Կոճակը փոխանակում է դրանք։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [c, setC] = useState({ text: "white", bg: "purple" });
+  return (
+    <div>
+      <h2 style={{ color: c.text, background: c.bg, padding: "16px" }}>Փոխանակում</h2>
+      <button onClick={() => setC({ text: c.bg, bg: c.text })}>🔄</button>
+    </div>
+  );
+}
+end
+test:
+await click("button");
+eq($("h2").style.color, "purple");
+end
+@ Լրացրու useState-ը [kind:Լրացրու բացերը]
+Լրացրու, որ կոճակը աստղերը ավելացնի մեկ-մեկ։
+code:
+import { ___ } from "react";
+
+export default function App() {
+  const [stars, ___] = useState(___);
+  return (
+    <div>
+      <p>{"⭐".repeat(stars)}</p>
+      <button onClick={() => setStars(___)}>Ավելացնել աստղ</button>
+    </div>
+  );
+}
+end
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [stars, setStars] = useState(0);
+  return (
+    <div>
+      <p>{"⭐".repeat(stars)}</p>
+      <button onClick={() => setStars(stars + 1)}>Ավելացնել աստղ</button>
+    </div>
+  );
+}
+end
+test:
+await click("button");
+await click("button");
+eq(text("p"), "⭐⭐");
+end
+@ Փոփոխական թե state [kind:Հարց]
+Ինչո՞ւ `let count = 0; count++`-ը կոճակով չի փոխում էկրանի թիվը, իսկ `setCount`-ը փոխում է։ Բացատրիր քո բառերով։
+# medium
+@ Գույների ցիկլ
+`colors = ["red", "orange", "green", "blue"]`։ `index` state։ Կոճակը անցնում է հաջորդ գույնին, իսկ վերջից հետո՝ նորից առաջինին։
+sol:
+import { useState } from "react";
+
+const colors = ["red", "orange", "green", "blue"];
+
+export default function App() {
+  const [i, setI] = useState(0);
+  return (
+    <div>
+      <div style={{ width: "120px", height: "120px", background: colors[i] }}></div>
+      <button onClick={() => setI(i === colors.length - 1 ? 0 : i + 1)}>Հաջորդ գույնը</button>
+    </div>
+  );
+}
+end
+test:
+for (let k = 0; k < 5; k++) await click("button");
+eq($("#root div div").style.backgroundColor, "orange");
+end
+@ Լուսացույց
+Լուսացույց 3 կլորով։ Կոճակը միացնում է հաջորդը՝ կարմիր → դեղին → կանաչ → կարմիր։ Միացածը վառ է, մյուսները՝ մուգ։
+sol:
+import { useState } from "react";
+
+const lights = ["red", "yellow", "green"];
+
+export default function App() {
+  const [on, setOn] = useState(0);
+  const circle = (i) => ({ width: "60px", height: "60px", borderRadius: "50%", margin: "8px auto", background: i === on ? lights[i] : "#444" });
+  return (
+    <div style={{ width: "90px", padding: "6px", background: "#222", borderRadius: "16px", textAlign: "center" }}>
+      <div style={circle(0)}></div>
+      <div style={circle(1)}></div>
+      <div style={circle(2)}></div>
+      <button onClick={() => setOn((on + 1) % 3)}>▶</button>
+    </div>
+  );
+}
+end
+test:
+await click("button");
+const c = $$("#root > div > div");
+eq(c[1].style.backgroundColor, "yellow");
+eq(c[0].style.backgroundColor, "rgb(68, 68, 68)");
+end
+@ Նկարների սլայդեր
+`images = ["sun.svg", "moon.svg", "star.svg", "planet.svg"]`։ «←» և «→» կոճակներ և «2 / 4» համար։ Առաջինից «←»-ը տանում է վերջինին։
+sol:
+import { useState } from "react";
+
+const images = ["@/sun.svg", "@/moon.svg", "@/star.svg", "@/planet.svg"];
+
+export default function App() {
+  const [i, setI] = useState(0);
+  const prev = () => setI(i === 0 ? images.length - 1 : i - 1);
+  const next = () => setI(i === images.length - 1 ? 0 : i + 1);
+  return (
+    <div style={{ textAlign: "center", width: "260px" }}>
+      <img src={images[i]} width="160" alt="" />
+      <div>
+        <button onClick={prev}>←</button>
+        <b> {i + 1} / {images.length} </b>
+        <button onClick={next}>→</button>
+      </div>
+    </div>
+  );
+}
+end
+test:
+await click("button");
+eq(text("b"), "4 / 4");
+ok($("img").src.endsWith("planet.svg"), "սխալ նկար");
+end
+@ Գնումների զամբյուղ
+Ապրանք «🍕 Պիցցա — 2500»։ Կոճակներ «−» և «+» քանակի համար (0-ից ցածր չիջնի)։ Տակը՝ «Ընդամենը՝ 5000 դրամ»։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [qty, setQty] = useState(0);
+  const price = 2500;
+  return (
+    <div>
+      <p>🍕 Պիցցա — {price}</p>
+      <button onClick={() => setQty(qty > 0 ? qty - 1 : 0)}>−</button>
+      <b> {qty} </b>
+      <button onClick={() => setQty(qty + 1)}>+</button>
+      <h3>Ընդամենը՝ {qty * price} դրամ</h3>
+    </div>
+  );
+}
+end
+test:
+await click($$("button")[0]);
+await click($$("button")[1]);
+await click($$("button")[1]);
+eq(text("h3"), "Ընդամենը՝ 5000 դրամ");
+end
+@ Մութ ռեժիմ օբյեկտով
+State `{ dark: false, fontSize: 18 }`։ Մեկ կոճակը փոխում է `dark`-ը, մյուսը՝ մեծացնում տառաչափը, և ոչ մեկը չի ջնջում մյուս դաշտը։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [s, setS] = useState({ dark: false, fontSize: 18 });
+  return (
+    <div style={{ background: s.dark ? "#111" : "#fff", color: s.dark ? "#fff" : "#111", fontSize: s.fontSize + "px", padding: "20px" }}>
+      <p>Կարգավորումներ</p>
+      <button onClick={() => setS({ ...s, dark: !s.dark })}>🌓</button>
+      <button onClick={() => setS({ ...s, fontSize: s.fontSize + 2 })}>A+</button>
+    </div>
+  );
+}
+end
+test:
+await click($$("button")[1]);
+await click($$("button")[0]);
+eq($("#root div").style.fontSize, "20px");
+eq($("#root div").style.backgroundColor, "rgb(17, 17, 17)");
+end
+@ Ավելացրու կոճակ [kind:Ավելացրու ֆունկցիա]
+Այս հաշվիչին ավելացրու «+10» կոճակ և դարձրու թիվը կարմիր, երբ այն 20-ից մեծ է։
+code:
+import { useState } from "react";
+
+export default function App() {
+  const [count, setCount] = useState(0);
+  return (
+    <div>
+      <h1>{count}</h1>
+      <button onClick={() => setCount(count + 1)}>+1</button>
+    </div>
+  );
+}
+end
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [count, setCount] = useState(0);
+  return (
+    <div>
+      <h1 style={{ color: count > 20 ? "red" : "black" }}>{count}</h1>
+      <button onClick={() => setCount(count + 1)}>+1</button>
+      <button onClick={() => setCount(count + 10)}>+10</button>
+    </div>
+  );
+}
+end
+test:
+await click($$("button")[1]);
+await click($$("button")[1]);
+await click($$("button")[1]);
+eq(text("h1"), "30");
+eq($("h1").style.color, "red");
+end
+# extra
+@ Թիվը չի փոխվում [kind:Գտիր սխալը]
+Կոճակները ոչինչ չեն փոխում էկրանին։ Գտիր 3 սխալը։
+code:
+import { useState } from "react";
+
+export default function App() {
+  let [count, setCount] = useState(0);
+  return (
+    <div>
+      <h1>{count}</h1>
+      <button onClick={count++}>+1</button>
+      <button onClick={setCount(0)}>0</button>
+    </div>
+  );
+}
+end
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [count, setCount] = useState(0);
+  return (
+    <div>
+      <h1>{count}</h1>
+      <button onClick={() => setCount(count + 1)}>+1</button>
+      <button onClick={() => setCount(0)}>0</button>
+    </div>
+  );
+}
+end
+test:
+await click("button");
+eq(text("h1"), "1");
+end
+@ Ի՞նչ թիվ կլինի [kind:Գուշակիր արդյունքը]
+Կոճակը սեղմում ենք 1 անգամ։ Ի՞նչ թիվ կերևա և ինչո՞ւ։
+code:
+import { useState } from "react";
+
+export default function App() {
+  const [n, setN] = useState(0);
+  const add = () => {
+    setN(n + 1);
+    setN(n + 1);
+    setN(n + 1);
+  };
+  return (
+    <div>
+      <h1>{n}</h1>
+      <button onClick={add}>+3?</button>
+    </div>
+  );
+}
+end
+test:
+await click("button");
+eq(text("h1"), "1");
+end
+@ Կլիկեր խաղ [kind:Մինի խաղ]
+Կոճակ 🍪։ Ամեն սեղմում՝ +1 թխվածքաբլիթ։ «Գնել ձեռնոց 🧤 (10 🍪)» կոճակը հանում է 10 🍪 և դրանից հետո ամեն սեղմում տալիս է +2։ Եթե 🍪 չի բավարարում, կոճակը `disabled` է։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [cookies, setCookies] = useState(0);
+  const [power, setPower] = useState(1);
+  return (
+    <div style={{ textAlign: "center", width: "260px" }}>
+      <h1>{cookies} 🍪</h1>
+      <button style={{ fontSize: "60px" }} onClick={() => setCookies(cookies + power)}>🍪</button>
+      <p>Ուժ՝ +{power}</p>
+      <button disabled={cookies < 10} onClick={() => { setCookies(cookies - 10); setPower(power + 1); }}>Գնել ձեռնոց 🧤 (10 🍪)</button>
+    </div>
+  );
+}
+end
+test:
+ok($$("button")[1].disabled, "սկզբում պետք է անջատված լինի");
+for (let i = 0; i < 10; i++) await click("button");
+await click($$("button")[1]);
+await click("button");
+eq(text("h1"), "2 🍪");
+eq(text("p"), "Ուժ՝ +2");
+end
+@ Ո՞վ առաջինը [kind:Արագության մրցույթ] [min:8]
+Ո՞վ ամենաարագը կստեղծի «Քար, թուղթ, մկրատ»։ 3 կոճակ (✊ ✋ ✌️)։ Սեղմելիս համակարգիչը պատահական ընտրում է, և ցույց է տրվում ընտրությունները։
+sol:
+import { useState } from "react";
+
+const items = ["✊", "✋", "✌️"];
+
+export default function App() {
+  const [me, setMe] = useState("");
+  const [pc, setPc] = useState("");
+  const play = (x) => {
+    setMe(x);
+    setPc(items[Math.floor(Math.random() * 3)]);
+  };
+  return (
+    <div>
+      <button onClick={() => play("✊")}>✊</button>
+      <button onClick={() => play("✋")}>✋</button>
+      <button onClick={() => play("✌️")}>✌️</button>
+      <h2>Դու՝ {me} · Համակարգիչ՝ {pc}</h2>
+    </div>
+  );
+}
+end
+test:
+await click("button");
+ok(text("h2").startsWith("Դու՝ ✊ · Համակարգիչ՝ "), "ընտրությունը չերևաց");
+end
+@ Իմ թամագոչին [kind:Ազատ թեմա]
+Ստեղծիր վիրտուալ կենդանի՝ state-ով «սով», «ուրախություն», «էներգիա»։ Կոճակներ՝ կերակրել, խաղալ, քնել։ Տրամադրությունից կախված էմոջին փոխվի։

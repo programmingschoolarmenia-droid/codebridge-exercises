@@ -1,0 +1,322 @@
+# easy
+@ Բառերից նախադասություն
+`["Կոդը", "կախարդանք", "է"]`։ `join(" ")`-ով միացրու։
+> => Կոդը կախարդանք է
+sol:
+console.log(["Կոդը", "կախարդանք", "է"].join(" "));
+end
+@ Ստորակետով ցուցակ
+Հարցրու գույներ ստորակետով և տպիր առաջինը և քանակը։
+> կարմիր,կանաչ,կապույտ => կարմիր | 3
+sol:
+const c = prompt("Գույներ").split(",");
+console.log(c[0]);
+console.log(c.length);
+end
+@ Arrow կրկնապատիկ
+`const twice = (n) => n * 2`։ Տպիր `twice(21)`։
+> => 42
+sol:
+const twice = (n) => n * 2;
+console.log(twice(21));
+end
+@ Ternary մուտք
+Հարցրու տարիքը և `? :`-ով տպիր «Մուտք ✅» (≥ 12) կամ «Փոքր ես ❌»։
+> 13 => Մուտք ✅
+> 8 => Փոքր ես ❌
+sol:
+const a = Number(prompt("Տարիք"));
+console.log(a >= 12 ? "Մուտք ✅" : "Փոքր ես ❌");
+end
+@ slice և splice
+`a = [1, 2, 3, 4, 5]`։ Տպիր `a.slice(1, 3)`, հետո `a.splice(0, 2)` և `a`։
+> => [2, 3] | [1, 2] | [3, 4, 5]
+sol:
+const a = [1, 2, 3, 4, 5];
+console.log(a.slice(1, 3));
+console.log(a.splice(0, 2));
+console.log(a);
+end
+@ ?. անվտանգ
+`game = { player: { name: "Fox" } }`։ Տպիր `game.player?.name` և `game.enemy?.name`։
+> => Fox | undefined
+sol:
+const game = { player: { name: "Fox" } };
+console.log(game.player?.name);
+console.log(game.enemy?.name);
+end
+@ this մեթոդ
+`timer = { sec: 90, text() {...} }` վերադարձնում է «1:30» (`this.sec`)։
+> => 1:30
+sol:
+const timer = {
+  sec: 90,
+  text: function () {
+    return `${Math.floor(this.sec / 60)}:${this.sec % 60}`;
+  },
+};
+console.log(timer.text());
+end
+@ Ամսաթվից տարի
+`new Date(2030, 5, 1)`։ Տպիր տարին և ամիսը (+1)։
+> => 2030 | 6
+sol:
+const d = new Date(2030, 5, 1);
+console.log(d.getFullYear());
+console.log(d.getMonth() + 1);
+end
+@ Պալինդրոմ
+`isPal(word)` վերադարձնում է `true`, եթե բառը նույնն է հակառակից։
+> => true | false
+sol:
+function isPal(w) {
+  const r = w.split("");
+  let back = "";
+  for (let i = r.length - 1; i >= 0; i--) back += r[i];
+  return back === w;
+}
+console.log(isPal("աննա"));
+console.log(isPal("կատու"));
+end
+@ Ֆակտորիալ
+`fact(n)` ցիկլով։ Տպիր `fact(6)`։
+> => 720
+sol:
+function fact(n) {
+  let r = 1;
+  for (let i = 2; i <= n; i++) r *= i;
+  return r;
+}
+console.log(fact(6));
+end
+@ Ֆիբոնաչի
+Տպիր Ֆիբոնաչիի առաջին 8 թվերը մեկ տողում։
+> => 0 1 1 2 3 5 8 13
+sol:
+let a = 0;
+let b = 1;
+const out = [];
+for (let i = 0; i < 8; i++) {
+  out.push(a);
+  const t = a + b;
+  a = b;
+  b = t;
+}
+console.log(out.join(" "));
+end
+@ 3 վայրկյան հետո
+3 վայրկյան հետո `p`-ում «⏰ Ժամանակն է»։
+html:
+<p></p>
+end
+sol:
+setTimeout(() => {
+  document.querySelector("p").innerHTML = "⏰ Ժամանակն է";
+}, 3000);
+end
+test:
+tick(3000);
+eq($("p").innerHTML, "⏰ Ժամանակն է");
+end
+@ JSON-ով պահիր
+`settings = { theme: "dark", size: 18 }`։ Պահիր, կարդա և `p`-ում ցույց տուր «dark 18»։
+html:
+<p></p>
+end
+sol:
+localStorage.setItem("settings", JSON.stringify({ theme: "dark", size: 18 }));
+const s = JSON.parse(localStorage.getItem("settings"));
+document.querySelector("p").innerHTML = `${s.theme} ${s.size}`;
+end
+test:
+eq($("p").innerHTML, "dark 18");
+end
+@ Բոլոր նկարները կլոր
+`querySelectorAll`-ով բոլոր նկարներին տուր `borderRadius = "50%"`։
+html:
+<img src="cat.svg" width="60"><img src="dog.svg" width="60">
+end
+sol:
+document.querySelectorAll("img").forEach((i) => (i.style.borderRadius = "50%"));
+end
+test:
+ok($$("img").every((i) => i.style.borderRadius === "50%"), "ոչ բոլորն են կլոր");
+end
+@ Ձևի submit
+Ձև։ Ուղարկելիս `preventDefault` և ստեղծիր `li` գրածով։
+html:
+<form><input><button>+</button></form>
+<ul></ul>
+end
+sol:
+document.querySelector("form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const li = document.createElement("li");
+  li.innerHTML = document.querySelector("input").value;
+  document.querySelector("ul").appendChild(li);
+});
+end
+test:
+type("input", "Գիրք");
+submit("form");
+eq($("li").innerHTML, "Գիրք");
+end
+@ Fetch վերնագիր
+Բեր `todos/2` և `h3`-ում ցույց տուր `title`-ը։
+html:
+<h3></h3>
+end
+api: https://jsonplaceholder.typicode.com/todos/2 => {"id":2,"title":"quis ut nam"}
+sol:
+fetch("https://jsonplaceholder.typicode.com/todos/2")
+  .then((r) => r.json())
+  .then((t) => (document.querySelector("h3").innerHTML = t.title));
+end
+test:
+await flush();
+eq($("h3").innerHTML, "quis ut nam");
+end
+# medium
+@ Ընտրության դասավորություն
+Գրիր selection sort և դասավորիր `[29, 10, 14, 37, 13]`։
+> => [10, 13, 14, 29, 37]
+sol:
+const a = [29, 10, 14, 37, 13];
+for (let i = 0; i < a.length; i++) {
+  let m = i;
+  for (let j = i + 1; j < a.length; j++) {
+    if (a[j] < a[m]) m = j;
+  }
+  const t = a[i];
+  a[i] = a[m];
+  a[m] = t;
+}
+console.log(a);
+end
+@ Կեսարի ծածկագիր թվերով
+`shift(arr, k)`՝ ամեն թվին ավելացնում է k և 10-ից անցնելիս շրջանաձև վերադառնում (`% 10`)։ Տպիր `shift([1, 8, 9], 3)`։
+> => [4, 1, 2]
+sol:
+function shift(arr, k) {
+  const out = [];
+  arr.forEach((x) => out.push((x + k) % 10));
+  return out;
+}
+console.log(shift([1, 8, 9], 3));
+end
+@ Օգտատերերի աղյուսակ API-ից
+Բեր `users` և `table`-ում ստեղծիր տողեր (անուն, էլ. փոստ)։
+html:
+<table border="1"></table>
+end
+api: https://jsonplaceholder.typicode.com/users => [{"id":1,"name":"Leanne","email":"a@a.am"},{"id":2,"name":"Ervin","email":"b@b.am"}]
+sol:
+fetch("https://jsonplaceholder.typicode.com/users")
+  .then((r) => r.json())
+  .then((users) => {
+    users.forEach((u) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td>${u.name}</td><td>${u.email}</td>`;
+      document.querySelector("table").appendChild(tr);
+    });
+  });
+end
+test:
+await flush();
+eq($$("tr").length, 2);
+eq($$("td")[3].innerHTML, "b@b.am");
+end
+@ Վայրկյանաչափ կոճակներով
+«▶» և «⏸» կոճակներ և `h1` վայրկյաններով (դրոշակով կանգնեցում)։
+html:
+<h1>0</h1>
+<button id="go">▶</button><button id="pause">⏸</button>
+end
+sol:
+let s = 0;
+let on = false;
+document.querySelector("#go").onclick = () => (on = true);
+document.querySelector("#pause").onclick = () => (on = false);
+setInterval(() => {
+  if (!on) return;
+  s++;
+  document.querySelector("h1").innerHTML = s;
+}, 1000);
+end
+test:
+click("#go");
+tick(3000);
+click("#pause");
+tick(3000);
+eq($("h1").innerHTML, "3");
+end
+# extra
+@ Ի՞նչ կլինի ամեն տողում [kind:Գուշակիր արդյունքը]
+Գրիր արդյունքը։
+code:
+const w = "ծիածան";
+console.log(w.slice(0, 3));
+console.log(w.split("").length);
+console.log(w.includes("ած") ? "այո" : "ոչ");
+const f = (a, b = 2) => a ** b;
+console.log(f(3), f(2, 5));
+end
+@ Async սխալներ [kind:Գտիր սխալը]
+Էջում պետք է երևա պոկեմոնի անունը։ Գտիր 3 սխալը։
+code:
+function load() {
+  const p = await fetch("https://pokeapi.co/api/v2/pokemon/mew").json;
+  document.querySelector("h2").innerHTML = p.Name;
+}
+load();
+end
+html:
+<h2></h2>
+end
+api: https://pokeapi.co/api/v2/pokemon/mew => {"name":"mew"}
+sol:
+async function load() {
+  const p = await (await fetch("https://pokeapi.co/api/v2/pokemon/mew")).json();
+  document.querySelector("h2").innerHTML = p.name;
+}
+load();
+end
+test:
+await flush();
+eq($("h2").innerHTML, "mew");
+end
+@ Արագ ամեն ինչ [kind:Արագության մրցույթ] [min:12]
+Ո՞վ ամենաարագը կգրի։ Էջ, որը բեռնում է 5 անելիք (`todos?_limit=5`), ցույց է տալիս `li`-երով, սեղմելիս գծում է և վերևում ցույց է տալիս «Արված՝ 1 / 5»։
+html:
+<h3></h3>
+<ul></ul>
+end
+api: https://jsonplaceholder.typicode.com/todos?_limit=5 => [{"id":1,"title":"Ա"},{"id":2,"title":"Բ"},{"id":3,"title":"Գ"},{"id":4,"title":"Դ"},{"id":5,"title":"Ե"}]
+sol:
+let done = 0;
+fetch("https://jsonplaceholder.typicode.com/todos?_limit=5")
+  .then((r) => r.json())
+  .then((list) => {
+    const h = document.querySelector("h3");
+    h.innerHTML = `Արված՝ 0 / ${list.length}`;
+    list.forEach((t) => {
+      const li = document.createElement("li");
+      li.innerHTML = t.title;
+      li.onclick = () => {
+        if (li.style.textDecoration !== "line-through") {
+          li.style.textDecoration = "line-through";
+          done++;
+          h.innerHTML = `Արված՝ ${done} / ${list.length}`;
+        }
+      };
+      document.querySelector("ul").appendChild(li);
+    });
+  });
+end
+test:
+await flush();
+click($$("li")[2]);
+eq($("h3").innerHTML, "Արված՝ 1 / 5");
+end
+@ Իմ վերջնական JS նախագիծը [kind:Ազատ թեմա]
+Ստեղծիր ամբողջական փոքր հավելված (օր.՝ քվիզ, խանութ, եղանակ), որտեղ օգտագործված են DOM, իրադարձություններ, `localStorage`, ժամանակաչափեր և `fetch`։ Ներկայացրու այն դասարանին։

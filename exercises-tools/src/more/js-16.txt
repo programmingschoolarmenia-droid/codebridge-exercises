@@ -1,0 +1,392 @@
+# easy
+@ Իմ գիրքը
+Ստեղծիր `book = { title: "Փոքրիկ իշխանը", pages: 96 }` և տպիր վերնագիրը։
+> => Փոքրիկ իշխանը
+sol:
+const book = { title: "Փոքրիկ իշխանը", pages: 96 };
+console.log(book.title);
+end
+@ Մեքենայի տվյալներ
+`car = { brand: "Toyota", year: 2020, color: "կարմիր" }`։ Տպիր «Toyota, 2020, կարմիր»։
+> => Toyota, 2020, կարմիր
+sol:
+const car = { brand: "Toyota", year: 2020, color: "կարմիր" };
+console.log(`${car.brand}, ${car.year}, ${car.color}`);
+end
+@ Փակագծերով հատկություն
+`pet = { name: "Բոբիկ", "favorite food": "ոսկոր" }`։ Տպիր `pet["favorite food"]`։
+> => ոսկոր
+sol:
+const pet = { name: "Բոբիկ", "favorite food": "ոսկոր" };
+console.log(pet["favorite food"]);
+end
+@ Նոր հատկություն
+`hero = { name: "Ասպետ" }`։ Ավելացրու `hero.power = 80` և տպիր օբյեկտը։
+> => {name: "Ասպետ", power: 80}
+sol:
+const hero = { name: "Ասպետ" };
+hero.power = 80;
+console.log(hero);
+end
+@ Տարիքը մեծացրու
+`kid = { name: "Գոռ", age: 10 }`։ Ծննդյան օրից հետո `kid.age++`։ Տպիր «Գոռ — 11»։
+> => Գոռ — 11
+sol:
+const kid = { name: "Գոռ", age: 10 };
+kid.age++;
+console.log(`${kid.name} — ${kid.age}`);
+end
+@ Լույսը միացրու
+`light = { room: "խոհանոց", on: false }`։ Միացրու (`on = true`) և տպիր «խոհանոց՝ 💡» կամ «խոհանոց՝ 🌑»։
+> => խոհանոց՝ 💡
+sol:
+const light = { room: "խոհանոց", on: false };
+light.on = true;
+if (light.on) {
+  console.log(`${light.room}՝ 💡`);
+} else {
+  console.log(`${light.room}՝ 🌑`);
+}
+end
+@ Ուղղանկյան օբյեկտ
+`rect = { w: 6, h: 4 }`։ Տպիր մակերեսը և պարագիծը։
+> => 24 | 20
+sol:
+const rect = { w: 6, h: 4 };
+console.log(rect.w * rect.h);
+console.log((rect.w + rect.h) * 2);
+end
+@ Օբյեկտ prompt-ից
+Հարցրու ֆիլմի անունը և տարին, ստեղծիր օբյեկտ և տպիր այն։
+> Շրեկ | 2001 => {title: "Շրեկ", year: 2001}
+sol:
+const movie = { title: prompt("Ֆիլմ"), year: Number(prompt("Տարի")) };
+console.log(movie);
+end
+@ Հարցրու, որ հատկությունը
+`user = { name: "Անի", city: "Գյումրի", age: 12 }`։ Հարցրու հատկության անունը և տպիր արժեքը (`user[key]`)։
+> city => Գյումրի
+> age => 12
+sol:
+const user = { name: "Անի", city: "Գյումրի", age: 12 };
+const key = prompt("Հատկություն");
+console.log(user[key]);
+end
+@ Չկա այդ հատկությունը
+`phone = { model: "X" }`։ Տպիր `phone.color` և ստուգիր `phone.color === undefined`։
+> => undefined | true
+sol:
+const phone = { model: "X" };
+console.log(phone.color);
+console.log(phone.color === undefined);
+end
+@ Հոբբիների զանգված
+`me = { name: "Լիլիթ", hobbies: ["լող", "նկարչություն"] }`։ Տպիր երկրորդ հոբբին և հոբբիների քանակը։
+> => նկարչություն | 2
+sol:
+const me = { name: "Լիլիթ", hobbies: ["լող", "նկարչություն"] };
+console.log(me.hobbies[1]);
+console.log(me.hobbies.length);
+end
+@ Ավելացրու հոբբի
+Նույն օբյեկտին `push`-ով ավելացրու «շախմատ» և տպիր hobbies-ը։
+> => ["լող", "նկարչություն", "շախմատ"]
+sol:
+const me = { name: "Լիլիթ", hobbies: ["լող", "նկարչություն"] };
+me.hobbies.push("շախմատ");
+console.log(me.hobbies);
+end
+@ Հասցե օբյեկտի մեջ
+`school = { name: "Դպրոց 5", address: { city: "Երևան", street: "Աբովյան" } }`։ Տպիր փողոցը։
+> => Աբովյան
+sol:
+const school = { name: "Դպրոց 5", address: { city: "Երևան", street: "Աբովյան" } };
+console.log(school.address.street);
+end
+@ Օբյեկտների զանգվածից անուններ
+`players = [{ nick: "Fox", score: 30 }, { nick: "Owl", score: 50 }]`։ Ցիկլով տպիր nick-երը։
+> => Fox | Owl
+sol:
+const players = [{ nick: "Fox", score: 30 }, { nick: "Owl", score: 50 }];
+players.forEach(function (p) {
+  console.log(p.nick);
+});
+end
+@ Միավորների գումար
+Նույն `players`-ի միավորների գումարը։
+> => 80
+sol:
+const players = [{ nick: "Fox", score: 30 }, { nick: "Owl", score: 50 }];
+let sum = 0;
+players.forEach(function (p) {
+  sum += p.score;
+});
+console.log(sum);
+end
+@ Միայն ձմեռային
+`fruits = [{ name: "ծիրան", season: "ամառ" }, { name: "խուրմա", season: "ձմեռ" }, { name: "նարինջ", season: "ձմեռ" }]`։ Տպիր ձմեռային մրգերը։
+> => խուրմա | նարինջ
+sol:
+const fruits = [{ name: "ծիրան", season: "ամառ" }, { name: "խուրմա", season: "ձմեռ" }, { name: "նարինջ", season: "ձմեռ" }];
+fruits.forEach(function (f) {
+  if (f.season === "ձմեռ") {
+    console.log(f.name);
+  }
+});
+end
+@ Ֆունկցիան ստանում է օբյեկտ
+`describe(animal)` վերադարձնում է «🐘 Փիղ — 5000 կգ»։ Կանչիր `{ emoji: "🐘", name: "Փիղ", kg: 5000 }`-ով։
+> => 🐘 Փիղ — 5000 կգ
+sol:
+function describe(animal) {
+  return `${animal.emoji} ${animal.name} — ${animal.kg} կգ`;
+}
+console.log(describe({ emoji: "🐘", name: "Փիղ", kg: 5000 }));
+end
+@ Ֆունկցիան օբյեկտ է ստեղծում
+`makePoint(x, y)` վերադարձնում է `{ x: x, y: y }`։ Տպիր `makePoint(3, 7)`։
+> => {x: 3, y: 7}
+sol:
+function makePoint(x, y) {
+  return { x: x, y: y };
+}
+console.log(makePoint(3, 7));
+end
+@ Լրացրու օբյեկտը [kind:Լրացրու բացերը]
+Լրացրու, որ տպի «Արամ 11 Երևան»։
+code:
+const kid = ___ name___ "Արամ", age: 11, city: "Երևան" ___;
+console.log(kid.name, kid.___, kid___"city"___);
+end
+> => Արամ 11 Երևան
+sol:
+const kid = { name: "Արամ", age: 11, city: "Երևան" };
+console.log(kid.name, kid.age, kid["city"]);
+end
+@ Լրացրու օբյեկտների ցիկլը [kind:Լրացրու բացերը]
+Լրացրու, որ տպի յուրաքանչյուր ապրանքի գինը։
+code:
+const items = [{ name: "գրիչ", price: 100 }, { name: "տետր", price: 300 }];
+items.___(function (it) {
+  console.log(`${it.___}՝ ${it.___}`);
+});
+end
+> => գրիչ՝ 100 | տետր՝ 300
+sol:
+const items = [{ name: "գրիչ", price: 100 }, { name: "տետր", price: 300 }];
+items.forEach(function (it) {
+  console.log(`${it.name}՝ ${it.price}`);
+});
+end
+# medium
+@ Ամենաթանկ ապրանքը
+`products = [{ name: "գնդակ", price: 3000 }, { name: "ռոբոտ", price: 9000 }, { name: "գիրք", price: 2000 }]`։ Գտիր ամենաթանկի անունը։
+> => ռոբոտ
+sol:
+const products = [{ name: "գնդակ", price: 3000 }, { name: "ռոբոտ", price: 9000 }, { name: "գիրք", price: 2000 }];
+let best = products[0];
+products.forEach(function (p) {
+  if (p.price > best.price) {
+    best = p;
+  }
+});
+console.log(best.name);
+end
+@ Գտիր id-ով
+`users = [{ id: 1, name: "Աննա" }, { id: 2, name: "Գոռ" }]`։ Հարցրու id և տպիր անունը կամ «Չկա»։
+> 2 => Գոռ
+> 9 => Չկա
+sol:
+const users = [{ id: 1, name: "Աննա" }, { id: 2, name: "Գոռ" }];
+const id = Number(prompt("id"));
+let found = "Չկա";
+users.forEach(function (u) {
+  if (u.id === id) {
+    found = u.name;
+  }
+});
+console.log(found);
+end
+@ Զամբյուղի հաշիվ
+`cart = [{ name: "հաց", price: 300, qty: 2 }, { name: "պանիր", price: 2500, qty: 1 }]`։ Տպիր «հաց 600», «պանիր 2500» և «Ընդամենը 3100»։
+> => հաց 600 | պանիր 2500 | Ընդամենը 3100
+sol:
+const cart = [{ name: "հաց", price: 300, qty: 2 }, { name: "պանիր", price: 2500, qty: 1 }];
+let total = 0;
+cart.forEach(function (c) {
+  const sum = c.price * c.qty;
+  total += sum;
+  console.log(`${c.name} ${sum}`);
+});
+console.log(`Ընդամենը ${total}`);
+end
+@ Ձայների հաշվիչ օբյեկտով
+`votes = ["կատու", "շուն", "կատու", "ձուկ", "կատու"]`։ Ստեղծիր `count = {}` և ամեն ձայնի համար `count[v] = (count[v] || 0) + 1`։ Տպիր count-ը։
+> => {կատու: 3, շուն: 1, ձուկ: 1}
+sol:
+const votes = ["կատու", "շուն", "կատու", "ձուկ", "կատու"];
+const count = {};
+votes.forEach(function (v) {
+  count[v] = (count[v] || 0) + 1;
+});
+console.log(count);
+end
+@ Հերոսների մարտ օբյեկտներով
+`a = { name: "Ասպետ", hp: 30, attack: 8 }`, `b = { name: "Վիշապ", hp: 40, attack: 6 }`։ Հերթով հարվածում են (a-ն առաջինը)։ Ով առաջինը հասնի 0-ի, պարտվում է։ Տպիր հաղթողին։
+> => Ասպետ
+sol:
+const a = { name: "Ասպետ", hp: 30, attack: 8 };
+const b = { name: "Վիշապ", hp: 40, attack: 6 };
+while (a.hp > 0 && b.hp > 0) {
+  b.hp -= a.attack;
+  if (b.hp <= 0) {
+    break;
+  }
+  a.hp -= b.attack;
+}
+if (a.hp > 0) {
+  console.log(a.name);
+} else {
+  console.log(b.name);
+}
+end
+@ Դասարանի միջինը
+`students = [{ name: "Ա", marks: [8, 9] }, { name: "Բ", marks: [10, 10] }, { name: "Գ", marks: [6, 8] }]`։ Տպիր ամեն աշակերտի միջինը։
+> => Ա 8.5 | Բ 10 | Գ 7
+sol:
+const students = [{ name: "Ա", marks: [8, 9] }, { name: "Բ", marks: [10, 10] }, { name: "Գ", marks: [6, 8] }];
+students.forEach(function (s) {
+  let sum = 0;
+  s.marks.forEach(function (m) {
+    sum += m;
+  });
+  console.log(`${s.name} ${sum / s.marks.length}`);
+});
+end
+@ Գրադարանի գրքեր
+`books` զանգված (title, available)։ `borrow(title)` ֆունկցիան գրքը դարձնում է `available: false` և տպում «Վերցրիր ...» կամ «Զբաղված է»։
+> => Վերցրիր Հեքիաթներ | Զբաղված է
+sol:
+const books = [{ title: "Հեքիաթներ", available: true }, { title: "Տիեզերք", available: true }];
+function borrow(title) {
+  books.forEach(function (b) {
+    if (b.title === title) {
+      if (b.available) {
+        b.available = false;
+        console.log(`Վերցրիր ${title}`);
+      } else {
+        console.log("Զբաղված է");
+      }
+    }
+  });
+}
+borrow("Հեքիաթներ");
+borrow("Հեքիաթներ");
+end
+@ Պոկեմոնի զարգացում
+`poke = { name: "Չարմանդեր", level: 15, evolveAt: 16 }`։ `levelUp(p)` ավելացնում է level-ը, և եթե հասավ `evolveAt`-ին, անունը դառնում է «Չարմելեոն» և տպում «✨ Զարգացավ»։ Կանչիր 2 անգամ և տպիր անունը։
+> => ✨ Զարգացավ | Չարմելեոն
+sol:
+const poke = { name: "Չարմանդեր", level: 15, evolveAt: 16 };
+function levelUp(p) {
+  p.level++;
+  if (p.level === p.evolveAt) {
+    p.name = "Չարմելեոն";
+    console.log("✨ Զարգացավ");
+  }
+}
+levelUp(poke);
+levelUp(poke);
+console.log(poke.name);
+end
+@ Եղանակ քաղաքներով
+`weather = { Երևան: 30, Գյումրի: 22, Դիլիջան: 18 }`։ Հարցրու քաղաք և տպիր «Գյումրի՝ 22°» կամ «Տվյալ չկա»։
+> Գյումրի => Գյումրի՝ 22°
+> Սևան => Տվյալ չկա
+sol:
+const weather = { Երևան: 30, Գյումրի: 22, Դիլիջան: 18 };
+const c = prompt("Քաղաք");
+if (weather[c] === undefined) {
+  console.log("Տվյալ չկա");
+} else {
+  console.log(`${c}՝ ${weather[c]}°`);
+}
+end
+@ Ամենաերիտասարդ ընկերը
+`friends = [{ name: "Աննա", age: 12 }, { name: "Գոռ", age: 9 }, { name: "Լիլիթ", age: 11 }]`։ Տպիր ամենաերիտասարդին և միջին տարիքը։
+> => Գոռ | 10.666666666666666
+sol:
+const friends = [{ name: "Աննա", age: 12 }, { name: "Գոռ", age: 9 }, { name: "Լիլիթ", age: 11 }];
+let young = friends[0];
+let sum = 0;
+friends.forEach(function (f) {
+  sum += f.age;
+  if (f.age < young.age) {
+    young = f;
+  }
+});
+console.log(young.name);
+console.log(sum / friends.length);
+end
+# extra
+@ Օբյեկտի գաղտնիքը [kind:Գուշակիր արդյունքը]
+Գրիր, ինչ կտպի։
+code:
+const a = { n: 1 };
+const b = a;
+b.n = 5;
+const c = { n: a.n };
+c.n++;
+console.log(a.n);
+console.log(c.n);
+console.log(a === b);
+end
+@ Կոտրված օբյեկտ [kind:Գտիր սխալը]
+Կոդը պետք է տպի «Մուրկա 3»։ Գտիր 4 սխալը։
+code:
+const cat = { name = "Մուրկա", age: 3 }
+console.log(cat.Name, cat[age]);
+cat.age + 1;
+end
+sol:
+const cat = { name: "Մուրկա", age: 3 };
+console.log(cat.name, cat["age"]);
+end
+> => Մուրկա 3
+@ Կենդանաբանական այգու վիկտորինա [kind:Մինի խաղ]
+`animals` զանգված (name, fact)։ Ամեն կենդանու համար տպիր փաստը և հարցրու անունը։ Վերջում տպիր հաշիվը։
+> փիղ | կատու => Ես ունեմ կնճիթ | Ես ամենաարագն եմ | 1/2
+sol:
+const animals = [{ name: "փիղ", fact: "Ես ունեմ կնճիթ" }, { name: "ընձառյուծ", fact: "Ես ամենաարագն եմ" }];
+let score = 0;
+animals.forEach(function (a) {
+  console.log(a.fact);
+  if (prompt("Ո՞վ եմ ես") === a.name) {
+    score++;
+  }
+});
+console.log(`${score}/${animals.length}`);
+end
+@ Օբյեկտների մրցույթ [kind:Արագության մրցույթ] [min:5]
+Ո՞վ ամենաարագը կգրի։ `team = [{ name: "Ա", goals: 3 }, { name: "Բ", goals: 0 }, { name: "Գ", goals: 5 }]`։ Տպիր ընդհանուր գոլերը, լավագույն ռմբարկուին և գոլ չխփածներին։
+> => 8 | Գ | Բ
+sol:
+const team = [{ name: "Ա", goals: 3 }, { name: "Բ", goals: 0 }, { name: "Գ", goals: 5 }];
+let total = 0;
+let best = team[0];
+team.forEach(function (p) {
+  total += p.goals;
+  if (p.goals > best.goals) {
+    best = p;
+  }
+});
+console.log(total);
+console.log(best.name);
+team.forEach(function (p) {
+  if (p.goals === 0) {
+    console.log(p.name);
+  }
+});
+end
+@ Իմ տվյալների բազան [kind:Ազատ թեմա]
+Ստեղծիր օբյեկտների զանգված քո հետաքրքրությամբ (խաղեր, ֆուտբոլիստներ, մուլտեր)՝ 5 հատկությամբ, և գրիր ֆունկցիաներ փնտրելու, ֆիլտրելու և վիճակագրության համար։

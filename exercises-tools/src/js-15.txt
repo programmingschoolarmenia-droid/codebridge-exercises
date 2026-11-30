@@ -1,0 +1,653 @@
+# easy
+@ Լռելյայն անուն
+`greet(name = "ընկեր")` ֆունկցիան տպում է `Բարև, ...`։ Կանչիր առանց արգումենտի և «Անի»-ով։
+> => Բարև, ընկեր | Բարև, Անի
+sol:
+function greet(name = "ընկեր") {
+  console.log(`Բարև, ${name}`);
+}
+greet();
+greet("Անի");
+end
+@ Լռելյայն քանակ
+`stars(n = 3)`-ը տպում է `n` աստղ։ Կանչիր առանց թվի և 5-ով։
+> => *** | *****
+sol:
+function stars(n = 3) {
+  let t = "";
+  for (let i = 0; i < n; i++) {
+    t += "*";
+  }
+  console.log(t);
+}
+stars();
+stars(5);
+end
+@ Զեղչ լռելյայն
+`price(p, off = 10)`-ը վերադարձնում է զեղչված գինը։ Տպիր `price(1000)` և `price(1000, 50)`։
+> => 900 | 500
+sol:
+function price(p, off = 10) {
+  return p - p * off / 100;
+}
+console.log(price(1000));
+console.log(price(1000, 50));
+end
+@ Աստիճան լռելյայն
+`power(n, p = 2)`-ը վերադարձնում է `n`-ը `p` աստիճան։ Տպիր `power(5)` և `power(2, 3)`։
+> => 25 | 8
+sol:
+function power(n, p = 2) {
+  return Math.pow(n, p);
+}
+console.log(power(5));
+console.log(power(2, 3));
+end
+@ Ողջույն ժամով
+`hello(name, time = "օր")`-ը վերադարձնում է `Բարի օր, Անի`։ Տպիր 2 կանչ։
+> => Բարի օր, Անի | Բարի երեկո, Լևոն
+sol:
+function hello(name, time = "օր") {
+  return `Բարի ${time}, ${name}`;
+}
+console.log(hello("Անի"));
+console.log(hello("Լևոն", "երեկո"));
+end
+@ Աղյուսակ մինչև
+`table(n, to = 3)`-ը տպում է `n`-ի աղյուսակը 1-ից `to`։ Կանչիր `table(4)`։
+> => 4 | 8 | 12
+sol:
+function table(n, to = 3) {
+  for (let i = 1; i <= to; i++) {
+    console.log(n * i);
+  }
+}
+table(4);
+end
+@ Գլոբալ փոփոխական
+Ստեղծիր `let score = 0` ֆունկցիայից դուրս։ `addPoint()` ֆունկցիան ավելացնում է 1։ Կանչիր 3 անգամ և տպիր։
+> => 3
+sol:
+let score = 0;
+function addPoint() {
+  score++;
+}
+addPoint();
+addPoint();
+addPoint();
+console.log(score);
+end
+@ Տեղական փոփոխական
+Ֆունկցիայի ներսում ստեղծիր `let secret = "բանան"` և տպիր այն։ Ֆունկցիայից դուրս փորձիր տպել `secret`-ը, կարդա սխալը, հետո հեռացրու այդ տողը։
+> => բանան
+sol:
+function show() {
+  let secret = "բանան";
+  console.log(secret);
+}
+show();
+end
+@ Նույն անուն, տարբեր տեղ
+Դրսում `let x = 1`, ֆունկցիայի ներսում `let x = 2`։ Ներսում և դրսում տպիր `x`։
+> => 2 | 1
+sol:
+let x = 1;
+function f() {
+  let x = 2;
+  console.log(x);
+}
+f();
+console.log(x);
+end
+@ Կյանքեր
+Գլոբալ `let lives = 3`։ `hit()`-ը պակասեցնում է 1 և տպում մնացածը։ Կանչիր 2 անգամ։
+> => 2 | 1
+sol:
+let lives = 3;
+function hit() {
+  lives--;
+  console.log(lives);
+}
+hit();
+hit();
+end
+@ Հաշվիչ ֆունկցիաներ
+Գլոբալ `let count = 0`։ `plus()` և `minus()` ֆունկցիաներ։ Կանչիր `plus, plus, minus` և տպիր։
+> => 1
+sol:
+let count = 0;
+function plus() {
+  count++;
+}
+function minus() {
+  count--;
+}
+plus();
+plus();
+minus();
+console.log(count);
+end
+@ Զամբյուղ
+Գլոբալ `let cart = []`։ `add(item)`-ը ավելացնում է զանգվածին։ Ավելացրու 2 ապրանք և տպիր զանգվածը։
+> => ["հաց", "կաթ"]
+sol:
+let cart = [];
+function add(item) {
+  cart.push(item);
+}
+add("հաց");
+add("կաթ");
+console.log(cart);
+end
+@ Պարամետրը տեղական է
+`function change(n) { n = 100; }`։ Դրսում `let a = 5`։ Կանչիր `change(a)` և տպիր `a`։ Ինչու՞ չփոխվեց։
+> => 5
+sol:
+let a = 5;
+function change(n) {
+  n = 100;
+}
+change(a);
+console.log(a);
+end
+@ Return՝ գլոբալի փոխարեն
+`addTen(n)`-ը վերադարձնում է `n + 10`։ Արդյունքը վերագրիր նույն փոփոխականին՝ `a = addTen(a)`։
+> => 15
+sol:
+let a = 5;
+function addTen(n) {
+  return n + 10;
+}
+a = addTen(a);
+console.log(a);
+end
+@ Լռելյայն և prompt
+`ask(question = "Անունդ?")`-ը վերադարձնում է `prompt`-ի պատասխանը։ Կանչիր առանց արգումենտի և տպիր։
+> Անի => Անի
+sol:
+function ask(question = "Անունդ?") {
+  return prompt(question);
+}
+console.log(ask());
+end
+@ Միավորների գրանցում
+Գլոբալ `let total = 0`։ `addScore(points = 10)`-ը ավելացնում է։ Կանչիր `addScore()`, `addScore(5)`։ Տպիր։
+> => 15
+sol:
+let total = 0;
+function addScore(points = 10) {
+  total += points;
+}
+addScore();
+addScore(5);
+console.log(total);
+end
+@ Կոնստանտ գլոբալ
+`const TAX = 20` դրսում։ `withTax(p)`-ը վերադարձնում է գինը հարկով։ Տպիր 1000-ի համար։
+> => 1200
+sol:
+const TAX = 20;
+function withTax(p) {
+  return p + p * TAX / 100;
+}
+console.log(withTax(1000));
+end
+@ Բլոկի մեջ
+`if`-ի մեջ ստեղծիր `let msg = "Ներսում"` և տպիր այնտեղ։ `if`-ից դուրս տպիր `msg`-ի փոխարեն մեկ այլ գլոբալ փոփոխական։
+> => Ներսում | Դրսում
+sol:
+let out = "Դրսում";
+if (true) {
+  let msg = "Ներսում";
+  console.log(msg);
+}
+console.log(out);
+end
+@ Ցիկլի i
+`for (let i = 0; i < 3; i++)` ցիկլից հետո փորձիր տպել `i`։ Կարդա սխալը։ Ուղղիր՝ ստեղծելով `let last` դրսում և պահելով վերջին `i`-ն։
+> => 2
+sol:
+let last = 0;
+for (let i = 0; i < 3; i++) {
+  last = i;
+}
+console.log(last);
+end
+@ Բանկային հաշիվ
+Գլոբալ `let balance = 1000`։ `deposit(n)` և `withdraw(n)`։ `withdraw`-ը չի թույլ տալիս պակասել 0-ից։ Կատարիր `deposit(500)`, `withdraw(2000)`, `withdraw(300)`։
+> => 1500 | Գումարը չի բավարարում | 1200
+sol:
+let balance = 1000;
+function deposit(n) {
+  balance += n;
+  console.log(balance);
+}
+function withdraw(n) {
+  if (n > balance) {
+    console.log("Գումարը չի բավարարում");
+  } else {
+    balance -= n;
+    console.log(balance);
+  }
+}
+deposit(500);
+withdraw(2000);
+withdraw(300);
+end
+@ Տեղական գումար
+`sum(arr)`-ում `let s` տեղական է։ Կանչիր 2 անգամ տարբեր զանգվածներով։ Տես՝ `s`-ը ամեն անգամ նորից է սկսվում։
+> => 6 | 10
+sol:
+function sum(arr) {
+  let s = 0;
+  arr.forEach(function (n) {
+    s += n;
+  });
+  return s;
+}
+console.log(sum([1, 2, 3]));
+console.log(sum([10]));
+end
+@ Սխալ գլոբալ
+Ֆունկցիան ամեն կանչին պետք է վերադարձնի 1-ից 3 գումարը (6)։ Եթե `s`-ը դրսում է, 2-րդ անգամ սխալ կլինի։ Տեղափոխիր ներս։
+> => 6 | 6
+sol:
+function total() {
+  let s = 0;
+  for (let i = 1; i <= 3; i++) {
+    s += i;
+  }
+  return s;
+}
+console.log(total());
+console.log(total());
+end
+@ Կերպար
+`createHero(name, power = 50)`-ը վերադարձնում է `Ռոբի — ուժ 50`։ Տպիր 2 հերոս։
+> => Ռոբի — ուժ 50 | Մաքս — ուժ 90
+sol:
+function createHero(name, power = 50) {
+  return `${name} — ուժ ${power}`;
+}
+console.log(createHero("Ռոբի"));
+console.log(createHero("Մաքս", 90));
+end
+@ Ուղղանկյուն կամ քառակուսի
+`area(a, b = a)`-ը վերադարձնում է մակերեսը։ Եթե `b` չտաս, քառակուսի է։ Տպիր `area(4)` և `area(4, 5)`։
+> => 16 | 20
+sol:
+function area(a, b = a) {
+  return a * b;
+}
+console.log(area(4));
+console.log(area(4, 5));
+end
+@ Հարցեր լռելյայնով
+`quiz(q, answer, points = 1)`-ը տալիս է հարց, վերադարձնում է միավոր կամ 0։ Գլոբալ `score`-ին ավելացրու 2 հարցի արդյունքը (երկրորդը արժե 3)։
+> 4 | 9 => 4
+> 4 | 1 => 1
+sol:
+let score = 0;
+function quiz(q, answer, points = 1) {
+  if (prompt(q) === answer) {
+    return points;
+  }
+  return 0;
+}
+score += quiz("2 + 2", "4");
+score += quiz("3 × 3", "9", 3);
+console.log(score);
+end
+@ Ձայնի ուժգնություն
+Գլոբալ `let volume = 5`։ `up(step = 1)`, `down(step = 1)`։ Ձայնը չպետք է անցնի 0–10 սահմանից։ `up(4)`, `up(4)`, `down()`։ Տպիր։
+> => 9
+sol:
+let volume = 5;
+function up(step = 1) {
+  volume += step;
+  if (volume > 10) {
+    volume = 10;
+  }
+}
+function down(step = 1) {
+  volume -= step;
+  if (volume < 0) {
+    volume = 0;
+  }
+}
+up(4);
+up(4);
+down();
+console.log(volume);
+end
+@ Քանի՞ անգամ է կանչվել
+Գլոբալ `let calls = 0`։ `hello()`-ն ամեն կանչին ավելացնում է և տպում `Կանչ 1`։ Կանչիր 3 անգամ։
+> => Կանչ 1 | Կանչ 2 | Կանչ 3
+sol:
+let calls = 0;
+function hello() {
+  calls++;
+  console.log(`Կանչ ${calls}`);
+}
+hello();
+hello();
+hello();
+end
+@ Երկու հաշվիչ
+2 խաղացողի միավորներ՝ `p1`, `p2` գլոբալ։ `win(player)`-ը ավելացնում է ճիշտ խաղացողին։ `win(1)`, `win(2)`, `win(1)`։ Տպիր երկուսը։
+> => 2 | 1
+sol:
+let p1 = 0;
+let p2 = 0;
+function win(player) {
+  if (player === 1) {
+    p1++;
+  } else {
+    p2++;
+  }
+}
+win(1);
+win(2);
+win(1);
+console.log(p1);
+console.log(p2);
+end
+@ Խմբի բարևներ
+`greetAll(names, word = "Բարև")`-ը տպում է բարև ամեն անվան։ Կանչիր մի անգամ լռելյայնով, մի անգամ «Ողջույն»-ով։
+> => Բարև Անի | Բարև Լևոն | Ողջույն Անի | Ողջույն Լևոն
+sol:
+function greetAll(names, word = "Բարև") {
+  names.forEach(function (n) {
+    console.log(`${word} ${n}`);
+  });
+}
+greetAll(["Անի", "Լևոն"]);
+greetAll(["Անի", "Լևոն"], "Ողջույն");
+end
+@ Ձևաչափիր գինը
+`format(n, cur = "դրամ")`-ը վերադարձնում է `500 դրամ`։ Տպիր 500 և 5 «$»-ով։
+> => 500 դրամ | 5 $
+sol:
+function format(n, cur = "դրամ") {
+  return `${n} ${cur}`;
+}
+console.log(format(500));
+console.log(format(5, "$"));
+end
+# medium
+@ Խանութ
+Գլոբալ `let cart = []` և `let total = 0`։ `add(name, price, count = 1)`-ը ավելացնում է։ `show()`-ը տպում է ապրանքները և գումարը։
+> => հաց | կաթ | կաթ | Ընդամենը՝ 1300
+sol:
+let cart = [];
+let total = 0;
+function add(name, price, count = 1) {
+  for (let i = 0; i < count; i++) {
+    cart.push(name);
+    total += price;
+  }
+}
+function show() {
+  cart.forEach(function (x) {
+    console.log(x);
+  });
+  console.log(`Ընդամենը՝ ${total}`);
+}
+add("հաց", 300);
+add("կաթ", 500, 2);
+show();
+end
+@ Խաղի վիճակ
+Գլոբալ `hp = 100`, `coins = 0`։ `hit(dmg = 10)`, `coin(n = 1)`, `status()`։ Կատարիր `hit()`, `coin(5)`, `hit(30)`, `status()`։
+> => Կյանք՝ 60, մետաղադրամ՝ 5
+sol:
+let hp = 100;
+let coins = 0;
+function hit(dmg = 10) {
+  hp -= dmg;
+}
+function coin(n = 1) {
+  coins += n;
+}
+function status() {
+  console.log(`Կյանք՝ ${hp}, մետաղադրամ՝ ${coins}`);
+}
+hit();
+coin(5);
+hit(30);
+status();
+end
+@ Հերթ
+Գլոբալ `let queue = []`։ `join(name)`-ը ավելացնում է։ `serve()`-ը հեռացնում է վերջինին և վերադարձնում։ Եթե դատարկ է՝ «Հերթը դատարկ է»։
+> => Լևոն | Անի | Հերթը դատարկ է
+sol:
+let queue = [];
+function join(name) {
+  queue.push(name);
+}
+function serve() {
+  if (queue.length === 0) {
+    return "Հերթը դատարկ է";
+  }
+  return queue.pop();
+}
+join("Անի");
+join("Լևոն");
+console.log(serve());
+console.log(serve());
+console.log(serve());
+end
+@ Գաղտնաբառի փորձեր
+Գլոբալ `let tries = 0`։ `login(p, max = 3)`-ը ավելացնում է փորձը։ Ճիշտ (`"1234"`) է՝ «Մուտք»։ Փորձերը `max`-ից շատ են՝ «Արգելափակված»։ Կանչիր 4 անգամ սխալով, հետո ճիշտով։
+> => Սխալ | Սխալ | Սխալ | Արգելափակված | Արգելափակված
+sol:
+let tries = 0;
+function login(p, max = 3) {
+  tries++;
+  if (tries > max) {
+    return "Արգելափակված";
+  }
+  if (p === "1234") {
+    return "Մուտք";
+  }
+  return "Սխալ";
+}
+console.log(login("1"));
+console.log(login("2"));
+console.log(login("3"));
+console.log(login("4"));
+console.log(login("1234"));
+end
+@ Ջերմաստիճանի փոխարկիչ
+`convert(t, to = "F")`-ը փոխում է Ցելսիուսից Ֆարենհայտ (`"F"`) կամ Կելվին (`"K"`, + 273)։ Տպիր 3 կանչ։
+> => 50 | 283 | Սխալ միավոր
+sol:
+function convert(t, to = "F") {
+  if (to === "F") {
+    return t * 9 / 5 + 32;
+  } else if (to === "K") {
+    return t + 273;
+  }
+  return "Սխալ միավոր";
+}
+console.log(convert(10));
+console.log(convert(10, "K"));
+console.log(convert(10, "X"));
+end
+@ Ստուգիչ ֆունկցիաներ
+`isValidName(n)` (դատարկ չէ), `isValidAge(a, min = 5, max = 18)`։ `register(n, a)`-ը օգտագործում է երկուսը։
+> Անի | 10 => Գրանցված է
+> (դատարկ) | 10 => Սխալ անուն
+> Անի | 30 => Սխալ տարիք
+sol:
+function isValidName(n) {
+  return n.length > 0;
+}
+function isValidAge(a, min = 5, max = 18) {
+  return a >= min && a <= max;
+}
+function register(n, a) {
+  if (!isValidName(n)) {
+    return "Սխալ անուն";
+  }
+  if (!isValidAge(a)) {
+    return "Սխալ տարիք";
+  }
+  return "Գրանցված է";
+}
+let n = prompt("?");
+let a = Number(prompt("?"));
+console.log(register(n, a));
+end
+@ Վարկանիշ
+Գլոբալ `let ratings = []`։ `rate(n = 5)`-ը ավելացնում է գնահատական։ `average()`-ը վերադարձնում է միջինը։ `rate()`, `rate(3)`, `rate(4)`։
+> => 4
+sol:
+let ratings = [];
+function rate(n = 5) {
+  ratings.push(n);
+}
+function average() {
+  let s = 0;
+  ratings.forEach(function (r) {
+    s += r;
+  });
+  return s / ratings.length;
+}
+rate();
+rate(3);
+rate(4);
+console.log(average());
+end
+@ Երկու scope
+Գլոբալ `let level = 1`։ `levelUp()`-ում տեղական `let bonus = 50` և `level++`։ Տպիր ֆունկցիայի ներսում `level` և `bonus`, դրսում՝ միայն `level`։
+> => 2 50 | 2
+sol:
+let level = 1;
+function levelUp() {
+  let bonus = 50;
+  level++;
+  console.log(level, bonus);
+}
+levelUp();
+console.log(level);
+end
+@ Էջի կոճակներ
+`button(text, color = "blue")`-ը էջում գրում է `<button style="color: blue">Text</button>`։ Կանչիր 2 անգամ։
+> => <button style="color: blue">Խաղալ</button> | <button style="color: red">Դուրս</button>
+sol:
+function button(text, color = "blue") {
+  document.write(`<button style="color: ${color}">${text}</button>`);
+}
+button("Խաղալ");
+button("Դուրս", "red");
+end
+@ Մրցաշարի աղյուսակ
+Գլոբալ `names = []`, `points = []`։ `addTeam(name, pts = 0)`, `addPoints(i, p)`։ `print()`-ը տպում է `Արարատ — 3`։
+> => Արարատ — 3 | Փյունիկ — 1
+sol:
+let names = [];
+let points = [];
+function addTeam(name, pts = 0) {
+  names.push(name);
+  points.push(pts);
+}
+function addPoints(i, p) {
+  points[i] += p;
+}
+function print() {
+  names.forEach(function (n, i) {
+    console.log(`${n} — ${points[i]}`);
+  });
+}
+addTeam("Արարատ");
+addTeam("Փյունիկ", 1);
+addPoints(0, 3);
+print();
+end
+# extra
+@ Ո՞ր x-ը [kind:Գուշակիր արդյունքը]
+Առանց աշխատեցնելու գրիր արդյունքները։ Հետո ստուգիր։
+code:
+let x = 10;
+function a(x = 5) {
+  console.log(x);
+}
+function b() {
+  x = x + 1;
+}
+function c() {
+  let x = 100;
+  console.log(x);
+}
+a();
+a(7);
+b();
+c();
+console.log(x);
+end
+@ Չաշխատող հաշվիչ [kind:Գտիր սխալը]
+`add()`-ը պետք է ամեն կանչին ավելացնի 1, և ծրագիրը պետք է տպի 2։ Գտիր 3 սխալը։
+code:
+function add(step == 1) {
+  let count = 0;
+  count += step;
+}
+add();
+add();
+console.log(count);
+end
+sol:
+let count = 0;
+function add(step = 1) {
+  count += step;
+}
+add();
+add();
+console.log(count);
+end
+>> => 2
+@ Բանկոմատ [kind:Մինի խաղ]
+Ստեղծիր բանկոմատ ֆունկցիաներով՝ `deposit`, `withdraw`, `balance`։ Հարցրու հրաման, մինչև գրեն «վերջ»։ Գումարը հարցրու առանձին։
+> գցել | 500 | հանել | 200 | մնացորդ | վերջ => 1300
+sol:
+let money = 1000;
+function deposit(n) {
+  money += n;
+}
+function withdraw(n) {
+  if (n <= money) {
+    money -= n;
+  }
+}
+function balance() {
+  console.log(money);
+}
+let cmd = prompt("?");
+while (cmd !== "վերջ") {
+  if (cmd === "գցել") {
+    deposit(Number(prompt("?")));
+  } else if (cmd === "հանել") {
+    withdraw(Number(prompt("?")));
+  } else if (cmd === "մնացորդ") {
+    balance();
+  }
+  cmd = prompt("?");
+}
+end
+@ Արագ լռելյայններ [kind:Արագության մրցույթ] [min:4]
+Ո՞վ կգրի ամենաարագը։ `repeat(word, n = 2)`-ը վերադարձնում է բառը `n` անգամ միացրած։ Տպիր `repeat("հա")` և `repeat("օ", 4)`։
+> => հահա | օօօօ
+sol:
+function repeat(word, n = 2) {
+  let t = "";
+  for (let i = 0; i < n; i++) {
+    t += word;
+  }
+  return t;
+}
+console.log(repeat("հա"));
+console.log(repeat("օ", 4));
+end
+@ Իմ խաղի շարժիչը [kind:Ազատ թեմա]
+Ստեղծիր քո խաղի վիճակը գլոբալ փոփոխականներով (կյանք, միավոր, մակարդակ)։ Գրիր 4 ֆունկցիա, որոնք փոխում են դրանք, և 1 ֆունկցիա, որը ցույց է տալիս վիճակը։

@@ -1,0 +1,661 @@
+# easy
+@ Ֆոկուս կոճակով
+`useRef`-ով միացրու input-ին (`ref={inputRef}`)։ «✏️ Գրել» կոճակը կանչում է `inputRef.current.focus()`։
+sol:
+import { useRef } from "react";
+
+export default function App() {
+  const inputRef = useRef(null);
+  return (
+    <div>
+      <input ref={inputRef} placeholder="Այստեղ" />
+      <button onClick={() => inputRef.current.focus()}>✏️ Գրել</button>
+    </div>
+  );
+}
+end
+test:
+await click("button");
+ok(document.activeElement === $("input"), "ֆոկուսը input-ում չէ");
+end
+@ Ֆոկուս բեռնվելիս
+Էջը բացվելիս որոնման input-ը ինքը ֆոկուս ստանա (`useEffect` + ref)։
+sol:
+import { useRef, useEffect } from "react";
+
+export default function App() {
+  const ref = useRef(null);
+  useEffect(() => {
+    ref.current.focus();
+  }, []);
+  return <input ref={ref} placeholder="🔍 Որոնել" />;
+}
+end
+test:
+ok(document.activeElement === $("input"), "ֆոկուս չկա");
+end
+@ Կարդա առանց state-ի
+Input `ref`-ով (առանց state-ի)։ «Ասա» կոճակը `alert`-ով ցույց է տալիս `ref.current.value`-ն։
+sol:
+import { useRef } from "react";
+
+export default function App() {
+  const ref = useRef(null);
+  return (
+    <div>
+      <input ref={ref} />
+      <button onClick={() => alert(ref.current.value)}>Ասա</button>
+    </div>
+  );
+}
+end
+test:
+$("input").value = "Բարև";
+await click("button");
+eq(alerts[0], "Բարև");
+end
+@ Մաքրիր և ֆոկուս
+Input `ref`-ով։ «Մաքրել» կոճակը դատարկում է այն (`ref.current.value = ""`) և ֆոկուս տալիս։
+sol:
+import { useRef } from "react";
+
+export default function App() {
+  const ref = useRef(null);
+  const clear = () => {
+    ref.current.value = "";
+    ref.current.focus();
+  };
+  return (
+    <div>
+      <input ref={ref} />
+      <button onClick={clear}>Մաքրել</button>
+    </div>
+  );
+}
+end
+test:
+$("input").value = "աղբ";
+await click("button");
+eq(val("input"), "");
+ok(document.activeElement === $("input"), "ֆոկուս չկա");
+end
+@ Render-ների հաշվիչ
+`useRef(0)`-ով հաշվիր, թե քանի անգամ է կոմպոնենտը render եղել (ամեն render-ում `renders.current++`)։ Կոճակով փոխիր state։
+sol:
+import { useState, useRef } from "react";
+
+export default function App() {
+  const [n, setN] = useState(0);
+  const renders = useRef(0);
+  renders.current++;
+  return (
+    <div>
+      <button onClick={() => setN(n + 1)}>Սեղմիր ({n})</button>
+      <p>Render՝ {renders.current}</p>
+    </div>
+  );
+}
+end
+test:
+await click("button");
+await click("button");
+eq(text("p"), "Render՝ 3");
+end
+@ Գույն ref-ով
+`div` `ref`-ով։ Կոճակը նրա `style.background`-ը դարձնում է պատահական գույն (`ref.current.style.background = ...`)։
+sol:
+import { useRef } from "react";
+
+const colors = ["tomato", "gold", "skyblue", "violet", "lightgreen"];
+
+export default function App() {
+  const box = useRef(null);
+  const paint = () => {
+    box.current.style.background = colors[Math.floor(Math.random() * colors.length)];
+  };
+  return (
+    <div>
+      <div ref={box} style={{ width: "150px", height: "150px", background: "#eee" }}></div>
+      <button onClick={paint}>🎨</button>
+    </div>
+  );
+}
+end
+test:
+await click("button");
+ok(["tomato", "gold", "skyblue", "violet", "lightgreen"].includes($("#root div div").style.backgroundColor), "գույնը չփոխվեց");
+end
+@ Վիդեոյի կառավարում
+`video` (`video-ball.mp4`) `ref`-ով և կոճակներ «▶»/«⏸» (`ref.current.play()`, `pause()`)։
+sol:
+import { useRef } from "react";
+
+export default function App() {
+  const v = useRef(null);
+  return (
+    <div>
+      <video ref={v} src="@/video-ball.mp4" width="320" muted />
+      <br />
+      <button onClick={() => v.current.play()}>▶</button>
+      <button onClick={() => v.current.pause()}>⏸</button>
+    </div>
+  );
+}
+end
+test:
+ok($("video"), "վիդեո չկա");
+end
+@ Իջնել ներքև
+Երկար էջ։ Վերևի կոճակ «⬇ Ներքև» `ref.current.scrollIntoView()`-ով տանում է վերջի բաժնին։
+sol:
+import { useRef } from "react";
+
+export default function App() {
+  const end = useRef(null);
+  return (
+    <div>
+      <button onClick={() => end.current.scrollIntoView()}>⬇ Ներքև</button>
+      <div style={{ height: "1500px", background: "#f1f3f5" }}>Երկար տեքստ…</div>
+      <h2 ref={end}>🏁 Վերջ</h2>
+    </div>
+  );
+}
+end
+test:
+await click("button");
+ok(scrollY > 500, "ներքև չիջավ");
+end
+@ Թեմայի կոնտեքստ
+`const ThemeContext = createContext("light")`։ `App`-ը `<ThemeContext.Provider value="dark">`, իսկ ներքևի `Box`-ը `useContext`-ով կարդում է թեման և ներկվում։
+sol:
+import { createContext, useContext } from "react";
+
+const ThemeContext = createContext("light");
+
+function Box() {
+  const theme = useContext(ThemeContext);
+  return <div style={{ padding: "20px", background: theme === "dark" ? "#222" : "#fff", color: theme === "dark" ? "#fff" : "#222" }}>Թեմա՝ {theme}</div>;
+}
+
+export default function App() {
+  return (
+    <ThemeContext.Provider value="dark">
+      <Box />
+    </ThemeContext.Provider>
+  );
+}
+end
+test:
+eq(text("#root div"), "Թեմա՝ dark");
+end
+@ Օգտատիրոջ անունը ամեն տեղ
+`UserContext`՝ `"Արամ"`։ `Header`-ը և `Footer`-ը (ներսում `App`-ի) երկուսն էլ `useContext`-ով ցույց են տալիս անունը՝ առանց props-ի։
+sol:
+import { createContext, useContext } from "react";
+
+const UserContext = createContext("");
+
+function Header() {
+  const user = useContext(UserContext);
+  return <h2>👋 Բարև, {user}</h2>;
+}
+
+function Footer() {
+  const user = useContext(UserContext);
+  return <footer>Մուտք է գործել՝ {user}</footer>;
+}
+
+export default function App() {
+  return (
+    <UserContext.Provider value="Արամ">
+      <Header />
+      <p>…</p>
+      <Footer />
+    </UserContext.Provider>
+  );
+}
+end
+test:
+eq(text("h2"), "👋 Բարև, Արամ");
+eq(text("footer"), "Մուտք է գործել՝ Արամ");
+end
+@ Լռելյայն արժեք
+Եթե կոմպոնենտը Provider-ից դուրս է, `useContext`-ը վերադարձնում է `createContext`-ի լռելյայն արժեքը։ Ցույց տուր դա 2 `Lang` կոմպոնենտով՝ մեկը Provider-ի մեջ («en»), մյուսը՝ դուրս («hy»)։
+sol:
+import { createContext, useContext } from "react";
+
+const LangContext = createContext("hy");
+
+function Lang() {
+  const lang = useContext(LangContext);
+  return <p>🌐 {lang}</p>;
+}
+
+export default function App() {
+  return (
+    <div>
+      <LangContext.Provider value="en">
+        <Lang />
+      </LangContext.Provider>
+      <Lang />
+    </div>
+  );
+}
+end
+test:
+eq($$("p").map((p) => p.textContent).join(","), "🌐 en,🌐 hy");
+end
+@ Լրացրու context-ը [kind:Լրացրու բացերը]
+Լրացրու, որ `Score`-ը ցույց տա «🏆 42»։
+code:
+import { createContext, ___ } from "react";
+
+const ScoreContext = ___(0);
+
+function Score() {
+  const score = useContext(___);
+  return <h1>🏆 {score}</h1>;
+}
+
+export default function App() {
+  return (
+    <ScoreContext.___ value={___}>
+      <Score />
+    </ScoreContext.Provider>
+  );
+}
+end
+sol:
+import { createContext, useContext } from "react";
+
+const ScoreContext = createContext(0);
+
+function Score() {
+  const score = useContext(ScoreContext);
+  return <h1>🏆 {score}</h1>;
+}
+
+export default function App() {
+  return (
+    <ScoreContext.Provider value={42}>
+      <Score />
+    </ScoreContext.Provider>
+  );
+}
+end
+test:
+eq(text("h1"), "🏆 42");
+end
+@ Ե՞րբ ref, ե՞րբ state [kind:Հարց]
+Ինչո՞ւ `ref.current`-ը փոխելիս էկրանը չի թարմանում, իսկ state-ը փոխելիս՝ թարմանում է։ Բեր մեկ օրինակ, երբ ref-ն է ավելի լավ, և մեկը, երբ state-ը։
+# medium
+@ Մութ ռեժիմ context-ով
+`ThemeContext`-ի մեջ դիր և՛ `theme`, և՛ `toggle` ֆունկցիան (`value={{ theme, toggle }}`)։ Խորը `ThemeButton`-ը փոխում է թեման, իսկ `Page`-ը ներկվում է։
+sol:
+import { useState, createContext, useContext } from "react";
+
+const ThemeContext = createContext(null);
+
+function ThemeButton() {
+  const { theme, toggle } = useContext(ThemeContext);
+  return <button onClick={toggle}>{theme === "dark" ? "☀️ Լույս" : "🌙 Մութ"}</button>;
+}
+
+function Toolbar() {
+  return (
+    <div>
+      <ThemeButton />
+    </div>
+  );
+}
+
+function Page() {
+  const { theme } = useContext(ThemeContext);
+  return (
+    <main className="page" style={{ background: theme === "dark" ? "#111" : "#fff", color: theme === "dark" ? "#fff" : "#111", padding: "30px" }}>
+      <Toolbar />
+      <p>Թեման՝ {theme}</p>
+    </main>
+  );
+}
+
+export default function App() {
+  const [theme, setTheme] = useState("light");
+  const toggle = () => setTheme(theme === "light" ? "dark" : "light");
+  return (
+    <ThemeContext.Provider value={{ theme, toggle }}>
+      <Page />
+    </ThemeContext.Provider>
+  );
+}
+end
+test:
+await click("button");
+eq(text("p"), "Թեման՝ dark");
+eq($(".page").style.backgroundColor, "rgb(17, 17, 17)");
+end
+@ Զամբյուղի context
+`CartContext` (`cart`, `add`)։ `ProductList`-ում «Ավելացնել» կոճակներ, իսկ `Header`-ում 🛒-ի կողքին քանակը։ Ոչ մի props։
+sol:
+import { useState, createContext, useContext } from "react";
+
+const CartContext = createContext(null);
+
+function Header() {
+  const { cart } = useContext(CartContext);
+  return <h2>🛒 {cart.length}</h2>;
+}
+
+function ProductList() {
+  const { add } = useContext(CartContext);
+  return (
+    <div>
+      {["🍎", "🍌", "🍇"].map((p) => (
+        <button key={p} onClick={() => add(p)} style={{ fontSize: "24px", margin: "4px" }}>
+          {p} +
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export default function App() {
+  const [cart, setCart] = useState([]);
+  const add = (item) => setCart([...cart, item]);
+  return (
+    <CartContext.Provider value={{ cart, add }}>
+      <Header />
+      <ProductList />
+    </CartContext.Provider>
+  );
+}
+end
+test:
+await click($$("button")[0]);
+await click($$("button")[2]);
+eq(text("h2"), "🛒 2");
+end
+@ Վայրկյանաչափ ref-ով
+Վայրկյանաչափ «Սկսել», «Կանգնեցնել»։ Ինտերվալի id-ն պահիր `useRef`-ում (`timer.current = setInterval(...)`), որ կանգնեցնելիս `clearInterval(timer.current)`։
+sol:
+import { useState, useRef } from "react";
+
+export default function App() {
+  const [sec, setSec] = useState(0);
+  const timer = useRef(null);
+  const start = () => {
+    if (timer.current) return;
+    timer.current = setInterval(() => setSec((s) => s + 1), 1000);
+  };
+  const stop = () => {
+    clearInterval(timer.current);
+    timer.current = null;
+  };
+  return (
+    <div>
+      <h1>⏱ {sec}</h1>
+      <button onClick={start}>Սկսել</button>
+      <button onClick={stop}>Կանգնեցնել</button>
+    </div>
+  );
+}
+end
+test:
+await click("button");
+await click("button");
+await tick(3000);
+await click($$("button")[1]);
+await tick(3000);
+eq(text("h1"), "⏱ 3");
+eq(timersLeft(), 0);
+end
+@ Նախորդ արժեքը
+Հաշվիչ, որի տակ երևում է նախորդ արժեքը՝ «Հիմա՝ 3, նախկինում՝ 2» (նախորդը պահիր `useRef`-ում `useEffect`-ով)։
+sol:
+import { useState, useRef, useEffect } from "react";
+
+export default function App() {
+  const [n, setN] = useState(0);
+  const prev = useRef(0);
+  useEffect(() => {
+    prev.current = n;
+  }, [n]);
+  return (
+    <div>
+      <button onClick={() => setN(n + 1)}>+1</button>
+      <p>Հիմա՝ {n}, նախկինում՝ {prev.current}</p>
+    </div>
+  );
+}
+end
+test:
+await click("button");
+await click("button");
+await click("button");
+eq(text("p"), "Հիմա՝ 3, նախկինում՝ 2");
+end
+@ Լեզվի փոխարկիչ [kind:Ավելացրու ֆունկցիա]
+Այս կայքին ավելացրու `LangContext` և կոճակներ «ՀԱՅ / ENG», որ բոլոր կոմպոնենտների տեքստը փոխվի։
+code:
+function Title() {
+  return <h1>Բարի գալուստ</h1>;
+}
+
+function Button() {
+  return <button>Սկսել</button>;
+}
+
+export default function App() {
+  return (
+    <div>
+      <Title />
+      <Button />
+    </div>
+  );
+}
+end
+sol:
+import { useState, createContext, useContext } from "react";
+
+const LangContext = createContext("hy");
+const words = {
+  hy: { title: "Բարի գալուստ", start: "Սկսել" },
+  en: { title: "Welcome", start: "Start" },
+};
+
+function Title() {
+  const lang = useContext(LangContext);
+  return <h1>{words[lang].title}</h1>;
+}
+
+function Button() {
+  const lang = useContext(LangContext);
+  return <button className="go">{words[lang].start}</button>;
+}
+
+export default function App() {
+  const [lang, setLang] = useState("hy");
+  return (
+    <LangContext.Provider value={lang}>
+      <button onClick={() => setLang("hy")}>ՀԱՅ</button>
+      <button onClick={() => setLang("en")}>ENG</button>
+      <Title />
+      <Button />
+    </LangContext.Provider>
+  );
+}
+end
+test:
+await click($$("button")[1]);
+eq(text("h1"), "Welcome");
+eq(text(".go"), "Start");
+end
+# extra
+@ current-ը մոռացել են [kind:Գտիր սխալը]
+Կոճակը սեղմելիս սխալ է դուրս գալիս, իսկ ներքևի կոմպոնենտը թեման չի տեսնում։ Գտիր 3 սխալը։
+code:
+import { useRef, createContext, useContext } from "react";
+
+const ThemeContext = createContext("light");
+
+function Box() {
+  const theme = useContext("ThemeContext");
+  return <p>{theme}</p>;
+}
+
+export default function App() {
+  const ref = useRef(null);
+  return (
+    <div>
+      <input ref="ref" />
+      <button onClick={() => ref.focus()}>Ֆոկուս</button>
+      <ThemeContext.Provider value="dark">
+        <Box />
+      </ThemeContext.Provider>
+    </div>
+  );
+}
+end
+sol:
+import { useRef, createContext, useContext } from "react";
+
+const ThemeContext = createContext("light");
+
+function Box() {
+  const theme = useContext(ThemeContext);
+  return <p>{theme}</p>;
+}
+
+export default function App() {
+  const ref = useRef(null);
+  return (
+    <div>
+      <input ref={ref} />
+      <button onClick={() => ref.current.focus()}>Ֆոկուս</button>
+      <ThemeContext.Provider value="dark">
+        <Box />
+      </ThemeContext.Provider>
+    </div>
+  );
+}
+end
+test:
+await click("button");
+eq(text("p"), "dark");
+ok(document.activeElement === $("input"), "ֆոկուս չկա");
+end
+@ Ի՞նչ կերևա էկրանին [kind:Գուշակիր արդյունքը]
+Կոճակին սեղմում ենք 3 անգամ։ Ի՞նչ թիվ կերևա և ինչո՞ւ։
+code:
+import { useRef } from "react";
+
+export default function App() {
+  const count = useRef(0);
+  return (
+    <div>
+      <h1>{count.current}</h1>
+      <button onClick={() => (count.current = count.current + 1)}>+1</button>
+    </div>
+  );
+}
+end
+test:
+await click("button");
+await click("button");
+await click("button");
+eq(text("h1"), "0");
+end
+@ Ռեակցիայի խաղ [kind:Մինի խաղ]
+«Սկսել»-ից պատահական 1–3 վայրկյան հետո էկրանը կանաչում է։ Որքան արագ սեղմես, այնքան լավ։ Ժամանակը պահիր `useRef`-ում (`Date.now()`) և ցույց տուր «⚡ 320 մվ»։ Շուտ սեղմելը՝ «Շատ շուտ 😅»։
+sol:
+import { useState, useRef } from "react";
+
+export default function App() {
+  const [phase, setPhase] = useState("idle");
+  const [result, setResult] = useState("");
+  const start = useRef(0);
+  const timer = useRef(null);
+  const begin = () => {
+    setPhase("wait");
+    setResult("");
+    timer.current = setTimeout(() => {
+      start.current = Date.now();
+      setPhase("go");
+    }, 1000 + Math.floor(Math.random() * 2000));
+  };
+  const press = () => {
+    if (phase === "wait") {
+      clearTimeout(timer.current);
+      setResult("Շատ շուտ 😅");
+      setPhase("idle");
+    } else if (phase === "go") {
+      setResult(`⚡ ${Date.now() - start.current} մվ`);
+      setPhase("idle");
+    }
+  };
+  const bg = phase === "go" ? "limegreen" : phase === "wait" ? "tomato" : "#eee";
+  return (
+    <div>
+      <div className="pad" onClick={press} style={{ width: "320px", height: "180px", background: bg, borderRadius: "16px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "24px" }}>
+        {phase === "wait" ? "Սպասիր…" : phase === "go" ? "ՍԵՂՄԻՐ!" : result || "👆"}
+      </div>
+      <button onClick={begin}>Սկսել</button>
+    </div>
+  );
+}
+end
+test:
+await click("button");
+await click(".pad");
+eq(text(".pad"), "Շատ շուտ 😅");
+await click("button");
+await tick(3000);
+eq(text(".pad"), "ՍԵՂՄԻՐ!");
+await click(".pad");
+ok(text(".pad").startsWith("⚡"), "արդյունք չկա");
+end
+@ Context մրցույթ [kind:Արագության մրցույթ] [min:12]
+Ո՞վ ամենաարագը կստեղծի `AuthContext` (`user`, `login`, `logout`)։ `Navbar`-ը ցույց է տալիս «Մուտք» կամ «👤 Աննա | Ելք», իսկ `Page`-ը՝ «Բարև, Աննա» կամ «Խնդրում ենք մուտք գործել»։
+sol:
+import { useState, createContext, useContext } from "react";
+
+const AuthContext = createContext(null);
+
+function Navbar() {
+  const { user, login, logout } = useContext(AuthContext);
+  return (
+    <nav style={{ background: "#222", color: "white", padding: "10px" }}>
+      {user ? (
+        <span>
+          👤 {user} | <button onClick={logout}>Ելք</button>
+        </span>
+      ) : (
+        <button onClick={() => login("Աննա")}>Մուտք</button>
+      )}
+    </nav>
+  );
+}
+
+function Page() {
+  const { user } = useContext(AuthContext);
+  return <h1>{user ? `Բարև, ${user}` : "Խնդրում ենք մուտք գործել"}</h1>;
+}
+
+export default function App() {
+  const [user, setUser] = useState(null);
+  return (
+    <AuthContext.Provider value={{ user, login: setUser, logout: () => setUser(null) }}>
+      <Navbar />
+      <Page />
+    </AuthContext.Provider>
+  );
+}
+end
+test:
+await click("button");
+eq(text("h1"), "Բարև, Աննա");
+await click("button");
+eq(text("h1"), "Խնդրում ենք մուտք գործել");
+end
+@ Իմ գլոբալ կարգավորումները [kind:Ազատ թեմա]
+Ստեղծիր `SettingsContext` (թեմա, լեզու, տառաչափ) և կարգավորումների էջ, որը փոխում է ամբողջ հավելվածի տեսքը։ Օգտագործիր `useRef` մի տեղ, որտեղ պետք է ֆոկուս կամ scroll։

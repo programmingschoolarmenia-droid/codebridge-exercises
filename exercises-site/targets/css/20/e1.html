@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<title>Քայլ 11. Կենդանի քարտեր</title>
+<style>
+.section { padding: 34px 20px; font-family: Arial, sans-serif; text-align: center; }
+.section-title { margin: 0 0 22px; font-size: 34px; color: #3399ff; }
+.cards { display: flex; flex-wrap: wrap; justify-content: center; }
+.card { width: 270px; margin: 10px; background-color: white; border-radius: 16px; box-shadow: 0 4px 14px lightgray; overflow: hidden; box-sizing: border-box; }
+.card-pic { width: 270px; height: 170px; }
+.card-name { margin: 14px 0 18px; font-size: 22px; }
+.card { transition: transform 0.3s, box-shadow 0.3s; }
+.card:hover { transform: translate(0, -8px); box-shadow: 0 12px 26px gray; }
+</style>
+</head>
+<body>
+<div class="section" id="places">
+  <h2 class="section-title">Մեր վայրերը</h2>
+  <div class="cards">
+    <div class="card"><img class="card-pic" src="../../../assets/sea.svg" alt="Ծով"><div class="card-name">Ծով</div></div>
+    <div class="card"><img class="card-pic" src="../../../assets/forest.svg" alt="Անտառ"><div class="card-name">Անտառ</div></div>
+    <div class="card"><img class="card-pic" src="../../../assets/city.svg" alt="Քաղաք"><div class="card-name">Քաղաք</div></div>
+  </div>
+</div>
+</body>
+</html>

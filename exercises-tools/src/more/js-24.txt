@@ -1,0 +1,309 @@
+# easy
+@ Գծիկով միացում
+`["2026", "12", "01"]`-ը `join("-")`-ով դարձրու ամսաթիվ։
+> => 2026-12-01
+sol:
+console.log(["2026", "12", "01"].join("-"));
+end
+@ Առանց բացատի
+`["Code", "Bridge"]`-ը միացրու առանց բացատի։
+> => CodeBridge
+sol:
+console.log(["Code", "Bridge"].join(""));
+end
+@ Ստորակետից զանգված և քանակ
+Հարցրու ընկերների անուններ ստորակետով («Աննա,Գոռ,Մարի»)։ `split(",")`-ով տպիր քանակը։
+> Աննա,Գոռ,Մարի => 3
+sol:
+const names = prompt("Անուններ").split(",");
+console.log(names.length);
+end
+@ Առաջին բառը
+Հարցրու նախադասություն և տպիր առաջին բառը (`split(" ")[0]`)։
+> Արևը շողում է => Արևը
+sol:
+console.log(prompt("Նախադասություն").split(" ")[0]);
+end
+@ Վերջին բառը
+Հարցրու նախադասություն և տպիր վերջին բառը։
+> Ես սիրում եմ ծով => ծով
+sol:
+const w = prompt("Նախադասություն").split(" ");
+console.log(w[w.length - 1]);
+end
+@ Կա՞ միրգը
+`basket = ["խնձոր", "տանձ"]`։ Հարցրու միրգ և `includes`-ով ասա «Կա ✅» կամ «Չկա ❌»։
+> տանձ => Կա ✅
+> սալոր => Չկա ❌
+sol:
+const basket = ["խնձոր", "տանձ"];
+console.log(basket.includes(prompt("Միրգ")) ? "Կա ✅" : "Չկա ❌");
+end
+@ Արգելված բառ
+Հարցրու հաղորդագրություն։ Եթե պարունակում է «հիմար», տպիր «Քաղաքավարի եղիր 🙏», այլապես հաղորդագրությունը։
+> դու հիմար ես => Քաղաքավարի եղիր 🙏
+> բարև => բարև
+sol:
+const m = prompt("Հաղորդագրություն");
+console.log(m.includes("հիմար") ? "Քաղաքավարի եղիր 🙏" : m);
+end
+@ slice մեջտեղից
+`days = ["երկ", "երք", "չրք", "հնգ", "ուրբ"]`։ `slice(1, 4)`-ով տպիր մեջտեղի 3 օրը։
+> => ["երք", "չրք", "հնգ"]
+sol:
+const days = ["երկ", "երք", "չրք", "հնգ", "ուրբ"];
+console.log(days.slice(1, 4));
+end
+@ Վերջին 3-ը slice-ով
+`scores = [5, 8, 6, 9, 10]`։ Տպիր վերջին 3-ը (`slice(-3)`)։
+> => [6, 9, 10]
+sol:
+console.log([5, 8, 6, 9, 10].slice(-3));
+end
+@ Տողի կտոր
+Հարցրու բառ և տպիր առաջին 3 տառը (`slice(0, 3)`)։
+> ծիածան => ծիա
+sol:
+console.log(prompt("Բառ").slice(0, 3));
+end
+@ Ջնջիր երկրորդը
+`team = ["Ա", "Բ", "Գ", "Դ"]`։ `splice(1, 1)`-ով ջնջիր երկրորդը և տպիր զանգվածը։
+> => ["Ա", "Գ", "Դ"]
+sol:
+const team = ["Ա", "Բ", "Գ", "Դ"];
+team.splice(1, 1);
+console.log(team);
+end
+@ Տեղադրիր սկզբում
+`queue = ["Գոռ", "Մարի"]`։ `splice(0, 0, "Աննա")`-ով դիր Աննային առաջինը։
+> => ["Աննա", "Գոռ", "Մարի"]
+sol:
+const queue = ["Գոռ", "Մարի"];
+queue.splice(0, 0, "Աննա");
+console.log(queue);
+end
+@ Փոխարինիր splice-ով
+`colors = ["կարմիր", "կանաչ", "կապույտ"]`։ «կանաչ»-ը փոխարինիր «դեղին»-ով `splice`-ով։
+> => ["կարմիր", "դեղին", "կապույտ"]
+sol:
+const colors = ["կարմիր", "կանաչ", "կապույտ"];
+colors.splice(1, 1, "դեղին");
+console.log(colors);
+end
+@ Arrow քառակուսի
+`const sq = (n) => n * n`։ Տպիր `sq(12)`։
+> => 144
+sol:
+const sq = (n) => n * n;
+console.log(sq(12));
+end
+@ Arrow ողջույն
+Գրիր arrow ֆունկցիա `hi(name)`, որը template literal-ով վերադարձնում է «Բարև, Լևոն!»։ Հարցրու անուն և տպիր։
+> Լևոն => Բարև, Լևոն!
+sol:
+const hi = (name) => `Բարև, ${name}!`;
+console.log(hi(prompt("Անուն")));
+end
+@ Arrow 2 պարամետրով
+`const avg = (a, b) => (a + b) / 2`։ Տպիր `avg(7, 10)`։
+> => 8.5
+sol:
+const avg = (a, b) => (a + b) / 2;
+console.log(avg(7, 10));
+end
+@ Ternary տարիք
+Հարցրու տարիքը։ Մեկ տողով (`? :`) տպիր «Չափահաս» կամ «Երեխա»։
+> 20 => Չափահաս
+> 9 => Երեխա
+sol:
+const a = Number(prompt("Տարիք"));
+console.log(a >= 18 ? "Չափահաս" : "Երեխա");
+end
+@ Ternary էմոջի
+Հարցրու ջերմաստիճանը։ `? :`-ով տպիր «🥵» (>25) կամ «🥶»։
+> 30 => 🥵
+> 5 => 🥶
+sol:
+const t = Number(prompt("°C"));
+console.log(t > 25 ? "🥵" : "🥶");
+end
+@ forEach arrow-ով
+`["🐱", "🐶", "🐭"].forEach(...)` arrow-ով տպիր ամեն մեկը։
+> => 🐱 | 🐶 | 🐭
+sol:
+["🐱", "🐶", "🐭"].forEach((a) => console.log(a));
+end
+@ Քանի՞ բառ
+Հարցրու նախադասություն և տպիր բառերի քանակը։
+> Ես սիրում եմ ծրագրավորել => 4
+sol:
+console.log(prompt("Նախադասություն").split(" ").length);
+end
+@ Տառերից զանգված
+Հարցրու բառ և տպիր նրա տառերը ստորակետով (`split("")` և `join(", ")`)։
+> կոդ => կ, ո, դ
+sol:
+console.log(prompt("Բառ").split("").join(", "));
+end
+@ Մեծատառ առաջին տառ
+Հարցրու անուն փոքրատառով։ Առաջին տառը թող մնա, բայց ավելացրու «⭐» սկզբում և վերջում `join`-ով։
+> աննա => ⭐ աննա ⭐
+sol:
+console.log(["⭐", prompt("Անուն"), "⭐"].join(" "));
+end
+@ Լրացրու մեթոդները [kind:Լրացրու բացերը]
+Լրացրու, որ տպի «արև-ծով-լեռ»։
+code:
+const s = "արև ծով լեռ";
+console.log(s.___(" ").___("-"));
+end
+> => արև-ծով-լեռ
+sol:
+const s = "արև ծով լեռ";
+console.log(s.split(" ").join("-"));
+end
+@ Լրացրու arrow-ը [kind:Լրացրու բացերը]
+Լրացրու, որ `isEven(4)`-ը տպի «զույգ»։
+code:
+const isEven = (n) ___ n % 2 === 0 ___ "զույգ" ___ "կենտ";
+console.log(isEven(4));
+end
+> => զույգ
+sol:
+const isEven = (n) => n % 2 === 0 ? "զույգ" : "կենտ";
+console.log(isEven(4));
+end
+# medium
+@ Սկզբնատառեր
+Հարցրու անուն և ազգանուն մեկ տողով։ Տպիր սկզբնատառերը կետով («Ա.Ս.»)։
+> Աննա Սարգսյան => Ա.Ս.
+sol:
+const p = prompt("Անուն Ազգանուն").split(" ");
+console.log(`${p[0].slice(0, 1)}.${p[1].slice(0, 1)}.`);
+end
+@ Հերթի կառավարում
+`queue = ["Ա", "Բ", "Գ"]`։ Սպասարկիր առաջինին (`splice(0, 1)`), ավելացրու «Դ» վերջում, «VIP»-ին դիր առաջինը։ Տպիր հերթը։
+> => ["VIP", "Բ", "Գ", "Դ"]
+sol:
+const queue = ["Ա", "Բ", "Գ"];
+queue.splice(0, 1);
+queue.push("Դ");
+queue.splice(0, 0, "VIP");
+console.log(queue);
+end
+@ Hashtag-եր
+Հարցրու բառեր բացատով։ Տպիր դրանք hashtag-երով («#կոդ #JS»)՝ ցիկլով և `join`-ով։
+> կոդ JS ֆան => #կոդ #JS #ֆան
+sol:
+const words = prompt("Բառեր").split(" ");
+const tags = [];
+words.forEach((w) => tags.push("#" + w));
+console.log(tags.join(" "));
+end
+@ Ամենաերկար բառի տառերը
+Հարցրու նախադասություն և տպիր ամենաերկար բառը և նրա երկարությունը։
+> Ես տեսա ծիածան => ծիածան | 6
+sol:
+const words = prompt("Նախադասություն").split(" ");
+let best = words[0];
+words.forEach((w) => {
+  best = w.length > best.length ? w : best;
+});
+console.log(best);
+console.log(best.length);
+end
+@ Էջերը slice-ով
+`items` 1-ից 10 թվեր։ Հարցրու էջի համարը (ամեն էջում 3)։ `slice`-ով տպիր այդ էջը։
+> 2 => [4, 5, 6]
+> 4 => [10]
+sol:
+const items = [];
+for (let i = 1; i <= 10; i++) {
+  items.push(i);
+}
+const page = Number(prompt("Էջ"));
+console.log(items.slice((page - 1) * 3, page * 3));
+end
+@ Ջնջիր բոլոր «x»-երը
+`arr = ["a", "x", "b", "x", "x", "c"]`։ `splice`-ով ջնջիր բոլոր «x»-երը (ցիկլ վերջից)։
+> => ["a", "b", "c"]
+sol:
+const arr = ["a", "x", "b", "x", "x", "c"];
+for (let i = arr.length - 1; i >= 0; i--) {
+  if (arr[i] === "x") {
+    arr.splice(i, 1);
+  }
+}
+console.log(arr);
+end
+@ Տեքստի կրճատում
+Հարցրու տեքստ։ Եթե 10 նիշից երկար է, տպիր առաջին 10-ը և «…», այլապես ամբողջը։
+> Այսօր շատ լավ օր է => Այսօր շատ …
+> Բարև => Բարև
+sol:
+const t = prompt("Տեքստ");
+console.log(t.length > 10 ? t.slice(0, 10) + "…" : t);
+end
+@ Ձայնավորների հաշվիչ arrow-ով
+`const count = (word) => ...` վերադարձնում է «ա», «ե», «ի», «ո», «է» տառերի քանակը (`split("")` և `includes`)։ Տպիր `count("երեխա")`։
+> => 3
+sol:
+const vowels = ["ա", "ե", "ի", "ո", "է"];
+const count = (word) => {
+  let c = 0;
+  word.split("").forEach((ch) => {
+    c += vowels.includes(ch) ? 1 : 0;
+  });
+  return c;
+};
+console.log(count("երեխա"));
+end
+# extra
+@ Ի՞նչ կտպի մեթոդներով [kind:Գուշակիր արդյունքը]
+Գրիր արդյունքը։
+code:
+const a = [1, 2, 3, 4, 5];
+const b = a.slice(1, 3);
+a.splice(0, 2, "x");
+console.log(b);
+console.log(a);
+console.log(a.includes(2) ? "կա" : "չկա");
+console.log("ա-բ-գ".split("-").join(""));
+end
+@ Մեթոդների սխալներ [kind:Գտիր սխալը]
+Կոդը պետք է տպի նախադասության բառերը հակառակ հերթով։ Գտիր 3 սխալը։
+code:
+const s = "մեկ երկու երեք";
+const w = s.split();
+const r = [];
+for (let i = w.length; i >= 0; i--) r.push(w[i]);
+console.log(r.join);
+end
+sol:
+const s = "մեկ երկու երեք";
+const w = s.split(" ");
+const r = [];
+for (let i = w.length - 1; i >= 0; i--) r.push(w[i]);
+console.log(r.join(" "));
+end
+> => երեք երկու մեկ
+@ Բառախաղ [kind:Մինի խաղ]
+Հարցրու բառ։ Տպիր այն խառնված՝ առաջին և վերջին տառերը տեղերով փոխած (`slice`)։ Ընկերդ թող գուշակի իսկական բառը։
+> գիրք => քիրգ
+sol:
+const w = prompt("Բառ");
+console.log(w.slice(-1) + w.slice(1, -1) + w.slice(0, 1));
+end
+@ Մեթոդների մրցույթ [kind:Արագության մրցույթ] [min:5]
+Ո՞վ ամենաարագը կգրի։ Հարցրու նախադասություն։ Տպիր բառերի քանակը, հակառակ հերթով բառերը և «Կա կոդ» կամ «Չկա կոդ»։
+> Ես գրում եմ կոդ => 4 | կոդ եմ գրում Ես | Կա կոդ
+sol:
+const w = prompt("Նախադասություն").split(" ");
+console.log(w.length);
+const r = [];
+for (let i = w.length - 1; i >= 0; i--) r.push(w[i]);
+console.log(r.join(" "));
+console.log(w.includes("կոդ") ? "Կա կոդ" : "Չկա կոդ");
+end
+@ Իմ տեքստային հավելվածը [kind:Ազատ թեմա]
+Ստեղծիր «տեքստի վերլուծիչ»՝ բառերի և տառերի քանակ, ամենաերկար բառ, արգելված բառերի ստուգում և կրճատված տարբերակ։

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<title>Քայլ 15. Վերջնական կայքը</title>
+<style>
+html { scroll-behavior: smooth; }
+.head { position: sticky; top: 0; padding: 14px 28px; background-color: white; box-shadow: 0 2px 10px lightgray; font-family: Arial, sans-serif; display: flex; justify-content: space-between; align-items: center; z-index: 5; }
+.logo { font-size: 24px; font-weight: bold; color: #3399ff; }
+.nav { display: flex; }
+.link { margin-left: 22px; color: #333333; text-decoration: none; transition: color 0.3s; }
+.link:hover { color: #ff9933; }
+.hero { position: relative; height: 380px; overflow: hidden; font-family: Arial, sans-serif; }
+.hero-pic { position: absolute; top: -150px; left: 0; width: 1200px; }
+.hero-text { position: absolute; top: 40px; left: 60px; color: #12355b; }
+.hero-title { margin: 0; font-size: 54px; }
+.hero-btn { display: inline-block; margin-top: 18px; padding: 14px 32px; color: white; background-color: #ff9933; border-radius: 26px; text-decoration: none; }
+.section { padding: 34px 20px; font-family: Arial, sans-serif; text-align: center; }
+.section-title { margin: 0 0 22px; font-size: 34px; color: #3399ff; }
+.cards { display: flex; flex-wrap: wrap; justify-content: center; }
+.card { width: 270px; margin: 10px; background-color: white; border-radius: 16px; box-shadow: 0 4px 14px lightgray; overflow: hidden; box-sizing: border-box; }
+.card-pic { width: 270px; height: 170px; }
+.card-name { margin: 14px 0 18px; font-size: 22px; }
+.team { padding: 34px 20px; background-color: #eeeeee; font-family: Arial, sans-serif; text-align: center; }
+.people { display: flex; flex-wrap: wrap; justify-content: center; }
+.person { width: 180px; margin: 10px; display: flex; flex-direction: column; align-items: center; }
+.face { width: 110px; height: 110px; border-radius: 55px; }
+.who { margin-top: 10px; font-weight: bold; }
+.contact { padding: 34px 20px; font-family: Arial, sans-serif; display: flex; flex-direction: column; align-items: center; }
+.field { width: 340px; margin-bottom: 12px; padding: 14px; font-size: 16px; border: 2px solid #3399ff; border-radius: 10px; box-sizing: border-box; }
+.send { width: 340px; padding: 14px; font-size: 18px; color: white; background-color: #ff9933; border: 0; border-radius: 10px; box-sizing: border-box; cursor: pointer; }
+.foot { padding: 20px; color: white; background-color: #1b1f25; font-family: Arial, sans-serif; text-align: center; }
+.card { transition: transform 0.3s, box-shadow 0.3s; }
+.card:hover { transform: translate(0, -8px); box-shadow: 0 12px 26px gray; }
+.hero-title { animation: come 1s; }
+.hero-btn { transition: transform 0.3s; }
+.hero-btn:hover { transform: scale(1.1); }
+.up { position: fixed; right: 20px; bottom: 20px; width: 54px; height: 54px; color: white; background-color: #3399ff; border-radius: 27px; box-shadow: 0 4px 12px gray; text-decoration: none; display: flex; justify-content: center; align-items: center; z-index: 6; }
+@keyframes come {
+  from { opacity: 0; transform: translate(-60px, 0); }
+  to { opacity: 1; transform: translate(0, 0); }
+}
+@media (max-width: 600px) {
+  .head { flex-direction: column; }
+  .link { margin: 6px 10px 0; }
+  .hero { height: 300px; }
+  .hero-pic { top: -40px; width: 620px; }
+  .hero-text { top: 24px; left: 20px; }
+  .hero-title { font-size: 36px; }
+  .field { width: 280px; }
+  .send { width: 280px; }
+}
+</style>
+</head>
+<body>
+<div id="start"></div>
+<div class="head">
+  <div class="logo">Արկածների ակումբ</div>
+  <div class="nav">
+    <a class="link" href="#places">Վայրեր</a>
+    <a class="link" href="#team">Թիմ</a>
+    <a class="link" href="#contact">Կապ</a>
+  </div>
+</div>
+<div class="hero">
+  <img class="hero-pic" src="../../../assets/mountain.svg" alt="Սարեր">
+  <div class="hero-text">
+    <h1 class="hero-title">Գնանք արկածի</h1>
+    <a class="hero-btn" href="#places">Տեսնել վայրերը</a>
+  </div>
+</div>
+<div class="section" id="places">
+  <h2 class="section-title">Մեր վայրերը</h2>
+  <div class="cards">
+    <div class="card"><img class="card-pic" src="../../../assets/sea.svg" alt="Ծով"><div class="card-name">Ծով</div></div>
+    <div class="card"><img class="card-pic" src="../../../assets/forest.svg" alt="Անտառ"><div class="card-name">Անտառ</div></div>
+    <div class="card"><img class="card-pic" src="../../../assets/city.svg" alt="Քաղաք"><div class="card-name">Քաղաք</div></div>
+  </div>
+</div>
+<div class="team" id="team">
+  <h2 class="section-title">Մեր թիմը</h2>
+  <div class="people">
+    <div class="person"><img class="face" src="../../../assets/avatar-a.svg" alt="Արամ"><div class="who">Արամ</div><div>Ուղեկցորդ</div></div>
+    <div class="person"><img class="face" src="../../../assets/avatar-b.svg" alt="Անի"><div class="who">Անի</div><div>Լուսանկարիչ</div></div>
+    <div class="person"><img class="face" src="../../../assets/avatar-c.svg" alt="Լևոն"><div class="who">Լևոն</div><div>Խոհարար</div></div>
+  </div>
+</div>
+<div class="contact" id="contact">
+  <h2 class="section-title">Գրիր մեզ</h2>
+  <input class="field" type="text" placeholder="Անուն">
+  <input class="field" type="email" placeholder="Էլ. փոստ">
+  <textarea class="field" placeholder="Քո հարցը"></textarea>
+  <button class="send">Ուղարկել</button>
+</div>
+<div class="foot">Արկածների ակումբ, Երևան</div>
+<a class="up" href="#start">↑</a>
+</body>
+</html>

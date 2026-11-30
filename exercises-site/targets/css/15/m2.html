@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<title>Թռչող գնդակ</title>
+<style>
+.area { position: relative; width: 900px; height: 380px; background-color: #d7ecff; border-radius: 12px; }
+.ground { position: absolute; bottom: 0; left: 0; width: 900px; height: 50px; background-color: #4ca34f; }
+.pic { position: absolute; bottom: 50px; left: 300px; width: 100px; border-radius: 50px; animation: up 1.2s infinite alternate ease-in-out; }
+.shadow { position: absolute; bottom: 28px; left: 310px; width: 80px; height: 14px; background-color: #2e7d32; border-radius: 7px; animation: small 1.2s infinite alternate ease-in-out; }
+@keyframes up {
+  from { transform: translate(0, 0); }
+  to { transform: translate(0, -230px); }
+}
+@keyframes small {
+  from { transform: scale(1); }
+  to { transform: scale(0.4); }
+}
+</style>
+</head>
+<body>
+<div class="area">
+  <div class="ground"></div>
+  <div class="shadow"></div>
+  <img class="pic" src="../../../assets/ball.svg" alt="Գնդակ">
+</div>
+</body>
+</html>

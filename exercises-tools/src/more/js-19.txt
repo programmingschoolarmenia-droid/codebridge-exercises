@@ -1,0 +1,559 @@
+# easy
+@ Click-ի լսող
+Կոճակ։ `addEventListener("click", ...)`-ով `p`-ում գրիր «Լսեցի 👂»։
+html:
+<button>Սեղմիր</button>
+<p></p>
+end
+sol:
+document.querySelector("button").addEventListener("click", function () {
+  document.querySelector("p").innerHTML = "Լսեցի 👂";
+});
+end
+test:
+click("button");
+eq($("p").innerHTML, "Լսեցի 👂");
+end
+@ Երկու լսող մեկ կոճակին
+Նույն կոճակին ավելացրու 2 լսող՝ մեկը տպում է «Ա», մյուսը՝ «Բ» console-ում։
+html:
+<button>Սեղմիր</button>
+end
+sol:
+const b = document.querySelector("button");
+b.addEventListener("click", function () {
+  console.log("Ա");
+});
+b.addEventListener("click", function () {
+  console.log("Բ");
+});
+end
+test:
+click("button");
+eq(logs.join(","), "Ա,Բ");
+end
+@ Կրկնակի սեղմիր՝ մեծացիր
+`dblclick`-ով նկարը դառնում է 300px լայն։
+html:
+<img src="star.svg" width="100" alt="">
+end
+sol:
+const img = document.querySelector("img");
+img.addEventListener("dblclick", function () {
+  img.style.width = "300px";
+});
+end
+test:
+fire("img", "dblclick");
+eq($("img").style.width, "300px");
+end
+@ Mouseover գույն
+Մկնիկը `div`-ի վրա տանելիս (`mouseover`) այն դառնում է նարնջագույն, հեռանալիս (`mouseout`)՝ մոխրագույն։
+html:
+<div style="width: 150px; height: 100px; background: gray"></div>
+end
+sol:
+const d = document.querySelector("div");
+d.addEventListener("mouseover", function () {
+  d.style.backgroundColor = "orange";
+});
+d.addEventListener("mouseout", function () {
+  d.style.backgroundColor = "gray";
+});
+end
+test:
+fire("div", "mouseover");
+eq($("div").style.backgroundColor, "orange");
+fire("div", "mouseout");
+eq($("div").style.backgroundColor, "gray");
+end
+@ Գրելու ընթացքում
+`input`-ի `input` իրադարձությամբ `p`-ում ցույց տուր գրածը։
+html:
+<input>
+<p></p>
+end
+sol:
+const inp = document.querySelector("input");
+inp.addEventListener("input", function () {
+  document.querySelector("p").innerHTML = inp.value;
+});
+end
+test:
+type("input", "բարև");
+eq($("p").innerHTML, "բարև");
+end
+@ Տառերի հաշվիչ
+`textarea` և `span`, որը գրելու ընթացքում ցույց է տալիս տառերի քանակը։
+html:
+<textarea></textarea>
+<p><span>0</span> տառ</p>
+end
+sol:
+const t = document.querySelector("textarea");
+t.addEventListener("input", function () {
+  document.querySelector("span").innerHTML = t.value.length;
+});
+end
+test:
+type("textarea", "React");
+eq($("span").innerHTML, "5");
+end
+@ Select-ի change
+`select` 3 կենդանիով։ Ընտրելիս (`change`) `h1`-ում ցույց տուր ընտրածը։
+html:
+<select>
+<option>🐱</option>
+<option>🐶</option>
+<option>🐸</option>
+</select>
+<h1></h1>
+end
+sol:
+const s = document.querySelector("select");
+s.addEventListener("change", function () {
+  document.querySelector("h1").innerHTML = s.value;
+});
+end
+test:
+type("select", "🐸");
+eq($("h1").innerHTML, "🐸");
+end
+@ Event-ի key-ն
+Էջում (`document`) սեղմված ստեղնը ցույց տուր `h1`-ում (`e.key`)։
+html:
+<h1>?</h1>
+end
+sol:
+document.addEventListener("keydown", function (e) {
+  document.querySelector("h1").innerHTML = e.key;
+});
+end
+test:
+key("z");
+eq($("h1").innerHTML, "z");
+end
+@ Միայն թվեր
+Ինփութ, որի `keydown`-ում, եթե սեղմված ստեղնը «a» է, `p`-ում գրիր «Միայն թվեր 🙅»։
+html:
+<input>
+<p></p>
+end
+sol:
+document.querySelector("input").addEventListener("keydown", function (e) {
+  if (e.key === "a") {
+    document.querySelector("p").innerHTML = "Միայն թվեր 🙅";
+  }
+});
+end
+test:
+key("5", "keydown", $("input"));
+eq($("p").innerHTML, "");
+key("a", "keydown", $("input"));
+eq($("p").innerHTML, "Միայն թվեր 🙅");
+end
+@ Enter-ով ավելացնել
+Ինփութ։ Enter սեղմելիս գրածը ավելանում է `ul`-ին `<li>`-ով և ինփութը մաքրվում է։
+html:
+<input>
+<ul></ul>
+end
+sol:
+const inp = document.querySelector("input");
+inp.addEventListener("keydown", function (e) {
+  if (e.key === "Enter") {
+    document.querySelector("ul").innerHTML += `<li>${inp.value}</li>`;
+    inp.value = "";
+  }
+});
+end
+test:
+type("input", "Հաց");
+key("Enter", "keydown", $("input"));
+eq($("li").innerHTML, "Հաց");
+eq($("input").value, "");
+end
+@ Mousemove կոորդինատներ
+`div`-ի վրա մկնիկը շարժելիս `p`-ում ցույց տուր `e.clientX`, `e.clientY`։
+html:
+<div style="width: 300px; height: 200px; background: #eee"></div>
+<p></p>
+end
+sol:
+document.querySelector("div").addEventListener("mousemove", function (e) {
+  document.querySelector("p").innerHTML = `${e.clientX}, ${e.clientY}`;
+});
+end
+test:
+fire("div", "mousemove", { clientX: 50, clientY: 60 });
+eq($("p").innerHTML, "50, 60");
+end
+@ Մեկ ֆունկցիա շատ կոճակների
+3 կոճակ (🍎 🍌 🍇)։ Մեկ `choose(e)` ֆունկցիա, որը `e.target.innerHTML`-ով `p`-ում գրում է ընտրածը։ Կցիր այն 3 կոճակին էլ։
+html:
+<button id="a">🍎</button><button id="b">🍌</button><button id="c">🍇</button>
+<p></p>
+end
+sol:
+function choose(e) {
+  document.querySelector("p").innerHTML = e.target.innerHTML;
+}
+document.querySelector("#a").addEventListener("click", choose);
+document.querySelector("#b").addEventListener("click", choose);
+document.querySelector("#c").addEventListener("click", choose);
+end
+test:
+click("#b");
+eq($("p").innerHTML, "🍌");
+click("#c");
+eq($("p").innerHTML, "🍇");
+end
+@ Աջ սեղմում
+`div`-ի վրա աջ սեղմելիս (`contextmenu`) `p`-ում գրիր «Աջ 🖱️»։
+html:
+<div style="width: 150px; height: 80px; background: lightblue"></div>
+<p></p>
+end
+sol:
+document.querySelector("div").addEventListener("contextmenu", function () {
+  document.querySelector("p").innerHTML = "Աջ 🖱️";
+});
+end
+test:
+fire("div", "contextmenu");
+eq($("p").innerHTML, "Աջ 🖱️");
+end
+@ Մկնիկը կոճակի վրա
+Կոճակը `mouseover`-ի ժամանակ գրում է «Սեղմի՛ր 😃», `mouseout`-ի ժամանակ՝ «Հեյ 👋»։
+html:
+<button>Հեյ 👋</button>
+end
+sol:
+const b = document.querySelector("button");
+b.addEventListener("mouseover", function () {
+  b.innerHTML = "Սեղմի՛ր 😃";
+});
+b.addEventListener("mouseout", function () {
+  b.innerHTML = "Հեյ 👋";
+});
+end
+test:
+fire("button", "mouseover");
+eq($("button").innerHTML, "Սեղմի՛ր 😃");
+fire("button", "mouseout");
+eq($("button").innerHTML, "Հեյ 👋");
+end
+@ Գույնը ինփութից
+`input type="color"`։ Ընտրելիս (`input`) էջի ֆոնը դառնում է այդ գույնը։
+html:
+<input type="color">
+end
+sol:
+const c = document.querySelector("input");
+c.addEventListener("input", function () {
+  document.querySelector("body").style.backgroundColor = c.value;
+});
+end
+test:
+type("input", "#ff0000");
+eq(document.body.style.backgroundColor, "rgb(255, 0, 0)");
+end
+@ Range-ով չափ
+`input type="range"` 10-100։ Փոխելիս շրջանի լայնությունն ու բարձրությունը հավասար են արժեքին։
+html:
+<input type="range" min="10" max="100" value="50">
+<div style="width: 50px; height: 50px; background: tomato; border-radius: 50%"></div>
+end
+sol:
+const r = document.querySelector("input");
+r.addEventListener("input", function () {
+  const d = document.querySelector("div");
+  d.style.width = r.value + "px";
+  d.style.height = r.value + "px";
+});
+end
+test:
+type("input", "80");
+eq($("div").style.width, "80px");
+end
+@ Լրացրու լսողը [kind:Լրացրու բացերը]
+Լրացրու, որ Space սեղմելիս `h1`-ում գրվի «Ցատկ 🦘»։
+code:
+document.___("___", function (e) {
+  if (e.___ === " ") {
+    document.querySelector("h1").innerHTML = "Ցատկ 🦘";
+  }
+});
+end
+html:
+<h1></h1>
+end
+sol:
+document.addEventListener("keydown", function (e) {
+  if (e.key === " ") {
+    document.querySelector("h1").innerHTML = "Ցատկ 🦘";
+  }
+});
+end
+test:
+key(" ");
+eq($("h1").innerHTML, "Ցատկ 🦘");
+end
+# medium
+@ Ստեղներով քայլող կատու
+← և → սլաքները շարժում են 🐱-ին 20px-ով (`position: relative`, `left`)։
+html:
+<div id="cat" style="position: relative; left: 0px; font-size: 40px">🐱</div>
+end
+sol:
+let x = 0;
+document.addEventListener("keydown", function (e) {
+  if (e.key === "ArrowRight") {
+    x += 20;
+  }
+  if (e.key === "ArrowLeft") {
+    x -= 20;
+  }
+  document.querySelector("#cat").style.left = x + "px";
+});
+end
+test:
+key("ArrowRight");
+key("ArrowRight");
+key("ArrowLeft");
+eq($("#cat").style.left, "20px");
+end
+@ Նայիր գաղտնաբառին
+Գաղտնաբառի ինփութ և 👁 կոճակ։ Մկնիկը կոճակի վրա պահելիս (`mouseover`) գաղտնաբառը երևում է (`type = "text"`), հեռանալիս (`mouseout`)՝ նորից թաքնվում։
+html:
+<input type="password" value="secret">
+<button>👁</button>
+end
+sol:
+const inp = document.querySelector("input");
+const eye = document.querySelector("button");
+eye.addEventListener("mouseover", function () {
+  inp.type = "text";
+});
+eye.addEventListener("mouseout", function () {
+  inp.type = "password";
+});
+end
+test:
+fire("button", "mouseover");
+eq($("input").type, "text");
+fire("button", "mouseout");
+eq($("input").type, "password");
+end
+@ Գաղտնի կոդ ստեղներով
+Սեղմիր «1», «2», «3» ստեղները հենց այս հերթականությամբ։ Ճիշտ հերթականության դեպքում `h1`-ում «🔓 Բացվեց»։ Սխալ ստեղնը զրոյացնում է հերթականությունը։
+html:
+<h1>🔒</h1>
+end
+sol:
+const code = ["1", "2", "3"];
+let step = 0;
+document.addEventListener("keydown", function (e) {
+  if (e.key === code[step]) {
+    step++;
+  } else if (e.key === code[0]) {
+    step = 1;
+  } else {
+    step = 0;
+  }
+  if (step === 3) {
+    document.querySelector("h1").innerHTML = "🔓 Բացվեց";
+  }
+});
+end
+test:
+key("1");
+key("2");
+key("9");
+key("3");
+eq($("h1").innerHTML, "🔒");
+key("1");
+key("2");
+key("3");
+eq($("h1").innerHTML, "🔓 Բացվեց");
+end
+@ Կենդանի նախադիտում
+Ձևաթուղթ՝ անուն (input) և գույն (select)։ Ցանկացած փոփոխության ժամանակ քարտը (`div`) ցույց է տալիս անունը և ֆոնի գույնը։
+html:
+<input id="name">
+<select id="color"><option>lightblue</option><option>pink</option><option>lightgreen</option></select>
+<div id="card" style="padding: 20px; margin-top: 10px; background: lightblue">Անուն</div>
+end
+sol:
+const n = document.querySelector("#name");
+const c = document.querySelector("#color");
+const card = document.querySelector("#card");
+function update() {
+  card.innerHTML = n.value;
+  card.style.backgroundColor = c.value;
+}
+n.addEventListener("input", update);
+c.addEventListener("change", update);
+end
+test:
+type("#name", "Լիլիթ");
+type("#color", "pink");
+eq($("#card").innerHTML, "Լիլիթ");
+eq($("#card").style.backgroundColor, "pink");
+end
+@ Արագ տպող
+Տեքստ «կատու շուն ձի»։ Ինփութում գրիր նույնը։ Քանի դեռ չի համընկնում, եզրագիծը կարմիր է, իսկ համընկնելիս՝ կանաչ, և `p`-ում «🏁 Ապրես»։
+html:
+<h3>կատու շուն ձի</h3>
+<input>
+<p></p>
+end
+sol:
+const target = "կատու շուն ձի";
+const inp = document.querySelector("input");
+inp.addEventListener("input", function () {
+  if (inp.value === target) {
+    inp.style.borderColor = "green";
+    document.querySelector("p").innerHTML = "🏁 Ապրես";
+  } else {
+    inp.style.borderColor = "red";
+  }
+});
+end
+test:
+type("input", "կատու");
+eq($("input").style.borderColor, "red");
+type("input", "կատու շուն ձի");
+eq($("input").style.borderColor, "green");
+eq($("p").innerHTML, "🏁 Ապրես");
+end
+@ Գծիր մկնիկով
+`div` (300×200)։ `mousemove`-ի ժամանակ, եթե `e.buttons === 1` (սեղմված է), ավելացրու փոքր կետ (`innerHTML +=` absolute div-ով տեղում)։
+html:
+<div id="pad" style="position: relative; width: 300px; height: 200px; background: #fff3e0"></div>
+end
+sol:
+const pad = document.querySelector("#pad");
+pad.addEventListener("mousemove", function (e) {
+  if (e.buttons === 1) {
+    pad.innerHTML += `<div style="position: absolute; left: ${e.offsetX}px; top: ${e.offsetY}px; width: 6px; height: 6px; background: black; border-radius: 3px"></div>`;
+  }
+});
+end
+test:
+fire("#pad", "mousemove", { buttons: 1, clientX: 20, clientY: 20 });
+fire("#pad", "mousemove", { buttons: 0, clientX: 30, clientY: 30 });
+eq($$("#pad div").length, 1);
+end
+# extra
+@ Քանի՞ անգամ է տպում [kind:Գուշակիր արդյունքը]
+Կոճակին սեղմում ենք 2 անգամ։ Քանի՞ տող կտպվի console-ում և ինչ։
+code:
+const b = document.querySelector("button");
+function hi() {
+  console.log("hi");
+}
+b.addEventListener("click", hi);
+b.addEventListener("click", hi);
+b.addEventListener("click", function () {
+  console.log("hey");
+});
+end
+html:
+<button>Սեղմիր</button>
+end
+test:
+click("button");
+click("button");
+eq(logs.join(","), "hi,hey,hi,hey");
+end
+@ Լսողը չի աշխատում [kind:Գտիր սխալը]
+Կոճակը պետք է գույնը փոխի։ Գտիր 4 սխալը։
+code:
+const b = document.querySelector("button");
+b.addEventListener("onclick", change());
+function change {
+  document.querySelector("div").style.background = "green"
+}
+end
+html:
+<button>Փոխել</button>
+<div style="width: 80px; height: 80px; background: gray"></div>
+end
+sol:
+const b = document.querySelector("button");
+b.addEventListener("click", change);
+function change() {
+  document.querySelector("div").style.background = "green";
+}
+end
+test:
+click("button");
+eq($("div").style.backgroundColor, "green");
+end
+@ Մի սեղմիր կարմիրին [kind:Մինի խաղ]
+Տուփը ամեն սեղմելիս պատահական դառնում է կանաչ կամ կարմիր։ Կանաչին սեղմելիս +1, կարմիրին սեղմելիս հաշիվը 0։ Կրկնակի սեղմումը արգելված է (`dblclick`-ը ցույց է տալիս «😠 Խաբեբա»)։
+html:
+<div id="box" style="width: 120px; height: 120px; background: green"></div>
+<h2>0</h2>
+<p></p>
+end
+sol:
+let score = 0;
+const box = document.querySelector("#box");
+box.addEventListener("click", function () {
+  if (box.style.backgroundColor === "green") {
+    score++;
+  } else {
+    score = 0;
+  }
+  document.querySelector("h2").innerHTML = score;
+  if (Math.random() < 0.5) {
+    box.style.backgroundColor = "green";
+  } else {
+    box.style.backgroundColor = "red";
+  }
+});
+box.addEventListener("dblclick", function () {
+  document.querySelector("p").innerHTML = "😠 Խաբեբա";
+});
+end
+test:
+click("#box");
+eq($("h2").innerHTML, "1");
+fire("#box", "dblclick");
+eq($("p").innerHTML, "😠 Խաբեբա");
+end
+@ Իրադարձությունների մրցույթ [kind:Արագության մրցույթ] [min:6]
+Ո՞վ ամենաարագը կգրի։ Էջում `h1`։ Click՝ կարմիր, dblclick՝ մեծ (50px), mouseout՝ նորմալ (սև, 32px), ստեղն «r»՝ դարձնում է «🔄»։
+html:
+<h1>Տեքստ</h1>
+end
+sol:
+const h = document.querySelector("h1");
+h.addEventListener("click", function () {
+  h.style.color = "red";
+});
+h.addEventListener("dblclick", function () {
+  h.style.fontSize = "50px";
+});
+h.addEventListener("mouseout", function () {
+  h.style.color = "black";
+  h.style.fontSize = "32px";
+});
+document.addEventListener("keydown", function (e) {
+  if (e.key === "r") {
+    h.innerHTML = "🔄";
+  }
+});
+end
+test:
+click("h1");
+eq($("h1").style.color, "red");
+fire("h1", "dblclick");
+eq($("h1").style.fontSize, "50px");
+key("r");
+eq($("h1").innerHTML, "🔄");
+end
+@ Իմ ձայնային վահանակը [kind:Ազատ թեմա]
+Ստեղծիր «ստեղնաշարի նվագարան»՝ ամեն ստեղնի համար (a, s, d, f) էկրանին հայտնվում է գույնզգույն նոտա և դրա անունը։

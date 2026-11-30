@@ -1,0 +1,675 @@
+# easy
+@ find խաղացող
+`[{ nick: "Ace", lvl: 5 }, { nick: "Bolt", lvl: 12 }]`։ `find`-ով գտիր 10-ից բարձր մակարդակով խաղացողի nick-ը։
+> => Bolt
+sol:
+const players = [{ nick: "Ace", lvl: 5 }, { nick: "Bolt", lvl: 12 }];
+console.log(players.find((p) => p.lvl > 10).nick);
+end
+@ reduce միավորներ
+`[10, 25, 5, 60]`։ `reduce`-ով գտիր գումարը և տպիր «Ընդամենը՝ 100»։
+> => Ընդամենը՝ 100
+sol:
+console.log(`Ընդամենը՝ ${[10, 25, 5, 60].reduce((s, n) => s + n, 0)}`);
+end
+@ some և every
+`[12, 15, 9]` տարիքներ։ Տպիր՝ կա՞ 10-ից փոքր (`some`) և բոլո՞րն են 5-ից մեծ (`every`)։
+> => true | true
+sol:
+const ages = [12, 15, 9];
+console.log(ages.some((a) => a < 10));
+console.log(ages.every((a) => a > 5));
+end
+@ Optional chaining
+`const pet = { name: "Մուրկա" }`։ Տպիր `pet.owner?.name` և `pet?.name`։
+> => undefined | Մուրկա
+sol:
+const pet = { name: "Մուրկա" };
+console.log(pet.owner?.name);
+console.log(pet?.name);
+end
+@ JSX հաշվարկ
+`const apples = 7`, `const kids = 2`։ Ցույց տուր «Ամեն երեխային՝ 3 խնձոր, մնաց 1» (`Math.floor`, `%`)։
+sol:
+export default function App() {
+  const apples = 7;
+  const kids = 2;
+  return <p>Ամեն երեխային՝ {Math.floor(apples / kids)} խնձոր, մնաց {apples % kids}</p>;
+}
+end
+test:
+eq(text("p"), "Ամեն երեխային՝ 3 խնձոր, մնաց 1");
+end
+@ Prompt-ով տարիք
+Հարցրու տարիքը `prompt`-ով և ցույց տուր «Հաջորդ տարի կլինես 12»։
+> 11 => Հաջորդ տարի կլինես 12
+sol:
+export default function App() {
+  const age = Number(prompt("Տարիք"));
+  return <h2>Հաջորդ տարի կլինես {age + 1}</h2>;
+}
+end
+test:
+eq(text("h2"), "Հաջորդ տարի կլինես 12");
+end
+@ Կլոր ավատար
+Կլոր նկար (`avatar-green.svg`) կանաչ շրջանակով, inline style-ով։
+sol:
+export default function App() {
+  return <img src="@/avatar-green.svg" width="120" height="120" alt="" style={{ borderRadius: "50%", border: "4px solid green" }} />;
+}
+end
+test:
+eq($("img").style.borderRadius, "50%");
+end
+@ Կոմպոնենտներից էջ
+`Title`, `Picture`, `Text` կոմպոնենտներից հավաքիր «Իմ կատուն» էջը։
+sol:
+const Title = () => <h1>Իմ կատուն</h1>;
+const Picture = () => <img src="@/cat.svg" width="140" alt="Կատու" />;
+const Text = () => <p>Նա սիրում է քնել 😴</p>;
+
+export default function App() {
+  return (
+    <div>
+      <Title />
+      <Picture />
+      <Text />
+    </div>
+  );
+}
+end
+test:
+ok($("h1") && $("img") && $("p"), "էջը լրիվ չէ");
+end
+@ Props գույնով կոճակ
+`ColorButton({ color, text })`։ Ստեղծիր կարմիր «Ջնջել» և կանաչ «Պահել»։
+sol:
+function ColorButton({ color, text }) {
+  return <button style={{ background: color, color: "white", border: "none", padding: "8px 16px", margin: "4px" }}>{text}</button>;
+}
+
+export default function App() {
+  return (
+    <div>
+      <ColorButton color="red" text="Ջնջել" />
+      <ColorButton color="green" text="Պահել" />
+    </div>
+  );
+}
+end
+test:
+eq($$("button")[1].style.backgroundColor, "green");
+end
+@ Props-ով պայման
+`Grade({ score })`՝ «Գերազանց 🏅» (≥ 90), «Լավ 👍» (≥ 60), այլապես՝ «Փորձիր նորից 💪»։
+sol:
+function Grade({ score }) {
+  let msg = "Փորձիր նորից 💪";
+  if (score >= 90) msg = "Գերազանց 🏅";
+  else if (score >= 60) msg = "Լավ 👍";
+  return <p>{score} — {msg}</p>;
+}
+
+export default function App() {
+  return (
+    <div>
+      <Grade score={95} />
+      <Grade score={70} />
+      <Grade score={30} />
+    </div>
+  );
+}
+end
+test:
+eq($$("p").map((p) => p.textContent).join("|"), "95 — Գերազանց 🏅|70 — Լավ 👍|30 — Փորձիր նորից 💪");
+end
+@ Մեծացրու և փոքրացրու
+Քառակուսի, որի չափը state-ում է (100)։ «+» և «−» կոճակներ 20px-ով, բայց ոչ 20-ից փոքր։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [size, setSize] = useState(100);
+  return (
+    <div>
+      <button onClick={() => setSize(size + 20)}>+</button>
+      <button onClick={() => setSize(size > 20 ? size - 20 : 20)}>−</button>
+      <div style={{ width: size + "px", height: size + "px", background: "teal" }}></div>
+    </div>
+  );
+}
+end
+test:
+for (let i = 0; i < 6; i++) await click($$("button")[1]);
+eq($("#root div div").style.width, "20px");
+end
+@ Օբյեկտի state
+State `{ hp: 100, coins: 0 }`։ «⚔️ Կռիվ» կոճակը `hp`-ից հանում է 10, «💰 Գտնել»-ը `coins`-ին ավելացնում 5։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [hero, setHero] = useState({ hp: 100, coins: 0 });
+  return (
+    <div>
+      <p>❤️ {hero.hp} · 💰 {hero.coins}</p>
+      <button onClick={() => setHero({ ...hero, hp: hero.hp - 10 })}>⚔️ Կռիվ</button>
+      <button onClick={() => setHero({ ...hero, coins: hero.coins + 5 })}>💰 Գտնել</button>
+    </div>
+  );
+}
+end
+test:
+await click($$("button")[0]);
+await click($$("button")[1]);
+eq(text("p"), "❤️ 90 · 💰 5");
+end
+@ Օբյեկտների ցուցակ
+`books` (id, title, pages)։ Ցույց տուր «📖 Փոքրիկ իշխանը — 96 էջ»։
+sol:
+export default function App() {
+  const books = [
+    { id: 1, title: "Փոքրիկ իշխանը", pages: 96 },
+    { id: 2, title: "Հարրի Փոթեր", pages: 320 },
+  ];
+  return (
+    <div>
+      {books.map((b) => (
+        <p key={b.id}>📖 {b.title} — {b.pages} էջ</p>
+      ))}
+    </div>
+  );
+}
+end
+test:
+eq($$("p")[0].textContent, "📖 Փոքրիկ իշխանը — 96 էջ");
+end
+@ Դատարկ է թե ոչ
+State զանգված (դատարկ)։ Եթե դատարկ է՝ «Զամբյուղը դատարկ է 🛒», իսկ կոճակով ավելացնելուց հետո՝ ապրանքների քանակը։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [cart, setCart] = useState([]);
+  return (
+    <div>
+      {cart.length === 0 ? <p>Զամբյուղը դատարկ է 🛒</p> : <p>{cart.length} ապրանք</p>}
+      <button onClick={() => setCart([...cart, "🍪"])}>🍪 Ավելացնել</button>
+    </div>
+  );
+}
+end
+test:
+eq(text("p"), "Զամբյուղը դատարկ է 🛒");
+await click("button");
+eq(text("p"), "1 ապրանք");
+end
+@ Event e.target
+3 նկար։ Սեղմածի `alt`-ը ցույց տուր «Ընտրեցիր՝ շուն» (`e.target.alt`)։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [chosen, setChosen] = useState("");
+  const pick = (e) => setChosen(e.target.alt);
+  return (
+    <div>
+      <img src="@/cat.svg" alt="կատու" width="80" onClick={pick} />
+      <img src="@/dog.svg" alt="շուն" width="80" onClick={pick} />
+      <img src="@/fish.svg" alt="ձուկ" width="80" onClick={pick} />
+      <p>Ընտրեցիր՝ {chosen}</p>
+    </div>
+  );
+}
+end
+test:
+await click($$("img")[1]);
+eq(text("p"), "Ընտրեցիր՝ շուն");
+end
+@ Enter-ով ավելացում
+Input, որում Enter սեղմելիս գրածը ավելանում է ցուցակին և input-ը մաքրվում է։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [t, setT] = useState("");
+  const [list, setList] = useState([]);
+  const onKey = (e) => {
+    if (e.key === "Enter" && t !== "") {
+      setList([...list, t]);
+      setT("");
+    }
+  };
+  return (
+    <div>
+      <input value={t} onChange={(e) => setT(e.target.value)} onKeyDown={onKey} />
+      <ul>
+        {list.map((x, i) => (
+          <li key={i}>{x}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+end
+test:
+await type("input", "Գիրք");
+await key("Enter", "keydown", "input");
+eq(text("li"), "Գիրք");
+eq(val("input"), "");
+end
+@ Effect կախվածությամբ
+Input անվան համար։ Ամեն փոփոխությունից հետո էջի վերնագիրը՝ «✍️ Աննա»։
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [name, setName] = useState("");
+  useEffect(() => {
+    document.title = "✍️ " + name;
+  }, [name]);
+  return <input value={name} onChange={(e) => setName(e.target.value)} />;
+}
+end
+test:
+await type("input", "Աննա");
+eq(title(), "✍️ Աննա");
+end
+@ Ինտերվալ գույներ
+Ամեն վայրկյան ֆոնը փոխվում է հաջորդ գույնով՝ red → orange → yellow → (նորից)։
+sol:
+import { useState, useEffect } from "react";
+
+const colors = ["red", "orange", "yellow"];
+
+export default function App() {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => setI((x) => (x + 1) % colors.length), 1000);
+    return () => clearInterval(id);
+  }, []);
+  return <div style={{ width: "200px", height: "120px", background: colors[i] }}></div>;
+}
+end
+test:
+await tick(4000);
+eq($("#root div").style.backgroundColor, "orange");
+end
+@ Select էմոջի
+`select` 3 եղանակով (☀️ 🌧️ ❄️)։ Ընտրածը ցույց տուր մեծ, և ֆոնը փոխիր։
+sol:
+import { useState } from "react";
+
+const bg = { "☀️": "gold", "🌧️": "lightsteelblue", "❄️": "aliceblue" };
+
+export default function App() {
+  const [w, setW] = useState("☀️");
+  return (
+    <div style={{ background: bg[w], padding: "20px" }}>
+      <select value={w} onChange={(e) => setW(e.target.value)}>
+        <option>☀️</option>
+        <option>🌧️</option>
+        <option>❄️</option>
+      </select>
+      <p style={{ fontSize: "70px", margin: 0 }}>{w}</p>
+    </div>
+  );
+}
+end
+test:
+await type("select", "❄️");
+eq(text("p"), "❄️");
+end
+@ useParams
+Route `/color/:name`։ Էջը ներկվում է URL-ի գույնով։ Հղումներ red, green, blue։
+sol:
+import { BrowserRouter, Routes, Route, Link, useParams } from "react-router-dom";
+
+function Color() {
+  const { name } = useParams();
+  return <div className="c" style={{ background: name, height: "100px", color: "white", padding: "10px" }}>{name}</div>;
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Link to="/color/red">red</Link> <Link to="/color/green">green</Link> <Link to="/color/blue">blue</Link>
+      <Routes>
+        <Route path="/color/:name" element={<Color />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+end
+test:
+await click("a[href='/color/green']");
+eq($(".c").style.backgroundColor, "green");
+end
+@ Context լեզու
+`LangContext` «hy»։ `Hello` կոմպոնենտը ցույց է տալիս «Բարև» (hy) կամ «Hello» (en)։
+sol:
+import { createContext, useContext } from "react";
+
+const LangContext = createContext("hy");
+
+function Hello() {
+  const lang = useContext(LangContext);
+  return <h1>{lang === "hy" ? "Բարև" : "Hello"}</h1>;
+}
+
+export default function App() {
+  return (
+    <LangContext.Provider value="en">
+      <Hello />
+    </LangContext.Provider>
+  );
+}
+end
+test:
+eq(text("h1"), "Hello");
+end
+# medium
+@ Պոկեմոնների ցուցակ
+`https://pokeapi.co/api/v2/pokemon?limit=5`։ Ցույց տուր անունները (`results`) և որոնման input, որը ֆիլտրում է դրանք։
+api: https://pokeapi.co/api/v2/pokemon?limit=5 => {"results":[{"name":"bulbasaur"},{"name":"ivysaur"},{"name":"venusaur"},{"name":"charmander"},{"name":"charmeleon"}]}
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [list, setList] = useState([]);
+  const [q, setQ] = useState("");
+  useEffect(() => {
+    fetch("https://pokeapi.co/api/v2/pokemon?limit=5")
+      .then((r) => r.json())
+      .then((d) => setList(d.results));
+  }, []);
+  return (
+    <div>
+      <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="🔍" />
+      <ul>
+        {list
+          .filter((p) => p.name.includes(q))
+          .map((p) => (
+            <li key={p.name}>{p.name}</li>
+          ))}
+      </ul>
+    </div>
+  );
+}
+end
+test:
+await flush();
+eq($$("li").length, 5);
+await type("input", "saur");
+eq($$("li").length, 3);
+end
+@ Քվիզ
+3 հարց (օբյեկտների զանգված՝ հարց, 3 պատասխան, ճիշտը)։ Պատասխանի կոճակները `map`-ով։ Սեղմելիս հաջորդ հարցը, վերջում՝ «Հաշիվ՝ 2 / 3»։
+sol:
+import { useState } from "react";
+
+const questions = [
+  { q: "2 + 2 = ?", answers: ["3", "4", "5"], right: "4" },
+  { q: "Հայաստանի մայրաքաղաքը", answers: ["Գյումրի", "Երևան", "Վանաձոր"], right: "Երևան" },
+  { q: "Ո՞րն է կենդանի", answers: ["🚗", "🐢", "🏠"], right: "🐢" },
+];
+
+export default function App() {
+  const [i, setI] = useState(0);
+  const [score, setScore] = useState(0);
+  if (i === questions.length) return <h1>Հաշիվ՝ {score} / {questions.length}</h1>;
+  const answer = (a) => {
+    if (a === questions[i].right) setScore(score + 1);
+    setI(i + 1);
+  };
+  return (
+    <div>
+      <h2>{questions[i].q}</h2>
+      {questions[i].answers.map((a) => (
+        <button key={a} onClick={() => answer(a)} style={{ margin: "4px", padding: "8px 16px" }}>{a}</button>
+      ))}
+    </div>
+  );
+}
+end
+test:
+await click($$("button")[1]);
+await click($$("button")[0]);
+await click($$("button")[1]);
+eq(text("h1"), "Հաշիվ՝ 2 / 3");
+end
+@ Router + API
+`/` էջում օգտատերերի ցուցակ API-ից (`/users`), իսկ `/user/:id` էջում՝ մեկ օգտատիրոջ էլ. փոստը (`/users/:id`)։
+api: https://jsonplaceholder.typicode.com/users => [{"id":1,"name":"Leanne"},{"id":2,"name":"Ervin"}]
+api: https://jsonplaceholder.typicode.com/users/2 => {"id":2,"name":"Ervin","email":"Shanna@melissa.tv"}
+sol:
+import { useState, useEffect } from "react";
+import { BrowserRouter, Routes, Route, Link, useParams } from "react-router-dom";
+
+function Users() {
+  const [users, setUsers] = useState([]);
+  useEffect(() => {
+    fetch("https://jsonplaceholder.typicode.com/users")
+      .then((r) => r.json())
+      .then(setUsers);
+  }, []);
+  return (
+    <ul>
+      {users.map((u) => (
+        <li key={u.id}>
+          <Link to={`/user/${u.id}`}>{u.name}</Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function User() {
+  const { id } = useParams();
+  const [u, setU] = useState(null);
+  useEffect(() => {
+    fetch(`https://jsonplaceholder.typicode.com/users/${id}`)
+      .then((r) => r.json())
+      .then(setU);
+  }, [id]);
+  if (!u) return <p>⏳</p>;
+  return (
+    <div>
+      <h2>{u.name}</h2>
+      <p>📧 {u.email}</p>
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Users />} />
+        <Route path="/user/:id" element={<User />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+end
+test:
+await flush();
+await click("a[href='/user/2']");
+await flush();
+eq(text("p"), "📧 Shanna@melissa.tv");
+end
+@ Գաղտնաբառի ուժը
+Input գաղտնաբառի համար և գիծ (պրոգրես), որը ցույց է տալիս ուժը՝ երկարություն ≥ 8 (+1), թիվ կա (+1), մեծատառ կա (+1)։ «Թույլ/Միջին/Ուժեղ»։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [p, setP] = useState("");
+  let score = 0;
+  if (p.length >= 8) score++;
+  if (/[0-9]/.test(p)) score++;
+  if (/[A-Z]/.test(p)) score++;
+  const names = ["Թույլ", "Թույլ", "Միջին", "Ուժեղ"];
+  const colors = ["red", "red", "orange", "green"];
+  return (
+    <div>
+      <input type="password" value={p} onChange={(e) => setP(e.target.value)} />
+      <div style={{ width: "240px", height: "10px", background: "#eee" }}>
+        <div className="bar" style={{ width: score * 80 + "px", height: "10px", background: colors[score] }}></div>
+      </div>
+      <p>{names[score]}</p>
+    </div>
+  );
+}
+end
+test:
+await type("input", "abc");
+eq(text("p"), "Թույլ");
+await type("input", "Abcdefg12");
+eq(text("p"), "Ուժեղ");
+eq($(".bar").style.width, "240px");
+end
+# extra
+@ Ամեն ինչ խառն է [kind:Գտիր սխալը]
+Այս ժամաչափը չի աշխատում։ Գտիր 4 սխալը։
+code:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [left, setLeft] = useState(5);
+  useEffect(() => {
+    setTimeout(() => setLeft(left - 1), 1000);
+  });
+  return (
+    <div>
+      <h1>{left === 0 ? "🔔" : left}</h1>
+      <button onclick={setLeft(5)}>↺</button>
+    </div>
+  );
+}
+end
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [left, setLeft] = useState(5);
+  useEffect(() => {
+    if (left === 0) return;
+    const id = setTimeout(() => setLeft(left - 1), 1000);
+    return () => clearTimeout(id);
+  }, [left]);
+  return (
+    <div>
+      <h1>{left === 0 ? "🔔" : left}</h1>
+      <button onClick={() => setLeft(5)}>↺</button>
+    </div>
+  );
+}
+end
+test:
+await tick(6000);
+eq(text("h1"), "🔔");
+eq(timersLeft(), 0);
+await click("button");
+eq(text("h1"), "5");
+end
+@ Ի՞նչ կերևա ցուցակում [kind:Գուշակիր արդյունքը]
+Կոճակին սեղմում ենք 1 անգամ։ Ի՞նչ կերևա։
+code:
+import { useState } from "react";
+
+export default function App() {
+  const [nums, setNums] = useState([1, 2, 3]);
+  const go = () => setNums(nums.map((n) => n * n).filter((n) => n > 1));
+  return (
+    <div>
+      <button onClick={go}>Go</button>
+      <p>{nums.join(" + ")} = {nums.reduce((a, b) => a + b, 0)}</p>
+    </div>
+  );
+}
+end
+test:
+await click("button");
+eq(text("p"), "4 + 9 = 13");
+end
+@ Ձուկ բռնիր [kind:Մինի խաղ]
+🎣 խաղ՝ ամեն 1.5 վայրկյան ձուկը (🐟 կամ 🐠 կամ 👢) փոխվում է։ «Բռնել» կոճակ՝ ձկան համար +1, կոշիկի համար −1։ 30 վայրկյան, հետո արդյունք։
+sol:
+import { useState, useEffect } from "react";
+
+const things = ["🐟", "🐠", "👢"];
+
+export default function App() {
+  const [thing, setThing] = useState("🐟");
+  const [score, setScore] = useState(0);
+  const [left, setLeft] = useState(30);
+  useEffect(() => {
+    if (left === 0) return;
+    const id = setTimeout(() => setLeft(left - 1), 1000);
+    return () => clearTimeout(id);
+  }, [left]);
+  useEffect(() => {
+    const id = setInterval(() => setThing(things[Math.floor(Math.random() * 3)]), 1500);
+    return () => clearInterval(id);
+  }, []);
+  if (left === 0) return <h1>🏁 Բռնեցիր՝ {score}</h1>;
+  const catchIt = () => setScore(thing === "👢" ? score - 1 : score + 1);
+  return (
+    <div style={{ textAlign: "center", width: "260px", background: "#a5d8ff", padding: "20px", borderRadius: "20px" }}>
+      <p>⏳ {left} · 🏆 {score}</p>
+      <div style={{ fontSize: "80px" }}>{thing}</div>
+      <button onClick={catchIt}>🎣 Բռնել</button>
+    </div>
+  );
+}
+end
+test:
+await click("button");
+eq(text("p"), "⏳ 30 · 🏆 1");
+await tick(30000);
+eq(text("h1"), "🏁 Բռնեցիր՝ 1");
+end
+@ Մեծ մրցույթ [kind:Արագության մրցույթ] [min:15]
+Ո՞վ ամենաարագը կստեղծի «Եղանակ 3 քաղաքում»՝ քաղաքի կոճակներ (Երևան, Գյումրի, Վանաձոր), կոորդինատներով fetch open-meteo-ից, loading և ջերմաստիճան էմոջիով։
+api: https://api.open-meteo.com/v1/forecast?latitude=40.18&longitude=44.51&current_weather=true => {"current_weather":{"temperature":30}}
+api: https://api.open-meteo.com/v1/forecast?latitude=40.79&longitude=43.85&current_weather=true => {"current_weather":{"temperature":12}}
+sol:
+import { useState } from "react";
+
+const cities = [
+  { name: "Երևան", lat: 40.18, lon: 44.51 },
+  { name: "Գյումրի", lat: 40.79, lon: 43.85 },
+  { name: "Վանաձոր", lat: 40.81, lon: 44.49 },
+];
+
+export default function App() {
+  const [temp, setTemp] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const load = (c) => {
+    setLoading(true);
+    fetch(`https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&current_weather=true`)
+      .then((r) => r.json())
+      .then((d) => {
+        setTemp(d.current_weather.temperature);
+        setLoading(false);
+      });
+  };
+  return (
+    <div>
+      {cities.map((c) => (
+        <button key={c.name} onClick={() => load(c)}>{c.name}</button>
+      ))}
+      <h1>{loading ? "⏳" : temp === null ? "Ընտրիր քաղաքը" : `${temp > 20 ? "☀️" : "🧥"} ${temp}°`}</h1>
+    </div>
+  );
+}
+end
+test:
+await click($$("button")[1]);
+await flush();
+eq(text("h1"), "🧥 12°");
+end
+@ Ազատ նախագիծ [kind:Ազատ թեմա]
+Ստեղծիր «Ֆլեշ քարտեր» սովորելու համար՝ բառ/թարգմանություն, շրջել սեղմելով, «Գիտեմ / Չգիտեմ» կոճակներ, պրոգրես և արդյունք վերջում։

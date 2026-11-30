@@ -1,0 +1,592 @@
+# easy
+@ Իմ անունը h1-ում
+`App`-ը թող վերադարձնի `<h1>` քո անունով։
+sol:
+export default function App() {
+  return <h1>Արամ</h1>;
+}
+end
+test:
+ok(text("h1").length > 0, "h1 դատարկ է");
+end
+@ Անուն և տարիք
+Ստեղծիր `const name = "Աննա"` և `const age = 15`։ `{}`-ով ցույց տուր `<p>Ես Աննան եմ, 15 տարեկան</p>`։
+sol:
+export default function App() {
+  const name = "Աննա";
+  const age = 15;
+  return <p>Ես {name}ն եմ, {age} տարեկան</p>;
+}
+end
+test:
+eq(text("p"), "Ես Աննան եմ, 15 տարեկան");
+end
+@ Հաշվիր JSX-ում
+`<p>`-ի մեջ գրիր `{5 + 10}` և տես, որ էկրանին 15 է։
+sol:
+export default function App() {
+  return <p>{5 + 10}</p>;
+}
+end
+test:
+eq(text("p"), "15");
+end
+@ Մեծատառ հոբբի
+`const hobby = "football"`։ Ցույց տուր `<h2>`-ում մեծատառերով՝ `{hobby.toUpperCase()}`։
+sol:
+export default function App() {
+  const hobby = "football";
+  return <h2>{hobby.toUpperCase()}</h2>;
+}
+end
+test:
+eq(text("h2"), "FOOTBALL");
+end
+@ Fragment
+Վերադարձրու երեք `<h1>` կողք կողքի՝ առանց `div`-ի, `<> </>`-ի մեջ։
+sol:
+export default function App() {
+  return (
+    <>
+      <h1>Մեկ</h1>
+      <h1>Երկու</h1>
+      <h1>Երեք</h1>
+    </>
+  );
+}
+end
+test:
+eq($$("#root > h1").length, 3);
+end
+@ Նկարը փոփոխականից
+`const imageURL = "/cat.svg"`։ Տեղադրիր այն `<img src={imageURL} />`-ի մեջ (`cat.svg`-ը դիր `public`-ում)։
+sol:
+export default function App() {
+  const imageURL = "@/cat.svg";
+  return <img src={imageURL} width="150" alt="Կատու" />;
+}
+end
+test:
+ok($("img").src.endsWith("cat.svg"), "նկար չկա");
+end
+@ Առցանց թե անցանց
+`const isOnline = true`։ `{isOnline ? "Առցանց" : "Անցանց"}`-ով ցույց տուր կարգավիճակը։
+sol:
+export default function App() {
+  const isOnline = true;
+  return <p>{isOnline ? "Առցանց" : "Անցանց"}</p>;
+}
+end
+test:
+eq(text("p"), "Առցանց");
+end
+@ class-ից className
+Ստեղծիր `<ul>` 3 `<li>`-ով։ Ամեն `li`-ին տուր `className="food"` և `App.css`-ում `.food`-ը դարձրու կանաչ։
+css:
+.food { color: green; }
+end
+sol:
+import "./App.css";
+
+export default function App() {
+  return (
+    <ul>
+      <li className="food">Հաց</li>
+      <li className="food">Կաթ</li>
+      <li className="food">Հյութ</li>
+    </ul>
+  );
+}
+end
+test:
+eq($$("li.food").length, 3);
+eq(getComputedStyle($("li")).color, "rgb(0, 128, 0)");
+end
+@ Մեկնաբանություն JSX-ում
+`<h1>`-ից հետո `{/* սա մեկնաբանություն է */}` ավելացրու և `<p>` «Մեկնաբանությունը չի երևում»։
+sol:
+export default function App() {
+  return (
+    <div>
+      <h1>Վերնագիր</h1>
+      {/* սա մեկնաբանություն է */}
+      <p>Մեկնաբանությունը չի երևում</p>
+    </div>
+  );
+}
+end
+test:
+ok(!document.body.innerHTML.includes("մեկնաբանություն է"), "մեկնաբանությունը երևում է");
+end
+@ Կարմիր տեքստ
+Տեքստը դարձրու կարմիր inline style-ով՝ `style={{ color: "red" }}`։
+sol:
+export default function App() {
+  return <p style={{ color: "red" }}>Կարմիր եմ</p>;
+}
+end
+test:
+eq($("p").style.color, "red");
+end
+@ fontSize
+`<h2>` «Մեծ տեքստ»՝ `fontSize: "30px"`։
+sol:
+export default function App() {
+  return <h2 style={{ fontSize: "30px" }}>Մեծ տեքստ</h2>;
+}
+end
+test:
+eq($("h2").style.fontSize, "30px");
+end
+@ Կանաչ քառակուսի
+`div` 100×100 կանաչ ֆոնով (`backgroundColor`)։
+sol:
+export default function App() {
+  return <div style={{ width: "100px", height: "100px", backgroundColor: "green" }}></div>;
+}
+end
+test:
+eq($("#root div").style.backgroundColor, "green");
+eq($("#root div").offsetWidth, 100);
+end
+@ Գույնը փոփոխականից
+`const favoriteColor = "purple"`։ Տեքստի ֆոնը դարձրու այդ գույնը՝ `style={{ background: favoriteColor }}`։
+sol:
+export default function App() {
+  const favoriteColor = "purple";
+  return <p style={{ background: favoriteColor, color: "white" }}>Իմ գույնը</p>;
+}
+end
+test:
+eq($("p").style.backgroundColor, "purple");
+end
+@ Կլոր կոճակ
+Կապույտ կոճակ՝ `borderRadius: "10px"`, սպիտակ տեքստ։
+sol:
+export default function App() {
+  return <button style={{ background: "blue", color: "white", borderRadius: "10px", border: "none", padding: "10px 20px" }}>Կոճակ</button>;
+}
+end
+test:
+eq($("button").style.borderRadius, "10px");
+end
+@ Մութ թե լուսավոր
+`const isDark = true`։ `div`-ի ֆոնը թող լինի սև (true) կամ սպիտակ (false), տեքստը՝ հակառակը։
+sol:
+export default function App() {
+  const isDark = true;
+  return (
+    <div style={{ backgroundColor: isDark ? "black" : "white", color: isDark ? "white" : "black", padding: "20px" }}>
+      Մութ ռեժիմ
+    </div>
+  );
+}
+end
+test:
+eq($("#root div").style.backgroundColor, "black");
+end
+@ Ոսկե շրջանակով նկար
+`<img>`՝ `border: "5px solid gold"` և `padding: "10px"`։
+sol:
+export default function App() {
+  return <img src="@/star.svg" width="120" alt="Աստղ" style={{ border: "5px solid gold", padding: "10px" }} />;
+}
+end
+test:
+eq($("img").style.padding, "10px");
+end
+@ Զանգվածի առաջինը
+`const consoles = ["PS5", "Xbox", "Switch"]`։ `<h2>`-ում ցույց տուր առաջինը։
+sol:
+export default function App() {
+  const consoles = ["PS5", "Xbox", "Switch"];
+  return <h2>{consoles[0]}</h2>;
+}
+end
+test:
+eq(text("h2"), "PS5");
+end
+@ Օբյեկտից տեքստ
+`const user = { username: "gamer123", level: 50 }`։ Ցույց տուր «Օգտատեր gamer123, Մակարդակ՝ 50»։
+sol:
+export default function App() {
+  const user = { username: "gamer123", level: 50 };
+  return <p>Օգտատեր {user.username}, Մակարդակ՝ {user.level}</p>;
+}
+end
+test:
+eq(text("p"), "Օգտատեր gamer123, Մակարդակ՝ 50");
+end
+@ Մեծագույնը
+`a = 20`, `b = 30`։ `{Math.max(a, b)}`-ով ցույց տուր մեծը։
+sol:
+export default function App() {
+  const a = 20;
+  const b = 30;
+  return <p>Մեծը՝ {Math.max(a, b)}</p>;
+}
+end
+test:
+eq(text("p"), "Մեծը՝ 30");
+end
+@ Միայն եթե կա
+`const text = "Նոր նամակ"`։ `{text && <p>{text}</p>}`-ով ցույց տուր պարբերությունը միայն եթե տեքստը դատարկ չէ։
+sol:
+export default function App() {
+  const text = "Նոր նամակ";
+  return <div>{text && <p>{text}</p>}</div>;
+}
+end
+test:
+eq(text("p"), "Նոր նամակ");
+end
+@ Գին դրամով
+`const price = 1000`։ Ցույց տուր «1000 դրամ», իսկ կողքին զեղչը՝ `const discount = 20` → «-20%»։
+sol:
+export default function App() {
+  const price = 1000;
+  const discount = 20;
+  return (
+    <p>
+      {price} դրամ <b>-{discount}%</b>
+    </p>
+  );
+}
+end
+test:
+eq(text("b"), "-20%");
+end
+@ Լամպ
+`const lightOn = false`։ Ցույց տուր 💡 (true) կամ 🌑 (false)՝ `font-size` 80px։
+sol:
+export default function App() {
+  const lightOn = false;
+  return <p style={{ fontSize: "80px" }}>{lightOn ? "💡" : "🌑"}</p>;
+}
+end
+test:
+eq(text("p"), "🌑");
+end
+@ Placeholder փոփոխականից
+`const hint = "Գրիր անունդ"`։ Ստեղծիր `<input placeholder={hint} />`։
+sol:
+export default function App() {
+  const hint = "Գրիր անունդ";
+  return <input placeholder={hint} />;
+}
+end
+test:
+eq($("input").placeholder, "Գրիր անունդ");
+end
+@ Բարև, անուն
+`App`-ի մեջ `const name = prompt("Անունդ")` և ցույց տուր `<h1>Բարև, {name}</h1>`։
+> Լիլիթ => Բարև, Լիլիթ
+sol:
+export default function App() {
+  const name = prompt("Անունդ");
+  return <h1>Բարև, {name}</h1>;
+}
+end
+test:
+eq(text("h1"), "Բարև, Լիլիթ");
+end
+@ Գումարը JSX-ում
+Հարցրու 2 թիվ (`Number(prompt())`) և ցույց տուր `<p>Գումարը՝ 12</p>`։
+> 5 | 7 => Գումարը՝ 12
+sol:
+export default function App() {
+  const a = Number(prompt("a"));
+  const b = Number(prompt("b"));
+  return <p>Գումարը՝ {a + b}</p>;
+}
+end
+test:
+eq(text("p"), "Գումարը՝ 12");
+end
+@ Բառի երկարությունը
+Հարցրու բառ և ցույց տուր `<p>Երկարությունը՝ {word.length}</p>`։
+> ծիածան => Երկարությունը՝ 6
+sol:
+export default function App() {
+  const word = prompt("Բառ");
+  return <p>Երկարությունը՝ {word.length}</p>;
+}
+end
+test:
+eq(text("p"), "Երկարությունը՝ 6");
+end
+@ Առաջին և վերջին տառը
+Հարցրու բառ։ Ցույց տուր առաջին `{word[0]}` և վերջին տառը։
+> գիրք => գ ... ք
+sol:
+export default function App() {
+  const word = prompt("Բառ");
+  return <p>{word[0]} ... {word[word.length - 1]}</p>;
+}
+end
+test:
+eq(text("p"), "գ ... ք");
+end
+@ Զույգ թե կենտ
+Հարցրու թիվ։ Տերնարով ցույց տուր «Զույգ» կամ «Կենտ»։
+> 8 => Զույգ
+> 7 => Կենտ
+sol:
+export default function App() {
+  const n = Number(prompt("Թիվ"));
+  return <h2>{n % 2 === 0 ? "Զույգ" : "Կենտ"}</h2>;
+}
+end
+test:
+eq(text("h2"), "Զույգ");
+end
+@ Ադմին թե օգտատեր
+Հարցրու օգտանուն։ Եթե «admin» է՝ `<h1>Բարի գալուստ, Ադմին</h1>`, հակառակ դեպքում՝ «Բարի գալուստ, Օգտատեր»։
+> admin => Բարի գալուստ, Ադմին
+> ani => Բարի գալուստ, Օգտատեր
+sol:
+export default function App() {
+  const user = prompt("Օգտանուն");
+  return <h1>Բարի գալուստ, {user === "admin" ? "Ադմին" : "Օգտատեր"}</h1>;
+}
+end
+test:
+eq(text("h1"), "Բարի գալուստ, Ադմին");
+end
+@ Լրացրու JSX-ը [kind:Լրացրու բացերը]
+Լրացրու `___`-ները, որ էկրանին լինի կապույտ «Բարև, Մարի»։
+code:
+export default function App() {
+  const name = "Մարի";
+  return <h1 ___={{ ___: "blue" }}>Բարև, ___</h1>;
+}
+end
+sol:
+export default function App() {
+  const name = "Մարի";
+  return <h1 style={{ color: "blue" }}>Բարև, {name}</h1>;
+}
+end
+test:
+eq(text("h1"), "Բարև, Մարի");
+eq($("h1").style.color, "blue");
+end
+# medium
+@ Պրոֆիլի քարտ
+`div` քարտ՝ նկար (`avatar-b.svg`), `<h2>` անուն և «Գրել նամակ» կոճակ։ Ամեն ինչ կենտրոնում, շրջանակով, inline style-ով։
+sol:
+export default function App() {
+  const name = "Դավիթ";
+  return (
+    <div style={{ width: "240px", padding: "20px", border: "2px solid #ddd", borderRadius: "16px", textAlign: "center" }}>
+      <img src="@/avatar-b.svg" width="100" alt="Ավատար" />
+      <h2>{name}</h2>
+      <button>Գրել նամակ</button>
+    </div>
+  );
+}
+end
+test:
+ok($("img") && $("h2") && $("button"), "քարտը լրիվ չէ");
+end
+@ Թվային ժամացույց
+`const hours = 14` և `const minutes = 5`։ Ցույց տուր «14:05» մեծ տառերով։ Րոպեն միշտ երկու թվանշանով (`minutes < 10 ? "0" + minutes : minutes`)։
+sol:
+export default function App() {
+  const hours = 14;
+  const minutes = 5;
+  return <h1 style={{ fontSize: "64px", fontFamily: "monospace" }}>{hours}:{minutes < 10 ? "0" + minutes : minutes}</h1>;
+}
+end
+test:
+eq(text("h1"), "14:05");
+end
+@ Ծանուցման նշան
+🔔 և կողքին կարմիր կլոր, որի մեջ `const alertsCount = 5`։ Եթե 0 է, կլորը չերևա (`&&`)։
+sol:
+export default function App() {
+  const alertsCount = 5;
+  return (
+    <div style={{ fontSize: "40px" }}>
+      🔔
+      {alertsCount > 0 && (
+        <span style={{ background: "red", color: "white", borderRadius: "50%", fontSize: "18px", padding: "2px 9px", marginLeft: "4px" }}>{alertsCount}</span>
+      )}
+    </div>
+  );
+}
+end
+test:
+eq(text("span"), "5");
+end
+@ Պրոգրես բար
+Գորշ երկար `div`, ներսում կապույտ `div`։ `const percent = 70`, կապույտի լայնությունը՝ `percent` տոկոս (template literal-ով `%` ավելացրու)։ Վրան գրիր «70%»։
+sol:
+export default function App() {
+  const percent = 70;
+  return (
+    <div style={{ width: "400px", height: "30px", background: "#ddd", borderRadius: "15px", overflow: "hidden" }}>
+      <div style={{ width: `${percent}%`, height: "100%", background: "#3399ff", color: "white", textAlign: "center" }}>{percent}%</div>
+    </div>
+  );
+}
+end
+test:
+eq($("#root div div").style.width, "70%");
+end
+@ Մարտկոց
+`const battery = 15`։ Ցույց տուր «🔋 15%»։ Եթե 20-ից ցածր է՝ կարմիր, հակառակ դեպքում՝ կանաչ։
+sol:
+export default function App() {
+  const battery = 15;
+  return <h2 style={{ color: battery < 20 ? "red" : "green" }}>🔋 {battery}%</h2>;
+}
+end
+test:
+eq($("h2").style.color, "red");
+end
+@ Աստղային գնահատական
+`const rating = 4`։ Ցույց տուր 4 հատ ⭐ և 1 հատ ☆ (`"⭐".repeat(rating)`)։
+sol:
+export default function App() {
+  const rating = 4;
+  return <p style={{ fontSize: "32px" }}>{"⭐".repeat(rating)}{"☆".repeat(5 - rating)}</p>;
+}
+end
+test:
+eq(text("p"), "⭐⭐⭐⭐☆");
+end
+@ Երգի նվագարկիչ
+Երգի անուն, հեղինակ և երեք կոճակ ⏪ ▶️ ⏩։ Մեջտեղի կոճակը մեծ ու կլոր լինի, մյուսները՝ փոքր։
+sol:
+export default function App() {
+  const song = { title: "Ծաղիկ", artist: "Կոմիտաս" };
+  const small = { fontSize: "20px", padding: "8px", border: "none", background: "#eee", borderRadius: "8px" };
+  return (
+    <div style={{ width: "260px", textAlign: "center", padding: "16px", background: "#1b1f25", color: "white", borderRadius: "16px" }}>
+      <h3>{song.title}</h3>
+      <p>{song.artist}</p>
+      <button style={small}>⏪</button>
+      <button style={{ fontSize: "30px", width: "64px", height: "64px", borderRadius: "50%", border: "none", margin: "0 10px" }}>▶️</button>
+      <button style={small}>⏩</button>
+    </div>
+  );
+}
+end
+test:
+eq($$("button").length, 3);
+end
+@ Տարիքային կատեգորիա
+Հարցրու տարիք։ Ցույց տուր «Երեխա» (մինչև 12), «Դեռահաս» (13–17) կամ «Չափահաս»՝ JSX-ից առաջ `let`-ով և `if`-ով որոշելով։
+> 9 => Երեխա
+> 15 => Դեռահաս
+> 30 => Չափահաս
+sol:
+export default function App() {
+  const age = Number(prompt("Տարիք"));
+  let group = "Չափահաս";
+  if (age <= 12) group = "Երեխա";
+  else if (age <= 17) group = "Դեռահաս";
+  return <h2>{group}</h2>;
+}
+end
+test:
+eq(text("h2"), "Երեխա");
+end
+# extra
+@ Ի՞նչ կերևա էջում [kind:Գուշակիր արդյունքը]
+Առանց աշխատեցնելու ասա՝ ինչ կերևա։
+code:
+export default function App() {
+  const items = 0;
+  const isNew = false;
+  return (
+    <div>
+      <p>{items && "Զամբյուղում ապրանք կա"}</p>
+      <p>{isNew && "Նոր է"}</p>
+      <p>{2 + "2"}</p>
+    </div>
+  );
+}
+end
+test:
+eq($$("p").map((p) => p.textContent).join("|"), "0||22");
+end
+@ JSX-ը HTML չէ [kind:Գտիր սխալը]
+Այս կոդը HTML-ից է պատճենված։ Գտիր 5 սխալը, որ աշխատի React-ում։
+code:
+export default function App() {
+  return (
+    <div class="card">
+      <img src="/dog.svg">
+      <h2 style="color: red">Բոբիկ</h2>
+      <p>Տարիք՝ age</p><br>
+    </div>
+  );
+}
+end
+sol:
+export default function App() {
+  const age = 3;
+  return (
+    <div className="card">
+      <img src="@/dog.svg" width="120" alt="Շուն" />
+      <h2 style={{ color: "red" }}>Բոբիկ</h2>
+      <p>Տարիք՝ {age}</p>
+      <br />
+    </div>
+  );
+}
+end
+test:
+eq(text("p"), "Տարիք՝ 3");
+end
+@ Ինչ հագնել [kind:Մինի խաղ]
+Հարցրու ջերմաստիճանը։ Ցույց տուր մեծ էմոջի և խորհուրդ՝ 25-ից բարձր 😎 «Շորտ», 10–25 🧥 «Բաճկոն», ցածր 🧣 «Շարֆ ու գլխարկ»։ Ֆոնի գույնն էլ փոխվի։
+> 30 => 😎 Շորտ
+~ 😎 Շորտ
+sol:
+export default function App() {
+  const t = Number(prompt("Ջերմաստիճան"));
+  let emoji = "🧣";
+  let tip = "Շարֆ ու գլխարկ";
+  let bg = "lightblue";
+  if (t > 25) {
+    emoji = "😎";
+    tip = "Շորտ";
+    bg = "gold";
+  } else if (t >= 10) {
+    emoji = "🧥";
+    tip = "Բաճկոն";
+    bg = "lightgreen";
+  }
+  return (
+    <div style={{ background: bg, padding: "30px", textAlign: "center", borderRadius: "20px" }}>
+      <p style={{ fontSize: "80px", margin: 0 }}>{emoji}</p>
+      <h2>{tip}</h2>
+    </div>
+  );
+}
+end
+test:
+eq(text("h2"), "Շորտ");
+end
+@ Արագ քարտ [kind:Արագության մրցույթ] [min:8]
+Ո՞վ ամենաարագը կստեղծի ֆիլմի քարտ՝ `const movie = { title: "Լեռների արքան", year: 2019, rating: 8 }`։ Անուն, տարի և վարկանիշ ⭐-ով, ոճավորված inline style-ով։
+sol:
+export default function App() {
+  const movie = { title: "Լեռների արքան", year: 2019, rating: 8 };
+  return (
+    <div style={{ width: "260px", padding: "16px", borderRadius: "12px", background: "#222", color: "white" }}>
+      <h2>{movie.title}</h2>
+      <p>{movie.year}</p>
+      <p>⭐ {movie.rating}/10</p>
+    </div>
+  );
+}
+end
+test:
+eq(text("h2"), "Լեռների արքան");
+end
+@ Իմ գովազդը [kind:Ազատ թեմա]
+Ստեղծիր գովազդային պաստառ քո հորինած ապրանքի համար՝ փոփոխականներ, `{}`, տերնար, inline style և `App.css`։ Որքան գեղեցիկ, այնքան լավ։

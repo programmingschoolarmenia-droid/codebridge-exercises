@@ -1,0 +1,589 @@
+# easy
+@ Առաջին ֆունկցիան
+Ստեղծիր `sayHello` ֆունկցիա, որը տպում է «Բարև»։ Կանչիր այն 2 անգամ։
+> => Բարև | Բարև
+sol:
+function sayHello() {
+  console.log("Բարև");
+}
+sayHello();
+sayHello();
+end
+@ Իմ անունը
+Ստեղծիր `showName` ֆունկցիա, որը `alert`-ով ցույց է տալիս քո անունը։ Կանչիր։
+> => Անի
+sol:
+function showName() {
+  alert("Անի");
+}
+showName();
+end
+@ Հետհաշվարկի ֆունկցիա
+Ստեղծիր `countdown` ֆունկցիա, որը ցիկլով տպում է 3, 2, 1։ Կանչիր այն։
+> => 3 | 2 | 1
+sol:
+function countdown() {
+  for (let i = 3; i >= 1; i--) {
+    console.log(i);
+  }
+}
+countdown();
+end
+@ Պարամետրով բարև
+`greet(name)` ֆունկցիան տպում է `Բարև, Անի`։ Կանչիր 2 տարբեր անունով։
+> => Բարև, Անի | Բարև, Լևոն
+~ greet("Անի") · greet("Լևոն")
+sol:
+function greet(name) {
+  console.log(`Բարև, ${name}`);
+}
+greet("Անի");
+greet("Լևոն");
+end
+@ Կրկնապատկիչ
+`showDouble(n)` ֆունկցիան տպում է `n`-ի կրկնապատիկը։ Կանչիր 4-ով և 10-ով։
+> => 8 | 20
+~ showDouble(4) → 8 · showDouble(10) → 20
+sol:
+function showDouble(n) {
+  console.log(n * 2);
+}
+showDouble(4);
+showDouble(10);
+end
+@ Երկու պարամետր
+`showSum(a, b)` ֆունկցիան տպում է գումարը։ Կանչիր `(2, 3)` և `(10, 5)`։
+> => 5 | 15
+~ showSum(2, 3) → 5 · showSum(10, 5) → 15
+sol:
+function showSum(a, b) {
+  console.log(a + b);
+}
+showSum(2, 3);
+showSum(10, 5);
+end
+@ Աստղերի տող
+`stars(n)`-ը տպում է `n` հատ «⭐» մեկ տողում։ Կանչիր 3-ով և 5-ով։
+> => ⭐⭐⭐ | ⭐⭐⭐⭐⭐
+sol:
+function stars(n) {
+  let t = "";
+  for (let i = 0; i < n; i++) {
+    t += "⭐";
+  }
+  console.log(t);
+}
+stars(3);
+stars(5);
+end
+@ Բազմապատկման աղյուսակ
+`table(n)`-ը տպում է `n`-ի աղյուսակը 1-ից 3։ Կանչիր 7-ով։
+> => 7 × 1 = 7 | 7 × 2 = 14 | 7 × 3 = 21
+sol:
+function table(n) {
+  for (let i = 1; i <= 3; i++) {
+    console.log(`${n} × ${i} = ${n * i}`);
+  }
+}
+table(7);
+end
+@ Վերադարձրու
+`sum(a, b)` ֆունկցիան `return`-ով վերադարձնում է գումարը։ Արդյունքը պահիր փոփոխականում և տպիր։
+> => 9
+~ let x = sum(4, 5) → 9
+sol:
+function sum(a, b) {
+  return a + b;
+}
+let x = sum(4, 5);
+console.log(x);
+end
+@ Քառակուսի
+`square(n)`-ը վերադարձնում է `n × n`։ Տպիր `square(6)`։
+> => 36
+sol:
+function square(n) {
+  return n * n;
+}
+console.log(square(6));
+end
+@ Ուղղանկյան մակերես
+`area(w, h)`-ը վերադարձնում է մակերեսը։ Տպիր `area(5, 3)`։
+> => 15
+sol:
+function area(w, h) {
+  return w * h;
+}
+console.log(area(5, 3));
+end
+@ Ռոպեներ
+`toMinutes(hours)`-ը վերադարձնում է րոպեները։ Տպիր 2 ժամը։
+> => 120
+sol:
+function toMinutes(hours) {
+  return hours * 60;
+}
+console.log(toMinutes(2));
+end
+@ Մեծ թիվը
+`max(a, b)`-ը վերադարձնում է ավելի մեծը՝ `if`-ով։ Տպիր `max(3, 8)` և `max(9, 2)`։
+> => 8 | 9
+sol:
+function max(a, b) {
+  if (a > b) {
+    return a;
+  }
+  return b;
+}
+console.log(max(3, 8));
+console.log(max(9, 2));
+end
+@ Զույգ է՞
+`isEven(n)`-ը վերադարձնում է `true` կամ `false`։ Տպիր 4-ի և 7-ի համար։
+> => true | false
+sol:
+function isEven(n) {
+  return n % 2 === 0;
+}
+console.log(isEven(4));
+console.log(isEven(7));
+end
+@ Չափահաս է՞
+`isAdult(age)`-ը վերադարձնում է `true`, եթե տարիքը 18 և ավել է։ Հարցրու տարիքը և տպիր արդյունքը։
+> 20 => true
+> 12 => false
+sol:
+function isAdult(age) {
+  return age >= 18;
+}
+console.log(isAdult(Number(prompt("?"))));
+end
+@ Բարևի տեքստ
+`makeGreeting(name)`-ը վերադարձնում է `Բարև, Անի!` տողը։ `alert`-ով ցույց տուր արդյունքը։
+> => Բարև, Անի!
+sol:
+function makeGreeting(name) {
+  return `Բարև, ${name}!`;
+}
+alert(makeGreeting("Անի"));
+end
+@ Ջերմաստիճան
+`toFahrenheit(c)`-ը վերադարձնում է `c × 9 ÷ 5 + 32`։ Տպիր 0-ի և 100-ի համար։
+> => 32 | 212
+sol:
+function toFahrenheit(c) {
+  return c * 9 / 5 + 32;
+}
+console.log(toFahrenheit(0));
+console.log(toFahrenheit(100));
+end
+@ Միջինը
+`average(a, b, c)`-ը վերադարձնում է միջինը։ Տպիր `average(8, 9, 10)`։
+> => 9
+sol:
+function average(a, b, c) {
+  return (a + b + c) / 3;
+}
+console.log(average(8, 9, 10));
+end
+@ Գինը քանակով
+`total(price, count)`-ը վերադարձնում է ընդհանուրը։ Հարցրու գինը և քանակը, տպիր։
+> 300 | 4 => 1200
+sol:
+function total(price, count) {
+  return price * count;
+}
+let p = Number(prompt("?"));
+let c = Number(prompt("?"));
+console.log(total(p, c));
+end
+@ Զանգվածի գումար
+`sumArray(arr)`-ը վերադարձնում է զանգվածի գումարը։ Տպիր `[1, 2, 3, 4]`-ի համար։
+> => 10
+sol:
+function sumArray(arr) {
+  let s = 0;
+  for (let i = 0; i < arr.length; i++) {
+    s += arr[i];
+  }
+  return s;
+}
+console.log(sumArray([1, 2, 3, 4]));
+end
+@ Զանգվածի ամենամեծը
+`biggest(arr)`-ը վերադարձնում է ամենամեծ թիվը։ Տպիր `[4, 19, 7]`-ի համար։
+> => 19
+sol:
+function biggest(arr) {
+  let m = arr[0];
+  for (let i = 1; i < arr.length; i++) {
+    if (arr[i] > m) {
+      m = arr[i];
+    }
+  }
+  return m;
+}
+console.log(biggest([4, 19, 7]));
+end
+@ Գնահատական
+`grade(score)`-ը վերադարձնում է «Գերազանց» (9+), «Լավ» (6+), «Թույլ»։ Տպիր 10, 7, 3։
+> => Գերազանց | Լավ | Թույլ
+sol:
+function grade(score) {
+  if (score >= 9) {
+    return "Գերազանց";
+  } else if (score >= 6) {
+    return "Լավ";
+  }
+  return "Թույլ";
+}
+console.log(grade(10));
+console.log(grade(7));
+console.log(grade(3));
+end
+@ Ֆունկցիա ֆունկցիայում
+`square(n)` և `sumOfSquares(a, b)`։ Երկրորդը օգտագործում է առաջինին։ Տպիր `sumOfSquares(3, 4)`։
+> => 25
+sol:
+function square(n) {
+  return n * n;
+}
+function sumOfSquares(a, b) {
+  return square(a) + square(b);
+}
+console.log(sumOfSquares(3, 4));
+end
+@ Արդյունքով ցիկլ
+`double(n)`-ը վերադարձնում է կրկնապատիկը։ Ցիկլով տպիր `double`-ը 1-ից 4 թվերի համար։
+> => 2 | 4 | 6 | 8
+sol:
+function double(n) {
+  return n * 2;
+}
+for (let i = 1; i <= 4; i++) {
+  console.log(double(i));
+}
+end
+@ Զեղչ
+`discount(price, percent)`-ը վերադարձնում է զեղչված գինը։ Տպիր `discount(2000, 25)`։
+> => 1500
+sol:
+function discount(price, percent) {
+  return price - price * percent / 100;
+}
+console.log(discount(2000, 25));
+end
+@ Բառի երկարություն
+`isLong(word)`-ը վերադարձնում է `true`, եթե բառը 5 տառից երկար է։ Տպիր «կատու» և «համակարգիչ»։
+> => false | true
+sol:
+function isLong(word) {
+  return word.length > 5;
+}
+console.log(isLong("կատու"));
+console.log(isLong("համակարգիչ"));
+end
+@ Ծննդյան տարի
+`birthYear(age)`-ը վերադարձնում է 2026 − տարիք։ Հարցրու տարիքը և տպիր նախադասություն։
+> 10 => Դու ծնվել ես 2016-ին
+sol:
+function birthYear(age) {
+  return 2026 - age;
+}
+console.log(`Դու ծնվել ես ${birthYear(Number(prompt("?")))}-ին`);
+end
+@ Ֆակտորիալ
+`factorial(n)`-ը վերադարձնում է 1 × 2 × ... × n։ Տպիր 5-ի համար։
+> => 120
+sol:
+function factorial(n) {
+  let p = 1;
+  for (let i = 1; i <= n; i++) {
+    p *= i;
+  }
+  return p;
+}
+console.log(factorial(5));
+end
+@ Քանի զույգ
+`countEven(arr)`-ը վերադարձնում է զույգերի քանակը։ Տպիր `[1, 2, 4, 7, 8]`-ի համար։
+> => 3
+sol:
+function countEven(arr) {
+  let c = 0;
+  for (let i = 0; i < arr.length; i++) {
+    if (arr[i] % 2 === 0) {
+      c++;
+    }
+  }
+  return c;
+}
+console.log(countEven([1, 2, 4, 7, 8]));
+end
+@ Return-ը կանգնեցնում է
+`check(n)`-ում գրիր 2 `return`։ Առաջինը՝ եթե `n < 0`, վերադարձրու «Բացասական»։ Հակառակ դեպքում՝ «Լավ»։ Տպիր -1 և 5։
+> => Բացասական | Լավ
+sol:
+function check(n) {
+  if (n < 0) {
+    return "Բացասական";
+  }
+  return "Լավ";
+}
+console.log(check(-1));
+console.log(check(5));
+end
+@ Էջի քարտ
+`card(title)`-ը էջում գրում է `<h2>` վերնագիր։ Կանչիր 3 տարբեր վերնագրով։
+> => <h2>Կատու</h2> | <h2>Շուն</h2> | <h2>Ձուկ</h2>
+sol:
+function card(title) {
+  document.write(`<h2>${title}</h2>`);
+}
+card("Կատու");
+card("Շուն");
+card("Ձուկ");
+end
+# medium
+@ Պարզ թիվ
+`isPrime(n)`-ը վերադարձնում է `true` կամ `false`։ Օգտագործիր այն և տպիր բոլոր պարզ թվերը 1-ից 20։
+> => 2 | 3 | 5 | 7 | 11 | 13 | 17 | 19
+sol:
+function isPrime(n) {
+  if (n < 2) {
+    return false;
+  }
+  for (let i = 2; i < n; i++) {
+    if (n % i === 0) {
+      return false;
+    }
+  }
+  return true;
+}
+for (let i = 1; i <= 20; i++) {
+  if (isPrime(i)) {
+    console.log(i);
+  }
+}
+end
+@ Հաշվիչ
+`calc(a, b, op)`-ը վերադարձնում է արդյունքը՝ ըստ `+`, `-`, `*`, `/`-ի։ Հարցրու 2 թիվ և նշան։
+> 6 | 3 | * => 18
+> 6 | 3 | / => 2
+> 6 | 3 | ? => Սխալ նշան
+sol:
+function calc(a, b, op) {
+  if (op === "+") {
+    return a + b;
+  } else if (op === "-") {
+    return a - b;
+  } else if (op === "*") {
+    return a * b;
+  } else if (op === "/") {
+    return a / b;
+  }
+  return "Սխալ նշան";
+}
+let a = Number(prompt("?"));
+let b = Number(prompt("?"));
+console.log(calc(a, b, prompt("?")));
+end
+@ Շրջված բառ
+Ֆունկցիաներ՝ `reverseArray(arr)`, որը վերադարձնում է շրջված զանգված։ Տպիր `[1, 2, 3]`։
+> => [3, 2, 1]
+sol:
+function reverseArray(arr) {
+  let r = [];
+  for (let i = arr.length - 1; i >= 0; i--) {
+    r.push(arr[i]);
+  }
+  return r;
+}
+console.log(reverseArray([1, 2, 3]));
+end
+@ Ֆիլտր ֆունկցիայով
+`onlyBig(arr, limit)`-ը վերադարձնում է նոր զանգված՝ `limit`-ից մեծ թվերով։ Տպիր `onlyBig([3, 10, 7, 15], 6)`։
+> => [10, 7, 15]
+sol:
+function onlyBig(arr, limit) {
+  let r = [];
+  for (let i = 0; i < arr.length; i++) {
+    if (arr[i] > limit) {
+      r.push(arr[i]);
+    }
+  }
+  return r;
+}
+console.log(onlyBig([3, 10, 7, 15], 6));
+end
+@ Գաղտնաբառի ստուգիչ
+`checkPassword(p)`-ը վերադարձնում է «Թույլ» (6-ից կարճ), «Միջին» (6–9), «Ուժեղ» (10+)։ Հարցրու և տպիր։
+> 123 => Թույլ
+> 1234567 => Միջին
+> abcdefghijk => Ուժեղ
+sol:
+function checkPassword(p) {
+  if (p.length < 6) {
+    return "Թույլ";
+  } else if (p.length <= 9) {
+    return "Միջին";
+  }
+  return "Ուժեղ";
+}
+console.log(checkPassword(prompt("?")));
+end
+@ ԱԸԲ
+`gcd(a, b)`-ը վերադարձնում է ամենամեծ ընդհանուր բաժանարարը։ Տպիր `gcd(12, 18)` և `gcd(7, 9)`։
+> => 6 | 1
+sol:
+function gcd(a, b) {
+  let g = 1;
+  for (let i = 1; i <= a; i++) {
+    if (a % i === 0 && b % i === 0) {
+      g = i;
+    }
+  }
+  return g;
+}
+console.log(gcd(12, 18));
+console.log(gcd(7, 9));
+end
+@ Զամբյուղի գումար
+`cartTotal(prices, counts)`-ը վերադարձնում է ընդհանուր գումարը։ Հետո `withDelivery(total)`-ը ավելացնում է 500, եթե գումարը 5000-ից քիչ է։
+> => 2100 | 6000
+~ withDelivery(cartTotal([100, 200], [2, 7])) → 2100 · [1000, 2000] [2, 2] → 6000
+sol:
+function cartTotal(prices, counts) {
+  let s = 0;
+  for (let i = 0; i < prices.length; i++) {
+    s += prices[i] * counts[i];
+  }
+  return s;
+}
+function withDelivery(total) {
+  if (total < 5000) {
+    return total + 500;
+  }
+  return total;
+}
+console.log(withDelivery(cartTotal([100, 200], [2, 7])));
+console.log(withDelivery(cartTotal([1000, 2000], [2, 2])));
+end
+@ Թվանշանների գումար
+`digitSum(n)`-ը վերադարձնում է թվանշանների գումարը։ Տպիր 1234։
+> => 10
+sol:
+function digitSum(n) {
+  let s = 0;
+  while (n > 0) {
+    s += n % 10;
+    n = (n - n % 10) / 10;
+  }
+  return s;
+}
+console.log(digitSum(1234));
+end
+@ Խաղի մակարդակ
+`level(points)`-ը վերադարձնում է մակարդակը՝ ամեն 100 միավորը 1 մակարդակ է, սկսած 1-ից։ Տպիր 0, 250, 1000։
+> => 1 | 3 | 11
+sol:
+function level(points) {
+  return (points - points % 100) / 100 + 1;
+}
+console.log(level(0));
+console.log(level(250));
+console.log(level(1000));
+end
+@ Նկար տողերով
+`line(n, sym)`-ը վերադարձնում է `sym`-ը `n` անգամ։ `triangle(h)`-ը օգտագործում է `line`-ը և տպում եռանկյուն։
+> => # | ## | ###
+sol:
+function line(n, sym) {
+  let t = "";
+  for (let i = 0; i < n; i++) {
+    t += sym;
+  }
+  return t;
+}
+function triangle(h) {
+  for (let i = 1; i <= h; i++) {
+    console.log(line(i, "#"));
+  }
+}
+triangle(3);
+end
+# extra
+@ Ո՞րն է վերադարձվում [kind:Գուշակիր արդյունքը]
+Առանց աշխատեցնելու գրիր արդյունքները։ Հետո ստուգիր։
+code:
+function f(x) {
+  if (x > 5) {
+    return x * 2;
+  }
+  return x + 1;
+}
+function g(x) {
+  console.log(x);
+}
+console.log(f(3) + f(6));
+let r = g(4);
+console.log(r);
+end
+@ Չաշխատող ֆունկցիա [kind:Գտիր սխալը]
+Ֆունկցիան պետք է վերադարձնի եռանկյան պարագիծը։ Գտիր 4 սխալը։
+code:
+function perimeter(a, b, c) {
+  let p = a + b + c
+}
+console.log(Perimeter(3, 4));
+console.log(perimeter);
+end
+sol:
+function perimeter(a, b, c) {
+  let p = a + b + c;
+  return p;
+}
+console.log(perimeter(3, 4, 5));
+end
+>> => 12
+@ Ռոբոտի հրամաններ [kind:Մինի խաղ]
+Ստեղծիր `move(dir)` ֆունկցիա, որը փոխում է `x` կամ `y`՝ «աջ», «ձախ», «վերև», «ներքև»։ Հարցրու 3 հրաման և տպիր ռոբոտի դիրքը։
+> աջ | աջ | վերև => x = 2, y = 1
+sol:
+let x = 0;
+let y = 0;
+function move(dir) {
+  if (dir === "աջ") {
+    x++;
+  } else if (dir === "ձախ") {
+    x--;
+  } else if (dir === "վերև") {
+    y++;
+  } else if (dir === "ներքև") {
+    y--;
+  }
+}
+for (let i = 0; i < 3; i++) {
+  move(prompt("?"));
+}
+console.log(`x = ${x}, y = ${y}`);
+end
+@ Արագ ֆունկցիաներ [kind:Արագության մրցույթ] [min:5]
+Ո՞վ կգրի ամենաարագը։ Գրիր 3 ֆունկցիա՝ `half(n)`, `cube(n)`, `isPositive(n)`։ Տպիր `half(10)`, `cube(2)`, `isPositive(-3)`։
+> => 5 | 8 | false
+sol:
+function half(n) {
+  return n / 2;
+}
+function cube(n) {
+  return n * n * n;
+}
+function isPositive(n) {
+  return n > 0;
+}
+console.log(half(10));
+console.log(cube(2));
+console.log(isPositive(-3));
+end
+@ Իմ գործիքատուփը [kind:Ազատ թեմա]
+Ստեղծիր 3 օգտակար ֆունկցիա քեզ համար (օրինակ՝ տարիքի հաշվիչ, գնի հաշվիչ, գնահատող)։ Օգտագործիր `prompt`, որ ամեն մեկը փորձի ընկերդ։

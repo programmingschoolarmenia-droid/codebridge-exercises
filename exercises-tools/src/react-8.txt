@@ -1,0 +1,597 @@
+# easy
+@ alert կոճակով
+Կոճակ «Սեղմիր», որը `alert("Բարև React")` է բացում։
+sol:
+export default function App() {
+  return <button onClick={() => alert("Բարև React")}>Սեղմիր</button>;
+}
+end
+test:
+await click("button");
+eq(alerts[0], "Բարև React");
+end
+@ Ֆունկցիա handler-ով
+`App`-ի մեջ գրիր `const handleClick = () => {...}`, որը console-ում տպում է «Սեղմեցին»։ Տուր կոճակին՝ `onClick={handleClick}` (առանց `()`)։
+sol:
+export default function App() {
+  const handleClick = () => {
+    console.log("Սեղմեցին");
+  };
+  return <button onClick={handleClick}>Կոճակ</button>;
+}
+end
+test:
+await click("button");
+await click("button");
+eq(logs.length, 2);
+eq(logs[0], "Սեղմեցին");
+end
+@ Արգումենտով
+Երեք կոճակ՝ «🍎», «🍌», «🍇»։ Բոլորը կանչում են նույն `choose(fruit)` ֆունկցիան, որը ցույց է տալիս «Ընտրեցիր 🍌»։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [picked, setPicked] = useState("");
+  const choose = (fruit) => setPicked(fruit);
+  return (
+    <div>
+      <button onClick={() => choose("🍎")}>🍎</button>
+      <button onClick={() => choose("🍌")}>🍌</button>
+      <button onClick={() => choose("🍇")}>🍇</button>
+      <p>Ընտրեցիր {picked}</p>
+    </div>
+  );
+}
+end
+test:
+await click($$("button")[1]);
+eq(text("p"), "Ընտրեցիր 🍌");
+end
+@ Կրկնակի սեղմում
+`div` 💛։ `onDoubleClick`-ով այն դառնում է ❤️ և մեծանում։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [liked, setLiked] = useState(false);
+  return (
+    <div onDoubleClick={() => setLiked(true)} style={{ fontSize: liked ? "90px" : "50px", cursor: "pointer", userSelect: "none" }}>
+      {liked ? "❤️" : "💛"}
+    </div>
+  );
+}
+end
+test:
+await fire("#root div", "dblclick");
+eq(text("#root div"), "❤️");
+end
+@ Մկնիկը վրան
+Քառակուսի, որը `onMouseEnter`-ի ժամանակ դառնում է կանաչ, `onMouseLeave`-ի ժամանակ՝ նորից մոխրագույն։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [over, setOver] = useState(false);
+  return (
+    <div
+      onMouseEnter={() => setOver(true)}
+      onMouseLeave={() => setOver(false)}
+      style={{ width: "150px", height: "150px", background: over ? "green" : "gray" }}
+    ></div>
+  );
+}
+end
+test:
+await hover("#root div");
+eq($("#root div").style.backgroundColor, "green");
+await leave("#root div");
+eq($("#root div").style.backgroundColor, "gray");
+end
+@ Մկնիկը ներս, մկնիկը դուրս
+Տուփի վրա գրվում է «Մկնիկը ներսում է 🐭» կամ «Մկնիկը դուրս է 🚪»։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [msg, setMsg] = useState("Մկնիկը դուրս է 🚪");
+  return (
+    <div onMouseEnter={() => setMsg("Մկնիկը ներսում է 🐭")} onMouseLeave={() => setMsg("Մկնիկը դուրս է 🚪")} style={{ padding: "40px", border: "3px dashed #3399ff", width: "260px" }}>
+      {msg}
+    </div>
+  );
+}
+end
+test:
+await hover("#root div");
+eq(text("#root div"), "Մկնիկը ներսում է 🐭");
+end
+@ Աջ սեղմում
+`div`-ի վրա աջ սեղմելիս (`onContextMenu`) բրաուզերի մենյուն չբացվի (`e.preventDefault()`), իսկ տեքստը դառնա «Աջ սեղմեցիր 🖱️»։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [msg, setMsg] = useState("Սեղմիր աջ կոճակով");
+  const handle = (e) => {
+    e.preventDefault();
+    setMsg("Աջ սեղմեցիր 🖱️");
+  };
+  return <div onContextMenu={handle} style={{ padding: "40px", background: "#eee" }}>{msg}</div>;
+}
+end
+test:
+await fire("#root div", "contextmenu");
+eq(text("#root div"), "Աջ սեղմեցիր 🖱️");
+end
+@ Event օբյեկտ
+Կոճակները ունեն տարբեր տեքստ։ Մեկ `handle(e)` ֆունկցիա, որը `e.target.textContent`-ով ցույց է տալիս, թե որ կոճակն են սեղմել։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [last, setLast] = useState("");
+  const handle = (e) => setLast(e.target.textContent);
+  return (
+    <div>
+      <button onClick={handle}>Ա</button>
+      <button onClick={handle}>Բ</button>
+      <button onClick={handle}>Գ</button>
+      <p>Սեղմեցիր՝ {last}</p>
+    </div>
+  );
+}
+end
+test:
+await click($$("button")[2]);
+eq(text("p"), "Սեղմեցիր՝ Գ");
+end
+@ Ստեղնի անունը
+`input`-ում ստեղն սեղմելիս (`onKeyDown`) ցույց տուր «Վերջին ստեղնը՝ a» (`e.key`)։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [k, setK] = useState("");
+  return (
+    <div>
+      <input onKeyDown={(e) => setK(e.key)} placeholder="Սեղմիր ստեղն" />
+      <p>Վերջին ստեղնը՝ {k}</p>
+    </div>
+  );
+}
+end
+test:
+await key("a", "keydown", "input");
+eq(text("p"), "Վերջին ստեղնը՝ a");
+end
+@ Enter-ով
+`input`, որում Enter սեղմելիս երևում է «Ուղարկվեց ✅»։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [sent, setSent] = useState(false);
+  return (
+    <div>
+      <input onKeyDown={(e) => e.key === "Enter" && setSent(true)} placeholder="Գրիր և սեղմիր Enter" />
+      {sent && <p>Ուղարկվեց ✅</p>}
+    </div>
+  );
+}
+end
+test:
+await key("x", "keydown", "input");
+ok(!$("p"), "x-ով չպետք է ուղարկվի");
+await key("Enter", "keydown", "input");
+eq(text("p"), "Ուղարկվեց ✅");
+end
+@ Մկնիկի դիրքը
+`div` 300×200։ `onMouseMove`-ով ցույց տուր մկնիկի `x` և `y`-ը (`e.clientX`, `e.clientY`)։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [pos, setPos] = useState({ x: 0, y: 0 });
+  return (
+    <div onMouseMove={(e) => setPos({ x: e.clientX, y: e.clientY })} style={{ width: "300px", height: "200px", background: "#e7f5ff" }}>
+      x: {pos.x}, y: {pos.y}
+    </div>
+  );
+}
+end
+test:
+await fire("#root div", "mousemove", { clientX: 40, clientY: 70 });
+eq(text("#root div"), "x: 40, y: 70");
+end
+@ Պատճենեցիր
+Պարբերություն «Գաղտնի կոդ՝ 4815»։ Երբ այն պատճենում են (`onCopy`), տակը երևում է «Պատճենվեց 📋»։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [copied, setCopied] = useState(false);
+  return (
+    <div>
+      <p onCopy={() => setCopied(true)}>Գաղտնի կոդ՝ 4815</p>
+      {copied && <b>Պատճենվեց 📋</b>}
+    </div>
+  );
+}
+end
+test:
+$("p").dispatchEvent(new Event("copy", { bubbles: true }));
+await flush();
+eq(text("b"), "Պատճենվեց 📋");
+end
+@ Սեղմումների քանակ ամեն տեղ
+Մեծ տարածք (`div`)։ Ամեն անգամ նրա վրա սեղմելիս հաշվիչը մեծանում է, իսկ ներսի «Զրոյացնել» կոճակը զրոյացնում է այն՝ `e.stopPropagation()`-ով, որ տարածքի սեղմումը չհաշվվի։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [n, setN] = useState(0);
+  const reset = (e) => {
+    e.stopPropagation();
+    setN(0);
+  };
+  return (
+    <div onClick={() => setN(n + 1)} style={{ padding: "40px", background: "#fff3bf" }}>
+      <h2>Սեղմումներ՝ {n}</h2>
+      <button onClick={reset}>Զրոյացնել</button>
+    </div>
+  );
+}
+end
+test:
+await click("#root div");
+await click("#root div");
+eq(text("h2"), "Սեղմումներ՝ 2");
+await click("button");
+eq(text("h2"), "Սեղմումներ՝ 0");
+end
+@ Handler prop-ով
+`BigButton({ label, onPress })` կոմպոնենտ։ `App`-ը փոխանցում է `onPress` ֆունկցիա, որը հաշվիչն է մեծացնում։
+sol:
+import { useState } from "react";
+
+function BigButton({ label, onPress }) {
+  return <button onClick={onPress} style={{ fontSize: "24px", padding: "12px 24px" }}>{label}</button>;
+}
+
+export default function App() {
+  const [n, setN] = useState(0);
+  return (
+    <div>
+      <h1>{n}</h1>
+      <BigButton label="Ավելացնել" onPress={() => setN(n + 1)} />
+    </div>
+  );
+}
+end
+test:
+await click("button");
+eq(text("h1"), "1");
+end
+@ Մանրանկար ու մեծ նկար
+Նկար 100px։ Սեղմելիս դառնում է 300px, նորից սեղմելիս՝ 100px։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [big, setBig] = useState(false);
+  return <img src="@/mountain.svg" alt="" width={big ? 300 : 100} onClick={() => setBig(!big)} style={{ cursor: "pointer" }} />;
+}
+end
+test:
+await click("img");
+eq($("img").getAttribute("width"), "300");
+end
+@ Լրացրու event-ները [kind:Լրացրու բացերը]
+Լրացրու, որ մկնիկը վրան տանելիս 😴-ն արթնանա 😃, իսկ սեղմելիս ասի «Բարև» alert-ով։
+code:
+import { useState } from "react";
+
+export default function App() {
+  const [awake, setAwake] = useState(false);
+  return (
+    <span
+      ___={() => setAwake(true)}
+      onMouseLeave={() => ___}
+      ___={() => alert("Բարև")}
+      style={{ fontSize: "80px" }}
+    >
+      {awake ? "😃" : "😴"}
+    </span>
+  );
+}
+end
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [awake, setAwake] = useState(false);
+  return (
+    <span onMouseEnter={() => setAwake(true)} onMouseLeave={() => setAwake(false)} onClick={() => alert("Բարև")} style={{ fontSize: "80px" }}>
+      {awake ? "😃" : "😴"}
+    </span>
+  );
+}
+end
+test:
+await hover("span");
+eq(text("span"), "😃");
+await click("span");
+eq(alerts[0], "Բարև");
+end
+# medium
+@ Նկարչական տախտակ
+5 գույնի կոճակ (`map`) և 6×4 վանդակների ցանց։ Ընտրիր գույն, հետո սեղմիր վանդակին՝ այն ներկվում է։
+sol:
+import { useState } from "react";
+
+const colors = ["red", "gold", "green", "blue", "white"];
+
+export default function App() {
+  const [color, setColor] = useState("red");
+  const [cells, setCells] = useState(Array(24).fill("white"));
+  const paint = (i) => setCells(cells.map((c, j) => (j === i ? color : c)));
+  return (
+    <div>
+      {colors.map((c) => (
+        <button key={c} onClick={() => setColor(c)} style={{ background: c, width: "36px", height: "36px", border: c === color ? "3px solid black" : "1px solid #999", margin: "2px" }}></button>
+      ))}
+      <div style={{ display: "flex", flexWrap: "wrap", width: "240px", marginTop: "8px" }}>
+        {cells.map((c, i) => (
+          <div key={i} className="cell" onClick={() => paint(i)} style={{ width: "38px", height: "38px", background: c, border: "1px solid #ccc" }}></div>
+        ))}
+      </div>
+    </div>
+  );
+}
+end
+test:
+await click($$("button")[3]);
+await click($$(".cell")[5]);
+eq($$(".cell")[5].style.backgroundColor, "blue");
+eq($$(".cell")[4].style.backgroundColor, "white");
+end
+@ Սեղմիր թիրախին
+Թիրախ 🎯, որը ամեն սեղմելիս թռչում է նոր պատահական տեղ (`position: "absolute"`, `left`, `top`) և հաշվը +1։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [score, setScore] = useState(0);
+  const [pos, setPos] = useState({ x: 100, y: 60 });
+  const hit = () => {
+    setScore(score + 1);
+    setPos({ x: Math.floor(Math.random() * 300), y: Math.floor(Math.random() * 180) });
+  };
+  return (
+    <div style={{ position: "relative", width: "360px", height: "240px", background: "#e9fac8", borderRadius: "12px" }}>
+      <b>Հաշիվ՝ {score}</b>
+      <span onClick={hit} style={{ position: "absolute", left: pos.x + "px", top: pos.y + "px", fontSize: "40px", cursor: "pointer" }}>🎯</span>
+    </div>
+  );
+}
+end
+test:
+await click("span");
+await click("span");
+eq(text("b"), "Հաշիվ՝ 2");
+end
+@ Ստեղնաշարի նվագարան
+Կոճակներ Դո Ռե Մի Ֆա Սոլ (`map`)։ Սեղմելիս վերևում ավելանում է նոտան («Դո Մի Սոլ…») և կա «Մաքրել» կոճակ։
+sol:
+import { useState } from "react";
+
+const notes = ["Դո", "Ռե", "Մի", "Ֆա", "Սոլ"];
+
+export default function App() {
+  const [song, setSong] = useState([]);
+  return (
+    <div>
+      <p>🎵 {song.join(" ")}</p>
+      {notes.map((n) => (
+        <button key={n} onClick={() => setSong([...song, n])} style={{ width: "60px", height: "120px", margin: "2px", background: "white", border: "1px solid #333" }}>{n}</button>
+      ))}
+      <br />
+      <button onClick={() => setSong([])}>Մաքրել</button>
+    </div>
+  );
+}
+end
+test:
+await click($$("button")[0]);
+await click($$("button")[2]);
+eq(text("p"), "🎵 Դո Մի");
+end
+@ Hover քարտեր
+3 քարտ (`map`)։ Մկնիկը վրան տանելիս տվյալ քարտը բարձրանում է (`transform: "translateY(-10px)"`) և ստվեր է ստանում։ Մեկ state՝ `hovered` id-ով։
+sol:
+import { useState } from "react";
+
+const cards = [
+  { id: 1, title: "HTML", emoji: "📄" },
+  { id: 2, title: "CSS", emoji: "🎨" },
+  { id: 3, title: "React", emoji: "⚛️" },
+];
+
+export default function App() {
+  const [hovered, setHovered] = useState(null);
+  return (
+    <div style={{ display: "flex", gap: "12px", padding: "20px" }}>
+      {cards.map((c) => (
+        <div
+          key={c.id}
+          className="card"
+          onMouseEnter={() => setHovered(c.id)}
+          onMouseLeave={() => setHovered(null)}
+          style={{ width: "110px", padding: "16px", textAlign: "center", borderRadius: "12px", background: "white", border: "1px solid #ddd", transition: "0.2s", transform: hovered === c.id ? "translateY(-10px)" : "none", boxShadow: hovered === c.id ? "0 10px 20px rgba(0,0,0,0.2)" : "none" }}
+        >
+          <div style={{ fontSize: "36px" }}>{c.emoji}</div>
+          {c.title}
+        </div>
+      ))}
+    </div>
+  );
+}
+end
+test:
+await hover($$(".card")[1]);
+eq($$(".card")[1].style.transform, "translateY(-10px)");
+eq($$(".card")[0].style.transform, "none");
+end
+@ Ստեղներով շարժիր [kind:Ավելացրու ֆունկցիա]
+Այս 🐢-ին ավելացրու շարժում՝ `div`-ի մեջ (`tabIndex={0}`) ← և → ստեղներով 20px-ով։
+code:
+import { useState } from "react";
+
+export default function App() {
+  const [x, setX] = useState(0);
+  return (
+    <div tabIndex={0} style={{ height: "80px", background: "#d3f9d8", position: "relative" }}>
+      <span style={{ position: "absolute", left: x + "px", fontSize: "50px" }}>🐢</span>
+    </div>
+  );
+}
+end
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [x, setX] = useState(0);
+  const move = (e) => {
+    if (e.key === "ArrowRight") setX(x + 20);
+    if (e.key === "ArrowLeft") setX(x - 20);
+  };
+  return (
+    <div tabIndex={0} onKeyDown={move} style={{ height: "80px", background: "#d3f9d8", position: "relative" }}>
+      <span style={{ position: "absolute", left: x + "px", fontSize: "50px" }}>🐢</span>
+    </div>
+  );
+}
+end
+test:
+await key("ArrowRight", "keydown", "#root div");
+await key("ArrowRight", "keydown", "#root div");
+await key("ArrowLeft", "keydown", "#root div");
+eq($("span").style.left, "20px");
+end
+# extra
+@ Alert-ը միանգամից բացվում է [kind:Գտիր սխալը]
+Էջը բացելիս alert-ը միանգամից բացվում է, իսկ կոճակները չեն աշխատում։ Գտիր 3 սխալը։
+code:
+export default function App() {
+  const sayHi = (name) => alert("Բարև, " + name);
+  return (
+    <div>
+      <button onclick={sayHi}>Բարևել</button>
+      <button onClick={sayHi("Աննա")}>Բարևել Աննային</button>
+      <button onClick="sayHi('Դավիթ')">Բարևել Դավիթին</button>
+    </div>
+  );
+}
+end
+sol:
+export default function App() {
+  const sayHi = (name) => alert("Բարև, " + name);
+  return (
+    <div>
+      <button onClick={() => sayHi("ընկեր")}>Բարևել</button>
+      <button onClick={() => sayHi("Աննա")}>Բարևել Աննային</button>
+      <button onClick={() => sayHi("Դավիթ")}>Բարևել Դավիթին</button>
+    </div>
+  );
+}
+end
+test:
+eq(alerts.length, 0);
+await click($$("button")[2]);
+eq(alerts[0], "Բարև, Դավիթ");
+end
+@ Ի՞նչ կտպվի console-ում [kind:Գուշակիր արդյունքը]
+Կոճակին սեղմում ենք 1 անգամ։ Ի՞նչ կտպվի և ինչ հերթականությամբ։
+code:
+export default function App() {
+  return (
+    <div onClick={() => console.log("div")}>
+      <p onClick={() => console.log("p")}>
+        <button onClick={() => console.log("button")}>Սեղմիր</button>
+      </p>
+    </div>
+  );
+}
+end
+test:
+await click("button");
+eq(logs.join(","), "button,p,div");
+end
+@ Արագ մատներ [kind:Մինի խաղ]
+«Սկսել» կոճակից հետո 🐞-ը հայտնվում է պատահական տեղում։ Ամեն սեղմելիս +1 և նոր տեղ։ Կրկնակի սեղմումը (`onDoubleClick`) տալիս է +5 բոնուս 🌟։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [playing, setPlaying] = useState(false);
+  const [score, setScore] = useState(0);
+  const [pos, setPos] = useState({ x: 50, y: 50 });
+  const jump = () => setPos({ x: Math.floor(Math.random() * 320), y: Math.floor(Math.random() * 200) });
+  return (
+    <div>
+      <button onClick={() => setPlaying(true)}>Սկսել</button> <b>{score}</b>
+      <div style={{ position: "relative", width: "360px", height: "240px", background: "#fff9db", marginTop: "8px" }}>
+        {playing && (
+          <span
+            onClick={() => { setScore(score + 1); jump(); }}
+            onDoubleClick={() => setScore(score + 5)}
+            style={{ position: "absolute", left: pos.x + "px", top: pos.y + "px", fontSize: "36px", cursor: "pointer", userSelect: "none" }}
+          >
+            🐞
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}
+end
+test:
+ok(!$("span"), "սկզբում բզեզ չպետք է լինի");
+await click("button");
+await click("span");
+await fire("span", "dblclick");
+eq(text("b"), "6");
+end
+@ Event մրցույթ [kind:Արագության մրցույթ] [min:8]
+Ո՞վ ամենաարագը կստեղծի լամպ, որը միանում է `onMouseEnter`-ով, անջատվում `onMouseLeave`-ով, կրկնակի սեղմելիս փոխում գույնը (դեղին ↔ կապույտ), իսկ աջ սեղմելիս կոտրվում է 💥։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [on, setOn] = useState(false);
+  const [color, setColor] = useState("gold");
+  const [broken, setBroken] = useState(false);
+  return (
+    <div
+      onMouseEnter={() => setOn(true)}
+      onMouseLeave={() => setOn(false)}
+      onDoubleClick={() => setColor(color === "gold" ? "skyblue" : "gold")}
+      onContextMenu={(e) => { e.preventDefault(); setBroken(true); }}
+      style={{ width: "140px", height: "140px", borderRadius: "50%", fontSize: "60px", textAlign: "center", lineHeight: "140px", background: broken ? "#333" : on ? color : "#ddd" }}
+    >
+      {broken ? "💥" : "💡"}
+    </div>
+  );
+}
+end
+test:
+await hover("#root div");
+eq($("#root div").style.backgroundColor, "gold");
+await fire("#root div", "dblclick");
+eq($("#root div").style.backgroundColor, "skyblue");
+await fire("#root div", "contextmenu");
+eq(text("#root div"), "💥");
+end
+@ Իմ ինտերակտիվ կենդանին [kind:Ազատ թեմա]
+Ստեղծիր կենդանի, որը տարբեր կերպ է արձագանքում՝ սեղմելիս, կրկնակի սեղմելիս, մկնիկը վրան տանելիս, ստեղն սեղմելիս։ Ամեն գործողությանը՝ նոր էմոջի կամ ձայնի տեքստ։

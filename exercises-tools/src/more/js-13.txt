@@ -1,0 +1,347 @@
+# easy
+@ Կլորացրու 3 թիվ
+Տպիր `Math.round(2.5)`, `Math.round(2.49)`, `Math.round(-1.5)`։
+> => 3 | 2 | -1
+sol:
+console.log(Math.round(2.5));
+console.log(Math.round(2.49));
+console.log(Math.round(-1.5));
+end
+@ Ավտոբուսներ floor-ով
+45 աշակերտ, ամեն ավտոբուսում 20 տեղ։ Քանի՞ լրիվ ավտոբուս կլինի (`Math.floor`)։
+> => 2
+sol:
+console.log(Math.floor(45 / 20));
+end
+@ Ավտոբուսներ ceil-ով
+Նույն 45 աշակերտին քանի՞ ավտոբուս պետք է, որ բոլորը տեղավորվեն (`Math.ceil`)։
+> => 3
+sol:
+console.log(Math.ceil(45 / 20));
+end
+@ Ամենաթեժ օրը
+Հարցրու 4 օրվա ջերմաստիճանը և `Math.max`-ով տպիր ամենաթեժը։
+> 21 | 28 | 25 | 19 => 28
+sol:
+const a = Number(prompt("1"));
+const b = Number(prompt("2"));
+const c = Number(prompt("3"));
+const d = Number(prompt("4"));
+console.log(Math.max(a, b, c, d));
+end
+@ Ամենասառը օրը
+Նույնը `Math.min`-ով։
+> 21 | 28 | 25 | 19 => 19
+sol:
+const a = Number(prompt("1"));
+const b = Number(prompt("2"));
+const c = Number(prompt("3"));
+const d = Number(prompt("4"));
+console.log(Math.min(a, b, c, d));
+end
+@ 10-ի աստիճաններ
+`Math.pow`-ով տպիր 10¹, 10², 10³։
+> => 10 | 100 | 1000
+sol:
+for (let i = 1; i <= 3; i++) {
+  console.log(Math.pow(10, i));
+}
+end
+@ Քառակուսու կողմը մակերեսից
+Հարցրու քառակուսու մակերեսը և տպիր կողմը (`Math.sqrt`)։
+> 81 => 9
+> 2 => 1.4142135623730951
+sol:
+const s = Number(prompt("Մակերես"));
+console.log(Math.sqrt(s));
+end
+@ Կլորացված արմատ
+Հարցրու թիվ և տպիր արմատը կլորացված։
+> 50 => 7
+sol:
+const n = Number(prompt("Թիվ"));
+console.log(Math.round(Math.sqrt(n)));
+end
+@ Պատահական 1-ից 10
+Տպիր պատահական ամբողջ թիվ 1-ից 10 (`Math.floor(Math.random() * 10) + 1`)։
+! Number(out[0]) >= 1 && Number(out[0]) <= 10 && Number(out[0]) % 1 === 0
+sol:
+console.log(Math.floor(Math.random() * 10) + 1);
+end
+@ Պատահական 50-ից 60
+Տպիր պատահական ամբողջ թիվ 50-ից 60։
+! Number(out[0]) >= 50 && Number(out[0]) <= 60 && Number(out[0]) % 1 === 0
+sol:
+console.log(Math.floor(Math.random() * 11) + 50);
+end
+@ Պատահական կենդանի
+`animals = ["🐱", "🐶", "🐸", "🐼"]`։ Տպիր պատահական մեկը։
+! ["🐱", "🐶", "🐸", "🐼"].includes(out[0])
+sol:
+const animals = ["🐱", "🐶", "🐸", "🐼"];
+console.log(animals[Math.floor(Math.random() * animals.length)]);
+end
+@ Գլուխ թե գիր
+Տպիր «Գլուխ» կամ «Գիր» պատահական (50/50)։
+! out[0] === "Գլուխ" || out[0] === "Գիր"
+sol:
+if (Math.random() < 0.5) {
+  console.log("Գլուխ");
+} else {
+  console.log("Գիր");
+}
+end
+@ 3 զառ
+Գլորիր 3 զառ և տպիր դրանք և գումարը։
+! out.length === 4 && Number(out[0]) + Number(out[1]) + Number(out[2]) === Number(out[3]) && Number(out[3]) >= 3 && Number(out[3]) <= 18
+sol:
+const a = Math.floor(Math.random() * 6) + 1;
+const b = Math.floor(Math.random() * 6) + 1;
+const c = Math.floor(Math.random() * 6) + 1;
+console.log(a);
+console.log(b);
+console.log(c);
+console.log(a + b + c);
+end
+@ Պատահական գույնի կոդ
+Տպիր պատահական RGB գույն `rgb(r, g, b)`, ամեն մեկը 0-255։
+! /^rgb\(\d+, \d+, \d+\)$/.test(out[0])
+sol:
+const r = Math.floor(Math.random() * 256);
+const g = Math.floor(Math.random() * 256);
+const b = Math.floor(Math.random() * 256);
+console.log(`rgb(${r}, ${g}, ${b})`);
+end
+@ Գինը մինչև հարյուրը
+Հարցրու գինը և կլորացրու մինչև մոտակա 100-ը (`Math.round(p / 100) * 100`)։
+> 1240 => 1200
+> 1250 => 1300
+sol:
+const p = Number(prompt("Գին"));
+console.log(Math.round(p / 100) * 100);
+end
+@ Տասնորդական կլորացում
+Հարցրու թիվ և կլորացրու մինչև 1 տասնորդական նիշ (`Math.round(n * 10) / 10`)։
+> 3.14159 => 3.1
+> 2.75 => 2.8
+sol:
+const n = Number(prompt("Թիվ"));
+console.log(Math.round(n * 10) / 10);
+end
+@ Շրջանի մակերես
+Հարցրու շառավիղը։ Մակերեսը `3.14 * r * r`, կլորացված։
+> 10 => 314
+> 3 => 28
+sol:
+const r = Number(prompt("Շառավիղ"));
+console.log(Math.round(3.14 * Math.pow(r, 2)));
+end
+@ Թվի դրական տեսքը
+Հարցրու թիվ։ Տպիր նրա «առանց նշանի» տեսքը `Math.max(n, -n)`-ով։
+> -7 => 7
+> 4 => 4
+sol:
+const n = Number(prompt("Թիվ"));
+console.log(Math.max(n, -n));
+end
+@ Ամենամեծը զանգվածում Math.max-ով
+`scores = [70, 95, 88]`։ Ցիկլով և `Math.max`-ով գտիր ամենամեծը։
+> => 95
+sol:
+const scores = [70, 95, 88];
+let best = 0;
+scores.forEach(function (s) {
+  best = Math.max(best, s);
+});
+console.log(best);
+end
+@ Պատահական ինդեքսով հաղթող
+`players = ["Աննա", "Գոռ", "Մարի", "Լևոն"]`։ Ընտրիր պատահական հաղթող և տպիր «🏆 ...»։
+! ["🏆 Աննա", "🏆 Գոռ", "🏆 Մարի", "🏆 Լևոն"].includes(out[0])
+sol:
+const players = ["Աննա", "Գոռ", "Մարի", "Լևոն"];
+console.log(`🏆 ${players[Math.floor(Math.random() * players.length)]}`);
+end
+@ Լրացրու random-ը [kind:Լրացրու բացերը]
+Լրացրու, որ տպի պատահական թիվ 1-ից 6։
+code:
+const d = Math.___(Math.___() * ___) + 1;
+console.log(d);
+end
+! Number(out[0]) >= 1 && Number(out[0]) <= 6 && Number(out[0]) % 1 === 0
+sol:
+const d = Math.floor(Math.random() * 6) + 1;
+console.log(d);
+end
+@ Լրացրու կլորացումը [kind:Լրացրու բացերը]
+Լրացրու, որ 7 հոգանոց խմբի համար հաշվի անհրաժեշտ պիցցաները (ամեն պիցցան 3 հոգու)։
+code:
+const people = 7;
+console.log(Math.___(people / 3));
+end
+> => 3
+sol:
+const people = 7;
+console.log(Math.ceil(people / 3));
+end
+# medium
+@ Պատահական գաղտնի կոդ
+Ստեղծիր 4 պատահական թվանշանից կոդ (0-9) և տպիր մեկ տողում։
+! /^\d{4}$/.test(out[0])
+sol:
+let code = "";
+for (let i = 0; i < 4; i++) {
+  code += Math.floor(Math.random() * 10);
+}
+console.log(code);
+end
+@ Զառի 100 գլորում
+Գլորիր զառը 100 անգամ և հաշվիր, քանի անգամ ընկավ 6։ Տպիր քանակը։
+! Number(out[0]) >= 0 && Number(out[0]) <= 100
+sol:
+let sixes = 0;
+for (let i = 0; i < 100; i++) {
+  if (Math.floor(Math.random() * 6) + 1 === 6) {
+    sixes++;
+  }
+}
+console.log(sixes);
+end
+@ Պյութագորաս
+Հարցրու ուղղանկյուն եռանկյան 2 էջերը և տպիր ներքնաձիգը (`Math.sqrt(a² + b²)`)։
+> 3 | 4 => 5
+> 6 | 8 => 10
+sol:
+const a = Number(prompt("a"));
+const b = Number(prompt("b"));
+console.log(Math.sqrt(Math.pow(a, 2) + Math.pow(b, 2)));
+end
+@ Էջեր գրքում
+Գիրքը 250 էջ է։ Հարցրու, օրական քանի էջ ես կարդում։ Տպիր օրերի քանակը (`Math.ceil`) և վերջին օրը քանի էջ կլինի։
+> 30 => 9 | 10
+> 50 => 5 | 50
+sol:
+const per = Number(prompt("Օրական"));
+const days = Math.ceil(250 / per);
+console.log(days);
+console.log(250 - (days - 1) * per);
+end
+@ Պատահական մաթեմ
+Ստեղծիր 2 պատահական թիվ 1-10 և տպիր «a × b = ?»։ Հարցրու պատասխանը։ Տպիր «✅» կամ «❌»։
+inputs: 0
+! out.length === 2 && /^\d+ × \d+ = \?$/.test(out[0]) && out[1] === "❌"
+sol:
+const a = Math.floor(Math.random() * 10) + 1;
+const b = Math.floor(Math.random() * 10) + 1;
+console.log(`${a} × ${b} = ?`);
+if (Number(prompt("Պատասխան")) === a * b) {
+  console.log("✅");
+} else {
+  console.log("❌");
+}
+end
+@ Միավորների միջին և կլորացում
+`scores = [87, 92, 78, 95]`։ Տպիր միջինը կլորացված, ամենաբարձրը և ամենացածրը։
+> => 88 | 95 | 78
+sol:
+const scores = [87, 92, 78, 95];
+let sum = 0;
+let max = scores[0];
+let min = scores[0];
+scores.forEach(function (s) {
+  sum += s;
+  max = Math.max(max, s);
+  min = Math.min(min, s);
+});
+console.log(Math.round(sum / scores.length));
+console.log(max);
+console.log(min);
+end
+@ Խառնված թիմեր
+`kids = ["Ա", "Բ", "Գ", "Դ"]`։ Պատահական ընտրիր 2 տարբեր երեխա թիմի ավագ (երկրորդը ընտրիր մինչև առաջինից տարբեր լինի)։
+! out.length === 2 && out[0] !== out[1] && ["Ա", "Բ", "Գ", "Դ"].includes(out[0]) && ["Ա", "Բ", "Գ", "Դ"].includes(out[1])
+sol:
+const kids = ["Ա", "Բ", "Գ", "Դ"];
+const a = Math.floor(Math.random() * kids.length);
+let b = Math.floor(Math.random() * kids.length);
+while (b === a) {
+  b = Math.floor(Math.random() * kids.length);
+}
+console.log(kids[a]);
+console.log(kids[b]);
+end
+@ Եղանակի կանխատեսում
+Ստեղծիր 7 օրվա պատահական ջերմաստիճան (10-30) զանգվածում և տպիր զանգվածը ու ամենաթեժը։
+! out.length === 2
+sol:
+const week = [];
+for (let i = 0; i < 7; i++) {
+  week.push(Math.floor(Math.random() * 21) + 10);
+}
+let hot = week[0];
+week.forEach(function (t) {
+  hot = Math.max(hot, t);
+});
+console.log(week);
+console.log(hot);
+end
+@ Քայլերի հեռավորությունը
+Ռոբոտը (0, 0)-ից գնաց x-ով և y-ով (հարցրու)։ Որքա՞ն է հեռավորությունը սկզբից (կլորացրած մինչև 1 տասնորդական)։
+> 3 | 3 => 4.2
+> 5 | 12 => 13
+sol:
+const x = Number(prompt("x"));
+const y = Number(prompt("y"));
+console.log(Math.round(Math.sqrt(x * x + y * y) * 10) / 10);
+end
+@ Ամբողջ և մնացորդ
+Հարցրու վայրկյաններ։ Տպիր րոպեները (`Math.floor`) և մնացած վայրկյանները «2 րոպե 5 վայրկյան» ձևով։
+> 125 => 2 րոպե 5 վայրկյան
+sol:
+const s = Number(prompt("Վայրկյան"));
+console.log(`${Math.floor(s / 60)} րոպե ${s % 60} վայրկյան`);
+end
+# extra
+@ Math-ի հարցեր [kind:Գուշակիր արդյունքը]
+Գրիր, ինչ կտպի ամեն տողը։
+code:
+console.log(Math.floor(-2.5));
+console.log(Math.ceil(-2.5));
+console.log(Math.round(0.5));
+console.log(Math.max(3, "10", 7));
+console.log(Math.sqrt(Math.pow(5, 2)));
+end
+@ Միշտ 0 [kind:Գտիր սխալը]
+Կոդը պետք է տպի պատահական թիվ 1-ից 10, բայց միշտ 0 է կամ սխալ։ Գտիր 3 սխալը։
+code:
+const n = Math.round(Math.random) * 10 + 1;
+console.log(math.floor(n));
+end
+sol:
+const n = Math.floor(Math.random() * 10) + 1;
+console.log(n);
+end
+! Number(out[0]) >= 1 && Number(out[0]) <= 10
+@ Բախտի անիվ [kind:Մինի խաղ]
+`prizes = ["🍬", "🎁", "💎", "😢", "🍫", "🎮"]`։ Հարցրու՝ քանի անգամ պտտել (1-3)։ Ամեն պտույտին տպիր պատահական մրցանակ։
+inputs: 2
+! out.length === 2 && out.every(function (x) { return ["🍬", "🎁", "💎", "😢", "🍫", "🎮"].includes(x); })
+sol:
+const prizes = ["🍬", "🎁", "💎", "😢", "🍫", "🎮"];
+const n = Number(prompt("Քանի՞ անգամ"));
+for (let i = 0; i < n; i++) {
+  console.log(prizes[Math.floor(Math.random() * prizes.length)]);
+}
+end
+@ Math մրցույթ [kind:Արագության մրցույթ] [min:4]
+Ո՞վ ամենաարագը կգրի։ Հարցրու թիվ և տպիր՝ կլորացած, ներքև, վերև և քառակուսի արմատը կլորացրած։
+> 7.6 => 8 | 7 | 8 | 3
+sol:
+const n = Number(prompt("Թիվ"));
+console.log(Math.round(n));
+console.log(Math.floor(n));
+console.log(Math.ceil(n));
+console.log(Math.round(Math.sqrt(n)));
+end
+@ Իմ պատահական խաղը [kind:Ազատ թեմա]
+Հորինիր խաղ պատահական թվերով՝ օր.՝ «Վիշապի մարտ», որտեղ հարվածները պատահական են, կամ «Գանձ քարտեզում»։ Օգտագործիր `Math.random`, `floor`, `max`, `min`։

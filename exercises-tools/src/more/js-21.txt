@@ -1,0 +1,541 @@
+# easy
+@ Բոլոր li-երը կանաչ
+`ul` 4 `li`-ով։ `querySelectorAll`-ով բոլորին տուր կանաչ գույն։
+html:
+<ul><li>Ա</li><li>Բ</li><li>Գ</li><li>Դ</li></ul>
+end
+sol:
+document.querySelectorAll("li").forEach(function (li) {
+  li.style.color = "green";
+});
+end
+test:
+ok($$("li").every((l) => l.style.color === "green"), "ոչ բոլորն են կանաչ");
+end
+@ Քանի՞ նկար կա
+Էջում 3 նկար։ `p`-ում գրիր դրանց քանակը (`.length`)։
+html:
+<img src="cat.svg" width="50"><img src="dog.svg" width="50"><img src="fish.svg" width="50">
+<p></p>
+end
+sol:
+document.querySelector("p").innerHTML = document.querySelectorAll("img").length;
+end
+test:
+eq($("p").innerHTML, "3");
+end
+@ Ամեն պարբերությանը համար
+3 `p`։ Ամեն մեկի սկզբում ավելացրու իր համարը («1. ...»)։
+html:
+<p>Արթնանալ</p><p>Նախաճաշել</p><p>Դպրոց</p>
+end
+sol:
+document.querySelectorAll("p").forEach(function (p, i) {
+  p.innerHTML = `${i + 1}. ${p.innerHTML}`;
+});
+end
+test:
+eq($$("p")[2].innerHTML, "3. Դպրոց");
+end
+@ Class-ով քարտեր
+`.card` class-ով 3 տուփ։ Բոլորին տուր 10px padding և եզրագիծ։
+html:
+<div class="card">1</div><div class="card">2</div><div class="card">3</div>
+end
+sol:
+document.querySelectorAll(".card").forEach(function (c) {
+  c.style.padding = "10px";
+  c.style.border = "2px solid #3399ff";
+});
+end
+test:
+eq($$(".card")[1].style.padding, "10px");
+end
+@ Վերջինը կարմիր
+`li`-երից միայն վերջինը դարձրու կարմիր (`list[list.length - 1]`)։
+html:
+<ul><li>Ա</li><li>Բ</li><li>Գ</li></ul>
+end
+sol:
+const list = document.querySelectorAll("li");
+list[list.length - 1].style.color = "red";
+end
+test:
+eq($$("li")[2].style.color, "red");
+eq($$("li")[0].style.color, "");
+end
+@ Կենտ տողերը գորշ
+Աղյուսակի `tr`-երից կենտ ինդեքսներովները (1, 3...) դարձրու բաց գորշ ֆոնով։
+html:
+<table border="1"><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></table>
+end
+sol:
+document.querySelectorAll("tr").forEach(function (tr, i) {
+  if (i % 2 === 1) {
+    tr.style.backgroundColor = "lightgray";
+  }
+});
+end
+test:
+eq($$("tr")[1].style.backgroundColor, "lightgray");
+eq($$("tr")[2].style.backgroundColor, "");
+end
+@ Ամեն կոճակ ասում է իր անունը
+3 կոճակ։ Ամեն մեկին սեղմելիս `alert`-ով ասում է իր տեքստը։
+html:
+<button>Կատու</button><button>Շուն</button><button>Ձուկ</button>
+end
+sol:
+document.querySelectorAll("button").forEach(function (b) {
+  b.onclick = function () {
+    alert(b.innerHTML);
+  };
+});
+end
+test:
+click($$("button")[1]);
+eq(alerts[0], "Շուն");
+end
+@ Սեղմված նկարը մեծանում է
+3 նկար։ Սեղմելիս տվյալ նկարը դառնում է 150px։
+html:
+<img src="sun.svg" width="60"><img src="moon.svg" width="60"><img src="star.svg" width="60">
+end
+sol:
+document.querySelectorAll("img").forEach(function (img) {
+  img.onclick = function () {
+    img.style.width = "150px";
+  };
+});
+end
+test:
+click($$("img")[2]);
+eq($$("img")[2].style.width, "150px");
+eq($$("img")[0].style.width, "");
+end
+@ Toggle ամեն li-ի վրա
+Ամեն `li`-ի վրա սեղմելիս `toggle` է լինում `.done` class-ը (գծված)։
+html:
+<style>.done { text-decoration: line-through; color: gray; }</style>
+<ul><li>Դասեր</li><li>Մաքրություն</li><li>Սպորտ</li></ul>
+end
+sol:
+document.querySelectorAll("li").forEach(function (li) {
+  li.onclick = function () {
+    li.classList.toggle("done");
+  };
+});
+end
+test:
+click($$("li")[1]);
+ok($$("li")[1].classList.contains("done"), "չգծվեց");
+click($$("li")[1]);
+ok(!$$("li")[1].classList.contains("done"), "չհանվեց");
+end
+@ Մեկ ակտիվ ներդիր
+3 կոճակ։ Սեղմածը ստանում է `.active`, իսկ մյուսներից այն հեռացվում է։
+html:
+<style>.active { background: #3399ff; color: white; }</style>
+<button>Ա</button><button>Բ</button><button>Գ</button>
+end
+sol:
+const btns = document.querySelectorAll("button");
+btns.forEach(function (b) {
+  b.onclick = function () {
+    btns.forEach(function (x) {
+      x.classList.remove("active");
+    });
+    b.classList.add("active");
+  };
+});
+end
+test:
+click($$("button")[0]);
+click($$("button")[2]);
+eq($$(".active").length, 1);
+ok($$("button")[2].classList.contains("active"), "Գ-ն ակտիվ չէ");
+end
+@ Բոլոր ինփութների գումարը
+3 թվային ինփութ և կոճակ «Գումար»։ `p`-ում ցույց տուր գումարը։
+html:
+<input value="4"><input value="5"><input value="6">
+<button>Գումար</button>
+<p></p>
+end
+sol:
+document.querySelector("button").onclick = function () {
+  let sum = 0;
+  document.querySelectorAll("input").forEach(function (i) {
+    sum += Number(i.value);
+  });
+  document.querySelector("p").innerHTML = sum;
+};
+end
+test:
+click("button");
+eq($("p").innerHTML, "15");
+end
+@ Մաքրել բոլորը
+3 ինփութ և «Մաքրել» կոճակ, որը դատարկում է բոլորը։
+html:
+<input value="ա"><input value="բ"><input value="գ">
+<button>Մաքրել</button>
+end
+sol:
+document.querySelector("button").onclick = function () {
+  document.querySelectorAll("input").forEach(function (i) {
+    i.value = "";
+  });
+};
+end
+test:
+click("button");
+ok($$("input").every((i) => i.value === ""), "ոչ բոլորն են դատարկ");
+end
+@ Գույնի պալիտրա և տուփ
+5 գունավոր տուփ (`.swatch`)։ Սեղմելիս մեծ `#preview` տուփը ստանում է նույն գույնը։
+html:
+<div class="swatch" style="display: inline-block; width: 40px; height: 40px; background: red"></div>
+<div class="swatch" style="display: inline-block; width: 40px; height: 40px; background: gold"></div>
+<div class="swatch" style="display: inline-block; width: 40px; height: 40px; background: green"></div>
+<div id="preview" style="width: 150px; height: 80px; margin-top: 10px; background: white; border: 1px solid #ccc"></div>
+end
+sol:
+document.querySelectorAll(".swatch").forEach(function (s) {
+  s.onclick = function () {
+    document.querySelector("#preview").style.backgroundColor = s.style.backgroundColor;
+  };
+});
+end
+test:
+click($$(".swatch")[2]);
+eq($("#preview").style.backgroundColor, "green");
+end
+@ Ընտրված checkbox-ների քանակ
+4 checkbox։ Ամեն փոփոխության ժամանակ `p`-ում ցույց տուր նշվածների քանակը։
+html:
+<input type="checkbox"><input type="checkbox"><input type="checkbox"><input type="checkbox">
+<p>0</p>
+end
+sol:
+const boxes = document.querySelectorAll("input");
+boxes.forEach(function (b) {
+  b.addEventListener("change", function () {
+    let c = 0;
+    boxes.forEach(function (x) {
+      if (x.checked) {
+        c++;
+      }
+    });
+    document.querySelector("p").innerHTML = c;
+  });
+});
+end
+test:
+click($$("input")[0]);
+click($$("input")[3]);
+eq($("p").innerHTML, "2");
+end
+@ Hover բոլոր նկարներին
+Բոլոր նկարները `mouseover`-ի ժամանակ դառնում են կիսաթափանցիկ (`opacity = 0.5`), `mouseout`-ի ժամանակ՝ 1։
+html:
+<img src="cat.svg" width="80"><img src="dog.svg" width="80">
+end
+sol:
+document.querySelectorAll("img").forEach(function (img) {
+  img.addEventListener("mouseover", function () {
+    img.style.opacity = "0.5";
+  });
+  img.addEventListener("mouseout", function () {
+    img.style.opacity = "1";
+  });
+});
+end
+test:
+fire($$("img")[1], "mouseover");
+eq($$("img")[1].style.opacity, "0.5");
+fire($$("img")[1], "mouseout");
+eq($$("img")[1].style.opacity, "1");
+end
+@ Գների զեղչ
+`.price` class-ով 3 գին (HTML-ում թվեր)։ «-10%» կոճակը բոլոր գները փոքրացնում է 10%-ով։
+html:
+<p class="price">1000</p><p class="price">2500</p><p class="price">500</p>
+<button>-10%</button>
+end
+sol:
+document.querySelector("button").onclick = function () {
+  document.querySelectorAll(".price").forEach(function (p) {
+    p.innerHTML = Number(p.innerHTML) * 0.9;
+  });
+};
+end
+test:
+click("button");
+eq($$(".price")[1].innerHTML, "2250");
+end
+@ Լրացրու querySelectorAll-ը [kind:Լրացրու բացերը]
+Լրացրու, որ բոլոր `.tag`-երը դառնան նարնջագույն։
+code:
+document.___(".tag").___(function (t) {
+  t.style.___ = "orange";
+});
+end
+html:
+<span class="tag">#HTML</span> <span class="tag">#CSS</span>
+end
+sol:
+document.querySelectorAll(".tag").forEach(function (t) {
+  t.style.backgroundColor = "orange";
+});
+end
+test:
+ok($$(".tag").every((t) => t.style.backgroundColor === "orange"), "ոչ բոլորն են նարնջագույն");
+end
+# medium
+@ Քվիզի պատասխաններ
+3 հարց, ամեն մեկը 2 պատասխանի կոճակով (`.ok` ճիշտ, `.no` սխալ)։ Սեղմելիս ճիշտը կանաչում է, սխալը կարմրում, իսկ «Արդյունք» կոճակը ցույց է տալիս ճիշտերի քանակը։
+html:
+<p>2+2? <button class="ok">4</button><button class="no">5</button></p>
+<p>Երկնքի գույնը? <button class="no">կանաչ</button><button class="ok">կապույտ</button></p>
+<p>Կատուն ասում է? <button class="ok">մյաու</button><button class="no">հաֆ</button></p>
+<button id="res">Արդյունք</button>
+<h3></h3>
+end
+sol:
+let right = 0;
+document.querySelectorAll(".ok").forEach(function (b) {
+  b.onclick = function () {
+    b.style.backgroundColor = "lightgreen";
+    right++;
+  };
+});
+document.querySelectorAll(".no").forEach(function (b) {
+  b.onclick = function () {
+    b.style.backgroundColor = "salmon";
+  };
+});
+document.querySelector("#res").onclick = function () {
+  document.querySelector("h3").innerHTML = `Ճիշտ՝ ${right}/3`;
+};
+end
+test:
+click($$(".ok")[0]);
+click($$(".no")[1]);
+click($$(".ok")[2]);
+click("#res");
+eq($("h3").innerHTML, "Ճիշտ՝ 2/3");
+end
+@ Աստղային գնահատում
+5 աստղ (`.star`)։ Սեղմելիս տվյալ աստղը և նախորդները դառնում են ⭐, մնացածը ☆, `p`-ում «Գնահատական՝ 3»։
+html:
+<span class="star">☆</span><span class="star">☆</span><span class="star">☆</span><span class="star">☆</span><span class="star">☆</span>
+<p></p>
+end
+sol:
+const stars = document.querySelectorAll(".star");
+stars.forEach(function (s, i) {
+  s.onclick = function () {
+    stars.forEach(function (x, j) {
+      if (j <= i) {
+        x.innerHTML = "⭐";
+      } else {
+        x.innerHTML = "☆";
+      }
+    });
+    document.querySelector("p").innerHTML = `Գնահատական՝ ${i + 1}`;
+  };
+});
+end
+test:
+click($$(".star")[2]);
+eq($$(".star").map((s) => s.innerHTML).join(""), "⭐⭐⭐☆☆");
+eq($("p").innerHTML, "Գնահատական՝ 3");
+end
+@ Ֆիլտր կոճակներով
+Քարտերը ունեն `.fruit` կամ `.veg` class։ Կոճակներ «Մրգեր», «Բանջարեղեն», «Բոլորը» ցույց են տալիս/թաքցնում համապատասխանները։
+html:
+<button id="f">Մրգեր</button><button id="v">Բանջարեղեն</button><button id="all">Բոլորը</button>
+<p class="fruit">🍎</p><p class="veg">🥕</p><p class="fruit">🍌</p><p class="veg">🥦</p>
+end
+sol:
+function show(cls) {
+  document.querySelectorAll("p").forEach(function (p) {
+    if (cls === "all" || p.classList.contains(cls)) {
+      p.style.display = "block";
+    } else {
+      p.style.display = "none";
+    }
+  });
+}
+document.querySelector("#f").onclick = function () {
+  show("fruit");
+};
+document.querySelector("#v").onclick = function () {
+  show("veg");
+};
+document.querySelector("#all").onclick = function () {
+  show("all");
+};
+end
+test:
+click("#v");
+eq($$("p").filter((p) => p.style.display !== "none").length, 2);
+eq($$(".fruit")[0].style.display, "none");
+click("#all");
+eq($$("p").filter((p) => p.style.display !== "none").length, 4);
+end
+@ Ակորդեոն
+3 հարց (`.q`) և պատասխաններ (`.a`, սկզբում թաքնված)։ Հարցին սեղմելիս ցույց է տալիս/թաքցնում իր պատասխանը (նույն ինդեքսով)։
+html:
+<style>.a { display: none; }</style>
+<h4 class="q">Ի՞նչ է HTML-ը</h4><p class="a">Էջի կմախքը</p>
+<h4 class="q">Ի՞նչ է CSS-ը</h4><p class="a">Էջի ոճը</p>
+<h4 class="q">Ի՞նչ է JS-ը</h4><p class="a">Էջի ուղեղը</p>
+end
+sol:
+const answers = document.querySelectorAll(".a");
+document.querySelectorAll(".q").forEach(function (q, i) {
+  q.onclick = function () {
+    if (answers[i].style.display === "block") {
+      answers[i].style.display = "none";
+    } else {
+      answers[i].style.display = "block";
+    }
+  };
+});
+end
+test:
+click($$(".q")[1]);
+eq($$(".a")[1].style.display, "block");
+click($$(".q")[1]);
+eq($$(".a")[1].style.display, "none");
+end
+@ Ամենաթանկը նշիր
+Ամեն `.item` տողի գինը `.p` span-ի մեջ է։ Գտիր ամենաթանկ տողը և տուր նրան դեղին ֆոն։
+html:
+<div class="item">Գնդակ <span class="p">3000</span></div>
+<div class="item">Ռոբոտ <span class="p">9000</span></div>
+<div class="item">Գիրք <span class="p">2000</span></div>
+end
+sol:
+const items = document.querySelectorAll(".item");
+const prices = document.querySelectorAll(".p");
+let best = 0;
+prices.forEach(function (p, i) {
+  if (Number(p.innerHTML) > Number(prices[best].innerHTML)) {
+    best = i;
+  }
+});
+items[best].style.backgroundColor = "yellow";
+end
+test:
+eq($$(".item")[1].style.backgroundColor, "yellow");
+end
+# extra
+@ Քանի՞ կարմիր [kind:Գուշակիր արդյունքը]
+Ի՞նչ գույն կունենա ամեն `li`-ն և քանի կարմիր կլինի։
+code:
+const items = document.querySelectorAll("li");
+items.forEach(function (li, i) {
+  if (i % 3 === 0) {
+    li.style.color = "red";
+  } else {
+    li.style.color = "blue";
+  }
+});
+items[1].style.color = "red";
+end
+html:
+<ul><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li></ul>
+end
+test:
+eq($$("li").filter((l) => l.style.color === "red").length, 3);
+end
+@ Միայն առաջինն է աշխատում [kind:Գտիր սխալը]
+Բոլոր կոճակները պետք է իրենց կանաչեցնեն սեղմելիս, բայց աշխատում է միայն առաջինը։ Գտիր 3 սխալը։
+code:
+const btns = document.querySelector("button");
+btns.foreach(function (b) {
+  b.onclick = function () {
+    btns.style.background = "green";
+  };
+});
+end
+html:
+<button>Ա</button><button>Բ</button><button>Գ</button>
+end
+sol:
+const btns = document.querySelectorAll("button");
+btns.forEach(function (b) {
+  b.onclick = function () {
+    b.style.background = "green";
+  };
+});
+end
+test:
+click($$("button")[2]);
+eq($$("button")[2].style.backgroundColor, "green");
+end
+@ Լույսերն անջատիր [kind:Մինի խաղ]
+3×3 «լույսեր» (`.light`, դեղին)։ Սեղմելիս լույսը միանում/անջատվում է (`toggle` `.off`)։ Երբ բոլորն անջատված են, `h2`-ում «🌙 Գիշեր բարի»։
+html:
+<style>.light { display: inline-block; width: 50px; height: 50px; margin: 3px; background: gold; } .off { background: #333; }</style>
+<div><span class="light"></span><span class="light"></span><span class="light"></span></div>
+<div><span class="light"></span><span class="light"></span><span class="light"></span></div>
+<div><span class="light"></span><span class="light"></span><span class="light"></span></div>
+<h2></h2>
+end
+sol:
+const lights = document.querySelectorAll(".light");
+lights.forEach(function (l) {
+  l.onclick = function () {
+    l.classList.toggle("off");
+    let on = 0;
+    lights.forEach(function (x) {
+      if (!x.classList.contains("off")) {
+        on++;
+      }
+    });
+    if (on === 0) {
+      document.querySelector("h2").innerHTML = "🌙 Գիշեր բարի";
+    } else {
+      document.querySelector("h2").innerHTML = "";
+    }
+  };
+});
+end
+test:
+$$(".light").forEach((l) => l.click());
+eq($("h2").innerHTML, "🌙 Գիշեր բարի");
+click($$(".light")[4]);
+eq($("h2").innerHTML, "");
+end
+@ Բազմակի մրցույթ [kind:Արագության մրցույթ] [min:5]
+Ո՞վ ամենաարագը կգրի։ Էջում 6 `.box`։ Սեղմածը ստանում է պատահական գույն, իսկ «Վերականգնել» կոճակը բոլորը դարձնում է սպիտակ։
+html:
+<div class="box" style="display: inline-block; width: 50px; height: 50px; border: 1px solid #ccc"></div><div class="box" style="display: inline-block; width: 50px; height: 50px; border: 1px solid #ccc"></div><div class="box" style="display: inline-block; width: 50px; height: 50px; border: 1px solid #ccc"></div>
+<button>Վերականգնել</button>
+end
+sol:
+const colors = ["red", "orange", "green", "blue", "purple"];
+const boxes = document.querySelectorAll(".box");
+boxes.forEach(function (b) {
+  b.onclick = function () {
+    b.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+  };
+});
+document.querySelector("button").onclick = function () {
+  boxes.forEach(function (b) {
+    b.style.backgroundColor = "white";
+  });
+};
+end
+test:
+click($$(".box")[0]);
+ok($$(".box")[0].style.backgroundColor !== "", "գույն չստացավ");
+click("button");
+eq($$(".box")[0].style.backgroundColor, "white");
+end
+@ Իմ քարտերի պատկերասրահը [kind:Ազատ թեմա]
+Ստեղծիր պատկերասրահ, որտեղ ամեն քարտ ունի «❤️» կոճակ (querySelectorAll), իսկ վերևում երևում է «Սիրված՝ 3» հաշվիչը։

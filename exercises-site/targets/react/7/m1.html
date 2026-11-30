@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<title>Ֆիլտրի կոճակներ</title>
+<style>body{margin:16px;font-family:-apple-system,"Segoe UI",Arial,"Noto Sans Armenian",sans-serif;font-size:18px}button,input,select,textarea{font-size:inherit}</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="../../../assets/react/vendor.js"></script>
+<script>window.__inputs=[];</script>
+<script src="../../../assets/react/preview.js"></script>
+<script>
+(function(){var module={exports:{}},exports=module.exports;
+function require(n){if(n==="react")return React;if(n==="react-dom/client")return ReactDOMClient;if(n==="react-dom")return ReactDOM;if(n==="react-router-dom"||n==="react-router"){var r={};for(var k in ReactRouterDOM)r[k]=ReactRouterDOM[k];r.BrowserRouter=ReactRouterDOM.MemoryRouter;return r}return {}}
+var __defProp = Object.defineProperty;
+var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+var __getOwnPropNames = Object.getOwnPropertyNames;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __export = (target, all) => {
+  for (var name in all)
+    __defProp(target, name, { get: all[name], enumerable: true });
+};
+var __copyProps = (to, from, except, desc) => {
+  if (from && typeof from === "object" || typeof from === "function") {
+    for (let key of __getOwnPropNames(from))
+      if (!__hasOwnProp.call(to, key) && key !== except)
+        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+  }
+  return to;
+};
+var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+var stdin_exports = {};
+__export(stdin_exports, {
+  default: () => App
+});
+module.exports = __toCommonJS(stdin_exports);
+var import_react = require("react");
+const animals = [
+  { id: 1, name: "\u{1F431} \u053F\u0561\u057F\u0578\u0582", type: "\u0568\u0576\u057F\u0561\u0576\u056B" },
+  { id: 2, name: "\u{1F981} \u0531\u057C\u0575\u0578\u0582\u056E", type: "\u057E\u0561\u0575\u0580\u056B" },
+  { id: 3, name: "\u{1F436} \u0547\u0578\u0582\u0576", type: "\u0568\u0576\u057F\u0561\u0576\u056B" },
+  { id: 4, name: "\u{1F43A} \u0533\u0561\u0575\u056C", type: "\u057E\u0561\u0575\u0580\u056B" }
+];
+function App() {
+  const [filter, setFilter] = (0, import_react.useState)("\u0562\u0578\u056C\u0578\u0580\u0568");
+  const shown = filter === "\u0562\u0578\u056C\u0578\u0580\u0568" ? animals : animals.filter((a) => a.type === filter);
+  return /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("button", { onClick: () => setFilter("\u0562\u0578\u056C\u0578\u0580\u0568") }, "\u0532\u0578\u056C\u0578\u0580\u0568"), /* @__PURE__ */ React.createElement("button", { onClick: () => setFilter("\u0568\u0576\u057F\u0561\u0576\u056B") }, "\u0538\u0576\u057F\u0561\u0576\u056B"), /* @__PURE__ */ React.createElement("button", { onClick: () => setFilter("\u057E\u0561\u0575\u0580\u056B") }, "\u054E\u0561\u0575\u0580\u056B"), /* @__PURE__ */ React.createElement("ul", null, shown.map((a) => /* @__PURE__ */ React.createElement("li", { key: a.id }, a.name))));
+}
+
+var App=module.exports.default||module.exports.App;
+ReactDOMClient.createRoot(document.getElementById("root")).render(React.createElement(App));})();
+</script>
+</body>
+</html>

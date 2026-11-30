@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<title>Գրանցման ստուգում</title>
+<style>body{margin:16px;font-family:-apple-system,"Segoe UI",Arial,"Noto Sans Armenian",sans-serif;font-size:18px}button,input,select,textarea{font-size:inherit}</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="../../../assets/react/vendor.js"></script>
+<script>window.__inputs=[];</script>
+<script src="../../../assets/react/preview.js"></script>
+<script>
+(function(){var module={exports:{}},exports=module.exports;
+function require(n){if(n==="react")return React;if(n==="react-dom/client")return ReactDOMClient;if(n==="react-dom")return ReactDOM;if(n==="react-router-dom"||n==="react-router"){var r={};for(var k in ReactRouterDOM)r[k]=ReactRouterDOM[k];r.BrowserRouter=ReactRouterDOM.MemoryRouter;return r}return {}}
+var __defProp = Object.defineProperty;
+var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+var __getOwnPropNames = Object.getOwnPropertyNames;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __export = (target, all) => {
+  for (var name in all)
+    __defProp(target, name, { get: all[name], enumerable: true });
+};
+var __copyProps = (to, from, except, desc) => {
+  if (from && typeof from === "object" || typeof from === "function") {
+    for (let key of __getOwnPropNames(from))
+      if (!__hasOwnProp.call(to, key) && key !== except)
+        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+  }
+  return to;
+};
+var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+var stdin_exports = {};
+__export(stdin_exports, {
+  default: () => App
+});
+module.exports = __toCommonJS(stdin_exports);
+var import_react = require("react");
+function App() {
+  const [form, setForm] = (0, import_react.useState)({ name: "", email: "", pass: "" });
+  const [errors, setErrors] = (0, import_react.useState)([]);
+  const [ok, setOk] = (0, import_react.useState)(false);
+  const change = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+  const submit = (e) => {
+    e.preventDefault();
+    const list = [];
+    if (form.name === "") list.push("\u0533\u0580\u056B\u0580 \u0561\u0576\u0578\u0582\u0576\u0568");
+    if (!form.email.includes("@")) list.push("\u0553\u0578\u057D\u057F\u0568 \u057D\u056D\u0561\u056C \u0567");
+    if (form.pass.length < 6) list.push("\u0533\u0561\u0572\u057F\u0576\u0561\u0562\u0561\u057C\u0568 \u056F\u0561\u0580\u0573 \u0567");
+    setErrors(list);
+    setOk(list.length === 0);
+  };
+  return /* @__PURE__ */ React.createElement("form", { onSubmit: submit, style: { display: "flex", flexDirection: "column", gap: "6px", width: "260px" } }, /* @__PURE__ */ React.createElement("input", { name: "name", placeholder: "\u0531\u0576\u0578\u0582\u0576", value: form.name, onChange: change }), /* @__PURE__ */ React.createElement("input", { name: "email", placeholder: "\u0537\u056C. \u0583\u0578\u057D\u057F", value: form.email, onChange: change }), /* @__PURE__ */ React.createElement("input", { name: "pass", type: "password", placeholder: "\u0533\u0561\u0572\u057F\u0576\u0561\u0562\u0561\u057C", value: form.pass, onChange: change }), /* @__PURE__ */ React.createElement("button", null, "\u0533\u0580\u0561\u0576\u0581\u057E\u0565\u056C"), errors.map((er) => /* @__PURE__ */ React.createElement("p", { key: er, className: "err", style: { color: "red", margin: 0 } }, er)), ok && /* @__PURE__ */ React.createElement("h3", null, "\u0533\u0580\u0561\u0576\u0581\u057E\u0561\u056E \u0567 \u{1F389}"));
+}
+
+var App=module.exports.default||module.exports.App;
+ReactDOMClient.createRoot(document.getElementById("root")).render(React.createElement(App));})();
+</script>
+</body>
+</html>

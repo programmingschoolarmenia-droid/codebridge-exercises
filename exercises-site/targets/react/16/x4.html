@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<title>Վերջնական մրցույթ</title>
+<style>body{margin:16px;font-family:-apple-system,"Segoe UI",Arial,"Noto Sans Armenian",sans-serif;font-size:18px}button,input,select,textarea{font-size:inherit}</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="../../../assets/react/vendor.js"></script>
+<script>window.__inputs=[];</script>
+<script src="../../../assets/react/preview.js"></script>
+<script>
+(function(){var module={exports:{}},exports=module.exports;
+function require(n){if(n==="react")return React;if(n==="react-dom/client")return ReactDOMClient;if(n==="react-dom")return ReactDOM;if(n==="react-router-dom"||n==="react-router"){var r={};for(var k in ReactRouterDOM)r[k]=ReactRouterDOM[k];r.BrowserRouter=ReactRouterDOM.MemoryRouter;return r}return {}}
+var __defProp = Object.defineProperty;
+var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+var __getOwnPropNames = Object.getOwnPropertyNames;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __export = (target, all) => {
+  for (var name in all)
+    __defProp(target, name, { get: all[name], enumerable: true });
+};
+var __copyProps = (to, from, except, desc) => {
+  if (from && typeof from === "object" || typeof from === "function") {
+    for (let key of __getOwnPropNames(from))
+      if (!__hasOwnProp.call(to, key) && key !== except)
+        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+  }
+  return to;
+};
+var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+var stdin_exports = {};
+__export(stdin_exports, {
+  default: () => App
+});
+module.exports = __toCommonJS(stdin_exports);
+var import_react = require("react");
+var import_react_router_dom = require("react-router-dom");
+const ThemeContext = (0, import_react.createContext)("light");
+function Post({ post, onLike }) {
+  const theme = (0, import_react.useContext)(ThemeContext);
+  return /* @__PURE__ */ React.createElement("div", { className: "post", style: { background: theme === "dark" ? "#333" : "#fff", color: theme === "dark" ? "#fff" : "#000", padding: "8px", margin: "6px 0", border: "1px solid #ccc" } }, /* @__PURE__ */ React.createElement("img", { src: post.img, width: "120", alt: "" }), /* @__PURE__ */ React.createElement("p", null, post.text), /* @__PURE__ */ React.createElement("button", { onClick: onLike }, "\u2764\uFE0F ", post.likes));
+}
+function App() {
+  const [dark, setDark] = (0, import_react.useState)(false);
+  const [posts, setPosts] = (0, import_react.useState)([{ id: 1, img: "../../../assets/mountain.svg", text: "\u0531\u0580\u0561\u0563\u0561\u056E \u{1F3D4}\uFE0F", likes: 0 }]);
+  const [text, setText] = (0, import_react.useState)("");
+  const like = (id) => setPosts(posts.map((p) => p.id === id ? { ...p, likes: p.likes + 1 } : p));
+  const add = (e) => {
+    e.preventDefault();
+    setPosts([{ id: posts.length + 1, img: "../../../assets/sea.svg", text, likes: 0 }, ...posts]);
+    setText("");
+  };
+  return /* @__PURE__ */ React.createElement(ThemeContext.Provider, { value: dark ? "dark" : "light" }, /* @__PURE__ */ React.createElement(import_react_router_dom.BrowserRouter, null, /* @__PURE__ */ React.createElement(import_react_router_dom.Link, { to: "/" }, "\u053C\u0580\u0561\u0570\u0578\u057D"), " | ", /* @__PURE__ */ React.createElement(import_react_router_dom.Link, { to: "/me" }, "\u054A\u0580\u0578\u0586\u056B\u056C"), " ", /* @__PURE__ */ React.createElement("button", { onClick: () => setDark(!dark) }, "\u{1F313}"), /* @__PURE__ */ React.createElement(import_react_router_dom.Routes, null, /* @__PURE__ */ React.createElement(
+    import_react_router_dom.Route,
+    {
+      path: "/",
+      element: /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("form", { onSubmit: add }, /* @__PURE__ */ React.createElement("input", { value: text, onChange: (e) => setText(e.target.value) }), /* @__PURE__ */ React.createElement("button", null, "\u0540\u0580\u0561\u057A\u0561\u0580\u0561\u056F\u0565\u056C")), posts.map((p) => /* @__PURE__ */ React.createElement(Post, { key: p.id, post: p, onLike: () => like(p.id) })))
+    }
+  ), /* @__PURE__ */ React.createElement(import_react_router_dom.Route, { path: "/me", element: /* @__PURE__ */ React.createElement("h2", null, "\u{1F464} \u053B\u0574 \u0567\u057B\u0568 \xB7 ", posts.length, " \u0563\u0580\u0561\u057C\u0578\u0582\u0574") }))));
+}
+
+var App=module.exports.default||module.exports.App;
+ReactDOMClient.createRoot(document.getElementById("root")).render(React.createElement(App));})();
+</script>
+</body>
+</html>

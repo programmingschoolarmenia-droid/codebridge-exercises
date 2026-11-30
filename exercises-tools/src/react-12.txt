@@ -1,0 +1,646 @@
+# easy
+@ Շան նկար
+Բեռնվելիս `useEffect`-ով `fetch("https://dog.ceo/api/breeds/image/random")` և `data.message`-ը ցույց տուր `img`-ում։
+api: https://dog.ceo/api/breeds/image/random => {"message":"https://images.dog.ceo/breeds/pug/1.jpg","status":"success"}
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [url, setUrl] = useState("");
+  useEffect(() => {
+    fetch("https://dog.ceo/api/breeds/image/random")
+      .then((r) => r.json())
+      .then((data) => setUrl(data.message));
+  }, []);
+  return <img src={url} width="300" alt="Շուն" />;
+}
+end
+test:
+await flush();
+ok($("img").src.includes("pug"), "նկարը չբեռնվեց");
+end
+@ async/await-ով
+Նույնը գրիր `async function load()`-ով `useEffect`-ի ներսում և կանչիր այն։
+api: https://dog.ceo/api/breeds/image/random => {"message":"https://images.dog.ceo/breeds/husky/2.jpg","status":"success"}
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [url, setUrl] = useState("");
+  useEffect(() => {
+    async function load() {
+      const r = await fetch("https://dog.ceo/api/breeds/image/random");
+      const data = await r.json();
+      setUrl(data.message);
+    }
+    load();
+  }, []);
+  return <img src={url} width="300" alt="Շուն" />;
+}
+end
+test:
+await flush();
+ok($("img").src.includes("husky"), "նկարը չբեռնվեց");
+end
+@ Բեռնվում է…
+Մինչև պատասխանը գալը ցույց տուր «⏳ Բեռնվում է…» (`loading` state), հետո՝ կատվի փաստը (`https://catfact.ninja/fact` → `fact`)։
+api: https://catfact.ninja/fact => {"fact":"Cats sleep 16 hours a day.","length":26}
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [fact, setFact] = useState("");
+  const [loading, setLoading] = useState(true);
+  useEffect(() => {
+    fetch("https://catfact.ninja/fact")
+      .then((r) => r.json())
+      .then((d) => {
+        setFact(d.fact);
+        setLoading(false);
+      });
+  }, []);
+  return <p>{loading ? "⏳ Բեռնվում է…" : "🐱 " + fact}</p>;
+}
+end
+test:
+await flush();
+eq(text("p"), "🐱 Cats sleep 16 hours a day.");
+end
+@ Պիկաչու
+`https://pokeapi.co/api/v2/pokemon/pikachu`։ Ցույց տուր անունը (`name`) և նկարը (`sprites.front_default`)։
+api: https://pokeapi.co/api/v2/pokemon/pikachu => {"name":"pikachu","sprites":{"front_default":"https://img/25.png"}}
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [poke, setPoke] = useState(null);
+  useEffect(() => {
+    fetch("https://pokeapi.co/api/v2/pokemon/pikachu")
+      .then((r) => r.json())
+      .then(setPoke);
+  }, []);
+  if (!poke) return <p>⏳</p>;
+  return (
+    <div>
+      <h2>{poke.name}</h2>
+      <img src={poke.sprites.front_default} alt={poke.name} width="150" />
+    </div>
+  );
+}
+end
+test:
+await flush();
+eq(text("h2"), "pikachu");
+end
+@ Օգտատերերի ցուցակ
+`https://jsonplaceholder.typicode.com/users`։ `map`-ով ցույց տուր բոլոր անունները (`key={u.id}`)։
+api: https://jsonplaceholder.typicode.com/users => [{"id":1,"name":"Leanne Graham"},{"id":2,"name":"Ervin Howell"},{"id":3,"name":"Clementine Bauch"}]
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [users, setUsers] = useState([]);
+  useEffect(() => {
+    fetch("https://jsonplaceholder.typicode.com/users")
+      .then((r) => r.json())
+      .then(setUsers);
+  }, []);
+  return (
+    <ul>
+      {users.map((u) => (
+        <li key={u.id}>{u.name}</li>
+      ))}
+    </ul>
+  );
+}
+end
+test:
+await flush();
+eq($$("li").length, 3);
+end
+@ Քանի՞ օգտատեր
+Նույն API-ից ցույց տուր միայն քանակը՝ «👥 10 օգտատեր»։
+api: https://jsonplaceholder.typicode.com/users => [{"id":1},{"id":2},{"id":3},{"id":4}]
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [count, setCount] = useState(0);
+  useEffect(() => {
+    fetch("https://jsonplaceholder.typicode.com/users")
+      .then((r) => r.json())
+      .then((data) => setCount(data.length));
+  }, []);
+  return <h2>👥 {count} օգտատեր</h2>;
+}
+end
+test:
+await flush();
+eq(text("h2"), "👥 4 օգտատեր");
+end
+@ Մեկ գործ
+`https://jsonplaceholder.typicode.com/todos/1`։ Ցույց տուր `title`-ը և ✅ կամ ⬜ ըստ `completed`-ի։
+api: https://jsonplaceholder.typicode.com/todos/1 => {"id":1,"title":"delectus aut autem","completed":false}
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [todo, setTodo] = useState(null);
+  useEffect(() => {
+    fetch("https://jsonplaceholder.typicode.com/todos/1")
+      .then((r) => r.json())
+      .then(setTodo);
+  }, []);
+  if (!todo) return <p>⏳</p>;
+  return <p>{todo.completed ? "✅" : "⬜"} {todo.title}</p>;
+}
+end
+test:
+await flush();
+eq(text("p"), "⬜ delectus aut autem");
+end
+@ Կոճակով նոր շուն
+Կոճակ «🐶 Նոր շուն», որը ամեն սեղմելիս նոր նկար է բերում։
+api: https://dog.ceo/api/breeds/image/random => {"message":"https://images.dog.ceo/breeds/corgi/3.jpg","status":"success"}
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [url, setUrl] = useState("");
+  const load = async () => {
+    const r = await fetch("https://dog.ceo/api/breeds/image/random");
+    const d = await r.json();
+    setUrl(d.message);
+  };
+  return (
+    <div>
+      <button onClick={load}>🐶 Նոր շուն</button>
+      <br />
+      {url && <img src={url} width="300" alt="Շուն" />}
+    </div>
+  );
+}
+end
+test:
+ok(!$("img"), "սկզբում նկար չպետք է լինի");
+await click("button");
+await flush();
+ok($("img").src.includes("corgi"), "նկարը չբեռնվեց");
+end
+@ Երևանի եղանակը
+`https://api.open-meteo.com/v1/forecast?latitude=40.18&longitude=44.51&current_weather=true`։ Ցույց տուր ջերմաստիճանը և քամին (`current_weather.temperature`, `windspeed`)։
+api: https://api.open-meteo.com/v1/forecast?latitude=40.18&longitude=44.51&current_weather=true => {"current_weather":{"temperature":24.5,"windspeed":11}}
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [w, setW] = useState(null);
+  useEffect(() => {
+    fetch("https://api.open-meteo.com/v1/forecast?latitude=40.18&longitude=44.51&current_weather=true")
+      .then((r) => r.json())
+      .then((d) => setW(d.current_weather));
+  }, []);
+  if (!w) return <p>⏳</p>;
+  return (
+    <div>
+      <h2>🌡️ {w.temperature}°C</h2>
+      <p>💨 {w.windspeed} կմ/ժ</p>
+    </div>
+  );
+}
+end
+test:
+await flush();
+eq(text("h2"), "🌡️ 24.5°C");
+end
+@ Սխալի դեպքում
+`https://jsonplaceholder.typicode.com/posts/1`։ Եթե `r.ok` չէ, ցույց տուր կարմիր «❌ Սխալ է տեղի ունեցել», հակառակ դեպքում՝ վերնագիրը։
+api: https://jsonplaceholder.typicode.com/posts/1 => {"__status":500}
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [post, setPost] = useState(null);
+  const [error, setError] = useState(false);
+  useEffect(() => {
+    fetch("https://jsonplaceholder.typicode.com/posts/1").then((r) => {
+      if (!r.ok) {
+        setError(true);
+        return;
+      }
+      r.json().then(setPost);
+    });
+  }, []);
+  if (error) return <p style={{ color: "red" }}>❌ Սխալ է տեղի ունեցել</p>;
+  if (!post) return <p>⏳</p>;
+  return <h2>{post.title}</h2>;
+}
+end
+test:
+await flush();
+eq(text("p"), "❌ Սխալ է տեղի ունեցել");
+end
+@ Ռիկ և Մորթի
+`https://rickandmortyapi.com/api/character/1`։ Քարտ՝ նկար, անուն, `status` (Alive՝ 🟢, Dead՝ 🔴)։
+api: https://rickandmortyapi.com/api/character/1 => {"name":"Rick Sanchez","status":"Alive","image":"https://rick/1.jpeg"}
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [c, setC] = useState(null);
+  useEffect(() => {
+    fetch("https://rickandmortyapi.com/api/character/1")
+      .then((r) => r.json())
+      .then(setC);
+  }, []);
+  if (!c) return <p>⏳</p>;
+  return (
+    <div style={{ width: "220px", border: "1px solid #ccc", borderRadius: "12px", padding: "10px" }}>
+      <img src={c.image} width="200" alt={c.name} />
+      <h3>{c.name}</h3>
+      <p>{c.status === "Alive" ? "🟢" : "🔴"} {c.status}</p>
+    </div>
+  );
+}
+end
+test:
+await flush();
+eq(text("p"), "🟢 Alive");
+end
+@ Լրացրու fetch-ը [kind:Լրացրու բացերը]
+Լրացրու, որ գրառման վերնագիրը երևա։
+code:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [post, setPost] = useState(___);
+  useEffect(() => {
+    ___("https://jsonplaceholder.typicode.com/posts/2")
+      .then((r) => r.___())
+      .then((d) => setPost(___));
+  }, ___);
+  return <h2>{post ? post.title : "⏳"}</h2>;
+}
+end
+api: https://jsonplaceholder.typicode.com/posts/2 => {"id":2,"title":"qui est esse"}
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [post, setPost] = useState(null);
+  useEffect(() => {
+    fetch("https://jsonplaceholder.typicode.com/posts/2")
+      .then((r) => r.json())
+      .then((d) => setPost(d));
+  }, []);
+  return <h2>{post ? post.title : "⏳"}</h2>;
+}
+end
+test:
+await flush();
+eq(text("h2"), "qui est esse");
+end
+# medium
+@ Համարով գրառում
+`number` input (1-100) և `useEffect([id])`, որը ամեն փոփոխությունից հետո բերում է `https://jsonplaceholder.typicode.com/posts/${id}` և ցույց տալիս վերնագիրը։
+api: https://jsonplaceholder.typicode.com/posts/1 => {"id":1,"title":"first post"}
+api: https://jsonplaceholder.typicode.com/posts/5 => {"id":5,"title":"fifth post"}
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [id, setId] = useState(1);
+  const [post, setPost] = useState(null);
+  useEffect(() => {
+    fetch(`https://jsonplaceholder.typicode.com/posts/${id}`)
+      .then((r) => r.json())
+      .then(setPost);
+  }, [id]);
+  return (
+    <div>
+      <input type="number" min="1" max="100" value={id} onChange={(e) => setId(Number(e.target.value))} />
+      <h2>{post ? post.title : "⏳"}</h2>
+    </div>
+  );
+}
+end
+test:
+await flush();
+eq(text("h2"), "first post");
+await type("input", "5");
+await flush();
+eq(text("h2"), "fifth post");
+end
+@ Պոկեմոնի որոնում
+Input և «Գտնել» կոճակ։ Բերիր `https://pokeapi.co/api/v2/pokemon/` + անունը։ Եթե չկա (`!r.ok`)՝ «Այդպիսի պոկեմոն չկա 😕»։
+api: https://pokeapi.co/api/v2/pokemon/ditto => {"name":"ditto","sprites":{"front_default":"https://img/132.png"}}
+api: https://pokeapi.co/api/v2/pokemon/aaa => {"__status":404}
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [name, setName] = useState("");
+  const [poke, setPoke] = useState(null);
+  const [error, setError] = useState("");
+  const search = async (e) => {
+    e.preventDefault();
+    const r = await fetch("https://pokeapi.co/api/v2/pokemon/" + name);
+    if (!r.ok) {
+      setPoke(null);
+      setError("Այդպիսի պոկեմոն չկա 😕");
+      return;
+    }
+    setError("");
+    setPoke(await r.json());
+  };
+  return (
+    <form onSubmit={search}>
+      <input value={name} onChange={(e) => setName(e.target.value)} placeholder="pikachu" />
+      <button>Գտնել</button>
+      {error && <p>{error}</p>}
+      {poke && (
+        <div>
+          <h2>{poke.name}</h2>
+          <img src={poke.sprites.front_default} alt={poke.name} />
+        </div>
+      )}
+    </form>
+  );
+}
+end
+test:
+await type("input", "aaa");
+await submit("form");
+await flush();
+eq(text("p"), "Այդպիսի պոկեմոն չկա 😕");
+await type("input", "ditto");
+await submit("form");
+await flush();
+eq(text("h2"), "ditto");
+ok(!$("p"), "սխալը չանհետացավ");
+end
+@ Շների պատկերասրահ
+`https://dog.ceo/api/breeds/image/random/6` (6 նկար)։ Ցույց տուր ցանցով, և «🔄 Թարմացնել» կոճակ։
+api: https://dog.ceo/api/breeds/image/random/6 => {"message":["https://d/1.jpg","https://d/2.jpg","https://d/3.jpg","https://d/4.jpg","https://d/5.jpg","https://d/6.jpg"],"status":"success"}
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [dogs, setDogs] = useState([]);
+  const load = () => {
+    fetch("https://dog.ceo/api/breeds/image/random/6")
+      .then((r) => r.json())
+      .then((d) => setDogs(d.message));
+  };
+  useEffect(load, []);
+  return (
+    <div>
+      <button onClick={load}>🔄 Թարմացնել</button>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", width: "480px" }}>
+        {dogs.map((u) => (
+          <img key={u} src={u} width="150" height="120" alt="" style={{ objectFit: "cover", borderRadius: "8px" }} />
+        ))}
+      </div>
+    </div>
+  );
+}
+end
+test:
+await flush();
+eq($$("img").length, 6);
+end
+@ Անելիքներ API-ից
+`https://jsonplaceholder.typicode.com/todos?userId=1`։ Ցույց տուր գործերը, վերևում «✅ 3 / 10», և կոճակներ «Բոլորը / Արված / Չարված» ֆիլտրով։
+api: https://jsonplaceholder.typicode.com/todos?userId=1 => [{"id":1,"title":"Ա","completed":true},{"id":2,"title":"Բ","completed":false},{"id":3,"title":"Գ","completed":true}]
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [todos, setTodos] = useState([]);
+  const [filter, setFilter] = useState("all");
+  useEffect(() => {
+    fetch("https://jsonplaceholder.typicode.com/todos?userId=1")
+      .then((r) => r.json())
+      .then(setTodos);
+  }, []);
+  const shown = todos.filter((t) => (filter === "all" ? true : filter === "done" ? t.completed : !t.completed));
+  return (
+    <div>
+      <h3>✅ {todos.filter((t) => t.completed).length} / {todos.length}</h3>
+      <button onClick={() => setFilter("all")}>Բոլորը</button>
+      <button onClick={() => setFilter("done")}>Արված</button>
+      <button onClick={() => setFilter("todo")}>Չարված</button>
+      <ul>
+        {shown.map((t) => (
+          <li key={t.id}>{t.completed ? "✅" : "⬜"} {t.title}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+end
+test:
+await flush();
+eq(text("h3"), "✅ 2 / 3");
+await click($$("button")[2]);
+eq($$("li").length, 1);
+end
+@ Օգտատեր և իր գրառումները [kind:Ավելացրու ֆունկցիա]
+Այս օգտատերերի ցուցակին ավելացրու՝ անվան վրա սեղմելիս ներքևում բեռնվեն նրա գրառումները (`/posts?userId=` + id)։
+code:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [users, setUsers] = useState([]);
+  useEffect(() => {
+    fetch("https://jsonplaceholder.typicode.com/users")
+      .then((r) => r.json())
+      .then(setUsers);
+  }, []);
+  return (
+    <ul>
+      {users.map((u) => (
+        <li key={u.id}>{u.name}</li>
+      ))}
+    </ul>
+  );
+}
+end
+api: https://jsonplaceholder.typicode.com/users => [{"id":1,"name":"Leanne"},{"id":2,"name":"Ervin"}]
+api: https://jsonplaceholder.typicode.com/posts?userId=2 => [{"id":11,"title":"et ea vero"},{"id":12,"title":"in quibusdam"}]
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [users, setUsers] = useState([]);
+  const [posts, setPosts] = useState([]);
+  useEffect(() => {
+    fetch("https://jsonplaceholder.typicode.com/users")
+      .then((r) => r.json())
+      .then(setUsers);
+  }, []);
+  const open = (id) => {
+    fetch("https://jsonplaceholder.typicode.com/posts?userId=" + id)
+      .then((r) => r.json())
+      .then(setPosts);
+  };
+  return (
+    <div>
+      <ul>
+        {users.map((u) => (
+          <li key={u.id} onClick={() => open(u.id)} style={{ cursor: "pointer", color: "#1269c0" }}>{u.name}</li>
+        ))}
+      </ul>
+      {posts.map((p) => (
+        <p key={p.id}>📝 {p.title}</p>
+      ))}
+    </div>
+  );
+}
+end
+test:
+await flush();
+await click($$("li")[1]);
+await flush();
+eq($$("p").length, 2);
+end
+# extra
+@ Անվերջ հարցումներ [kind:Գտիր սխալը]
+Այս կոմպոնենտը անընդհատ հարցումներ է ուղարկում և էկրանին `[object Promise]` է գրում։ Գտիր 3 սխալը։
+code:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [fact, setFact] = useState("");
+  useEffect(() => {
+    const r = fetch("https://catfact.ninja/fact");
+    setFact(r.json());
+  });
+  return <p>{fact}</p>;
+}
+end
+api: https://catfact.ninja/fact => {"fact":"Cats have 32 muscles in each ear."}
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [fact, setFact] = useState("");
+  useEffect(() => {
+    fetch("https://catfact.ninja/fact")
+      .then((r) => r.json())
+      .then((d) => setFact(d.fact));
+  }, []);
+  return <p>{fact}</p>;
+}
+end
+test:
+await flush();
+eq(text("p"), "Cats have 32 muscles in each ear.");
+end
+@ Ի՞նչ կտպվի առաջինը [kind:Գուշակիր արդյունքը]
+Ի՞նչ հերթականությամբ կտպվեն տողերը։
+code:
+import { useEffect } from "react";
+
+export default function App() {
+  console.log("1 render");
+  useEffect(() => {
+    console.log("2 effect");
+    fetch("https://jsonplaceholder.typicode.com/todos/1")
+      .then((r) => r.json())
+      .then(() => console.log("4 data"));
+    console.log("3 after fetch");
+  }, []);
+  return <p>Նայիր console-ին</p>;
+}
+end
+api: https://jsonplaceholder.typicode.com/todos/1 => {"id":1}
+test:
+await flush();
+eq(logs.join(","), "1 render,2 effect,3 after fetch,4 data");
+end
+@ Ո՞վ է այս պոկեմոնը [kind:Մինի խաղ]
+Բեռնիր պատահական պոկեմոն (1–150)։ Ցույց տուր միայն նկարը սև ստվերով (`filter: brightness(0)`)։ Գուշակիր անունը. ճիշտ լինելու դեպքում նկարը գունավորվում է և +1 միավոր, «Հաջորդը» կոճակով՝ նոր պոկեմոն։
+api: https://pokeapi.co/api/v2/pokemon/25 => {"name":"pikachu","sprites":{"front_default":"https://img/25.png"}}
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [poke, setPoke] = useState(null);
+  const [guess, setGuess] = useState("");
+  const [shown, setShown] = useState(false);
+  const [score, setScore] = useState(0);
+  const [round, setRound] = useState(0);
+  useEffect(() => {
+    const id = round === 0 ? 25 : Math.floor(Math.random() * 150) + 1;
+    fetch(`https://pokeapi.co/api/v2/pokemon/${id}`)
+      .then((r) => r.json())
+      .then(setPoke);
+  }, [round]);
+  const check = (e) => {
+    e.preventDefault();
+    if (guess === poke.name) setScore(score + 1);
+    setShown(true);
+  };
+  const next = () => {
+    setShown(false);
+    setGuess("");
+    setRound(round + 1);
+  };
+  if (!poke) return <p>⏳</p>;
+  return (
+    <form onSubmit={check}>
+      <h3>🏆 {score}</h3>
+      <img src={poke.sprites.front_default} width="160" alt="?" style={{ filter: shown ? "none" : "brightness(0)" }} />
+      {shown && <h2>{poke.name}</h2>}
+      <input value={guess} onChange={(e) => setGuess(e.target.value)} />
+      <button>Ստուգել</button>
+      <button type="button" onClick={next}>Հաջորդը</button>
+    </form>
+  );
+}
+end
+test:
+await flush();
+eq($("img").style.filter, "brightness(0)");
+await type("input", "pikachu");
+await submit("form");
+eq(text("h3"), "🏆 1");
+eq(text("h2"), "pikachu");
+end
+@ API մրցույթ [kind:Արագության մրցույթ] [min:10]
+Ո՞վ ամենաարագը կստեղծի Rick & Morty-ի հերոսների ցանց (`https://rickandmortyapi.com/api/character` → `results`)՝ նկար, անուն և «Loading…» սկզբում։
+api: https://rickandmortyapi.com/api/character => {"results":[{"id":1,"name":"Rick Sanchez","image":"https://r/1.jpeg"},{"id":2,"name":"Morty Smith","image":"https://r/2.jpeg"}]}
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [chars, setChars] = useState([]);
+  const [loading, setLoading] = useState(true);
+  useEffect(() => {
+    fetch("https://rickandmortyapi.com/api/character")
+      .then((r) => r.json())
+      .then((d) => {
+        setChars(d.results);
+        setLoading(false);
+      });
+  }, []);
+  if (loading) return <p>Loading…</p>;
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
+      {chars.map((c) => (
+        <div key={c.id} style={{ width: "140px", textAlign: "center" }}>
+          <img src={c.image} width="140" alt={c.name} style={{ borderRadius: "10px" }} />
+          <b>{c.name}</b>
+        </div>
+      ))}
+    </div>
+  );
+}
+end
+test:
+await flush();
+eq($$("b").length, 2);
+end
+@ Իմ API հավելվածը [kind:Ազատ թեմա]
+Ընտրիր API (շներ, պոկեմոններ, եղանակ, Rick & Morty) և ստեղծիր փոքր հավելված՝ բեռնում, loading, սխալ, որոնում կամ ֆիլտր և գեղեցիկ քարտեր։

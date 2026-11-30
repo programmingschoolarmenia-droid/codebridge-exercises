@@ -1,0 +1,638 @@
+# easy
+@ Arrow և template
+Գրիր `const hi = (name) => ...`, որը տպում է «Բարև, Արամ!» template literal-ով։
+> => Բարև, Արամ!
+sol:
+const hi = (name) => console.log(`Բարև, ${name}!`);
+hi("Արամ");
+end
+@ Destructuring հերոս
+`const hero = { name: "Spider", power: 90 }`։ Destructuring-ով տպիր «Spider 90»։
+> => Spider 90
+sol:
+const hero = { name: "Spider", power: 90 };
+const { name, power } = hero;
+console.log(name, power);
+end
+@ map + filter
+`[3, 8, 1, 10, 6]`։ Թող 5-ից մեծերը և ամեն մեկը բազմապատկիր 10-ով։
+> => [80, 100, 60]
+sol:
+console.log([3, 8, 1, 10, 6].filter((n) => n > 5).map((n) => n * 10));
+end
+@ Spread ավելացում
+`const team = ["Աննա", "Գոռ"]`։ Spread-ով ստեղծիր նոր զանգված «Լիլիթ»-ով վերջում։
+> => ["Աննա", "Գոռ", "Լիլիթ"]
+sol:
+const team = ["Աննա", "Գոռ"];
+console.log([...team, "Լիլիթ"]);
+end
+@ JSX փոփոխական
+`const game = "Minecraft"`։ Ցույց տուր `<h1>Իմ սիրելի խաղը՝ Minecraft</h1>`։
+sol:
+export default function App() {
+  const game = "Minecraft";
+  return <h1>Իմ սիրելի խաղը՝ {game}</h1>;
+}
+end
+test:
+eq(text("h1"), "Իմ սիրելի խաղը՝ Minecraft");
+end
+@ Inline style
+Կարմիր ֆոնով, սպիտակ, 40px տառերով «STOP» (`backgroundColor`, `fontSize`)։
+sol:
+export default function App() {
+  return <h1 style={{ backgroundColor: "red", color: "white", fontSize: "40px", padding: "10px" }}>STOP</h1>;
+}
+end
+test:
+eq($("h1").style.fontSize, "40px");
+end
+@ className
+Կոճակ `className="btn"`, `App.css`-ում՝ կանաչ ֆոն և կլոր անկյուններ։
+css:
+.btn { background: green; color: white; border: none; border-radius: 20px; padding: 10px 20px; }
+end
+sol:
+import "./App.css";
+
+export default function App() {
+  return <button className="btn">Պահել</button>;
+}
+end
+test:
+eq(getComputedStyle($("button")).backgroundColor, "rgb(0, 128, 0)");
+end
+@ Fragment-ով երկու տող
+Վերադարձրու `h2` և `p` առանց `div`-ի։
+sol:
+export default function App() {
+  return (
+    <>
+      <h2>Լուր</h2>
+      <p>Վաղը արձակուրդ է</p>
+    </>
+  );
+}
+end
+test:
+eq($("#root").children.length, 2);
+end
+@ Կոմպոնենտ 3 անգամ
+`Heart` կոմպոնենտ (❤️)։ `App`-ում՝ 3 սիրտ։
+sol:
+const Heart = () => <span style={{ fontSize: "40px" }}>❤️</span>;
+
+export default function App() {
+  return (
+    <div>
+      <Heart />
+      <Heart />
+      <Heart />
+    </div>
+  );
+}
+end
+test:
+eq($$("span").length, 3);
+end
+@ Props քարտ
+`Country({ name, flag })`։ Ցույց տուր 🇦🇲 Հայաստան և 🇫🇷 Ֆրանսիա։
+sol:
+function Country({ name, flag }) {
+  return <p style={{ fontSize: "24px" }}>{flag} {name}</p>;
+}
+
+export default function App() {
+  return (
+    <div>
+      <Country name="Հայաստան" flag="🇦🇲" />
+      <Country name="Ֆրանսիա" flag="🇫🇷" />
+    </div>
+  );
+}
+end
+test:
+eq($$("p")[0].textContent, "🇦🇲 Հայաստան");
+end
+@ Children
+`Box` կոմպոնենտ կապույտ շրջանակով, որը ցույց է տալիս իր `children`-ը։
+sol:
+function Box({ children }) {
+  return <div style={{ border: "3px solid blue", padding: "10px", borderRadius: "10px" }}>{children}</div>;
+}
+
+export default function App() {
+  return (
+    <Box>
+      <b>Ներսում եմ</b>
+    </Box>
+  );
+}
+end
+test:
+eq(text("#root div b"), "Ներսում եմ");
+end
+@ Հաշվիչ +5
+Հաշվիչ, որը կոճակով մեծանում է 5-ով։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [n, setN] = useState(0);
+  return (
+    <div>
+      <h1>{n}</h1>
+      <button onClick={() => setN(n + 5)}>+5</button>
+    </div>
+  );
+}
+end
+test:
+await click("button");
+await click("button");
+eq(text("h1"), "10");
+end
+@ Toggle էմոջի
+Կոճակը փոխում է 🐣 ↔ 🐥։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [big, setBig] = useState(false);
+  return <button style={{ fontSize: "50px" }} onClick={() => setBig(!big)}>{big ? "🐥" : "🐣"}</button>;
+}
+end
+test:
+await click("button");
+eq(text("button"), "🐥");
+end
+@ Ցուցակ map-ով
+`["Լուսին", "Արև", "Աստղ"]`։ `map`-ով `li`-ներ `key`-ով։
+sol:
+export default function App() {
+  const sky = ["Լուսին", "Արև", "Աստղ"];
+  return (
+    <ul>
+      {sky.map((s) => (
+        <li key={s}>{s}</li>
+      ))}
+    </ul>
+  );
+}
+end
+test:
+eq($$("li").length, 3);
+end
+@ Պայմանով ցույց տուր
+`const hasHomework = false`։ «📚 Տնային կա» կամ «🎉 Ազատ ես»։
+sol:
+export default function App() {
+  const hasHomework = false;
+  return <h2>{hasHomework ? "📚 Տնային կա" : "🎉 Ազատ ես"}</h2>;
+}
+end
+test:
+eq(text("h2"), "🎉 Ազատ ես");
+end
+@ Ավելացրու զանգվածին
+Կոճակ «⭐ Ավելացնել», որը state զանգվածին ավելացնում է ⭐ և ցույց տալիս բոլորը։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [stars, setStars] = useState([]);
+  return (
+    <div>
+      <button onClick={() => setStars([...stars, "⭐"])}>⭐ Ավելացնել</button>
+      <p>{stars.join("")}</p>
+    </div>
+  );
+}
+end
+test:
+await click("button");
+await click("button");
+eq(text("p"), "⭐⭐");
+end
+@ Կրկնակի սեղմում
+`onDoubleClick`-ով 🎈-ը դառնում է 💥։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [pop, setPop] = useState(false);
+  return <span onDoubleClick={() => setPop(true)} style={{ fontSize: "60px" }}>{pop ? "💥" : "🎈"}</span>;
+}
+end
+test:
+await fire("span", "dblclick");
+eq(text("span"), "💥");
+end
+@ Hover գույն
+Կոճակ, որը մկնիկը վրան տանելիս դառնում է նարնջագույն (`onMouseEnter`/`onMouseLeave` և state)։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [h, setH] = useState(false);
+  return (
+    <button onMouseEnter={() => setH(true)} onMouseLeave={() => setH(false)} style={{ background: h ? "orange" : "white", padding: "10px 20px" }}>
+      Մոտեցիր
+    </button>
+  );
+}
+end
+test:
+await hover("button");
+eq($("button").style.backgroundColor, "orange");
+end
+@ useEffect վերնագիր
+Բեռնվելիս էջի վերնագիրը դարձրու «🚀 Կրկնություն»։
+sol:
+import { useEffect } from "react";
+
+export default function App() {
+  useEffect(() => {
+    document.title = "🚀 Կրկնություն";
+  }, []);
+  return <p>Նայիր ներդիրին</p>;
+}
+end
+test:
+eq(title(), "🚀 Կրկնություն");
+end
+@ 3 վայրկյան հետո
+3 վայրկյան հետո «👻 Բու!» հայտնվի։
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const id = setTimeout(() => setShow(true), 3000);
+    return () => clearTimeout(id);
+  }, []);
+  return <h1>{show ? "👻 Բու!" : "…"}</h1>;
+}
+end
+test:
+await tick(3000);
+eq(text("h1"), "👻 Բու!");
+end
+@ Controlled input
+Input, որի տակ երևում է գրածը հակառակ հերթականությամբ (`split("").reverse().join("")`)։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [t, setT] = useState("");
+  return (
+    <div>
+      <input value={t} onChange={(e) => setT(e.target.value)} />
+      <p>{t.split("").reverse().join("")}</p>
+    </div>
+  );
+}
+end
+test:
+await type("input", "abc");
+eq(text("p"), "cba");
+end
+@ Router երկու էջ
+`/` → «Ձմեռ ❄️», `/summer` → «Ամառ ☀️», և հղումներ։
+sol:
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Link to="/">Ձմեռ</Link> | <Link to="/summer">Ամառ</Link>
+      <Routes>
+        <Route path="/" element={<h1>Ձմեռ ❄️</h1>} />
+        <Route path="/summer" element={<h1>Ամառ ☀️</h1>} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+end
+test:
+await click("a[href='/summer']");
+eq(text("h1"), "Ամառ ☀️");
+end
+@ Fetch կատվի փաստ
+`https://catfact.ninja/fact`-ից բերիր և ցույց տուր փաստը։
+api: https://catfact.ninja/fact => {"fact":"A cat can jump 6 times its length."}
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [fact, setFact] = useState("⏳");
+  useEffect(() => {
+    fetch("https://catfact.ninja/fact")
+      .then((r) => r.json())
+      .then((d) => setFact(d.fact));
+  }, []);
+  return <p>🐱 {fact}</p>;
+}
+end
+test:
+await flush();
+eq(text("p"), "🐱 A cat can jump 6 times its length.");
+end
+@ useRef ֆոկուս
+Կոճակ «🔍», որը ֆոկուս է տալիս որոնման input-ին։
+sol:
+import { useRef } from "react";
+
+export default function App() {
+  const r = useRef(null);
+  return (
+    <div>
+      <input ref={r} />
+      <button onClick={() => r.current.focus()}>🔍</button>
+    </div>
+  );
+}
+end
+test:
+await click("button");
+ok(document.activeElement === $("input"), "ֆոկուս չկա");
+end
+# medium
+@ Սիրված ֆիլմեր
+Ֆիլմերի զանգված state։ Ամեն ֆիլմի կողքին 🤍 կոճակ, որը դառնում է ❤️ (`map` + spread)։ Վերևում՝ «❤️ 2»։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [films, setFilms] = useState([
+    { id: 1, title: "Շրեկ", fav: false },
+    { id: 2, title: "Մոանա", fav: false },
+    { id: 3, title: "Թագավոր Առյուծ", fav: false },
+  ]);
+  const toggle = (id) => setFilms(films.map((f) => (f.id === id ? { ...f, fav: !f.fav } : f)));
+  return (
+    <div>
+      <h3>❤️ {films.filter((f) => f.fav).length}</h3>
+      {films.map((f) => (
+        <p key={f.id}>
+          {f.title} <button onClick={() => toggle(f.id)}>{f.fav ? "❤️" : "🤍"}</button>
+        </p>
+      ))}
+    </div>
+  );
+}
+end
+test:
+await click($$("button")[0]);
+await click($$("button")[2]);
+eq(text("h3"), "❤️ 2");
+end
+@ Գնումների ցուցակ ֆորմայով
+Ֆորմա (input + կոճակ)։ Ուղարկելիս ապրանքը ավելանում է ցուցակին, input-ը մաքրվում է։ Վերևում՝ քանակը։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [item, setItem] = useState("");
+  const [list, setList] = useState([]);
+  const add = (e) => {
+    e.preventDefault();
+    if (item === "") return;
+    setList([...list, item]);
+    setItem("");
+  };
+  return (
+    <form onSubmit={add}>
+      <h3>🛒 {list.length}</h3>
+      <input value={item} onChange={(e) => setItem(e.target.value)} />
+      <button>+</button>
+      <ul>
+        {list.map((x, i) => (
+          <li key={i}>{x}</li>
+        ))}
+      </ul>
+    </form>
+  );
+}
+end
+test:
+await type("input", "Հաց");
+await submit("form");
+await type("input", "Կաթ");
+await submit("form");
+eq(text("h3"), "🛒 2");
+eq(val("input"), "");
+end
+@ Ժամացույց և կանգ
+Վայրկյանաչափ, որը ավտոմատ սկսում է և «⏸» կոճակով կանգնում (`running` state + effect `[running]`)։
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [sec, setSec] = useState(0);
+  const [running, setRunning] = useState(true);
+  useEffect(() => {
+    if (!running) return;
+    const id = setInterval(() => setSec((s) => s + 1), 1000);
+    return () => clearInterval(id);
+  }, [running]);
+  return (
+    <div>
+      <h1>{sec}</h1>
+      <button onClick={() => setRunning(!running)}>{running ? "⏸" : "▶"}</button>
+    </div>
+  );
+}
+end
+test:
+await tick(2000);
+await click("button");
+await tick(5000);
+eq(text("h1"), "2");
+end
+@ Props + state միասին
+`Counter({ label, step })` կոմպոնենտ իր state-ով։ `App`-ում՝ 3 հաշվիչ տարբեր քայլերով (1, 10, 100)։
+sol:
+import { useState } from "react";
+
+function Counter({ label, step }) {
+  const [n, setN] = useState(0);
+  return (
+    <p>
+      {label}: <b>{n}</b> <button onClick={() => setN(n + step)}>+{step}</button>
+    </p>
+  );
+}
+
+export default function App() {
+  return (
+    <div>
+      <Counter label="Մեկական" step={1} />
+      <Counter label="Տասական" step={10} />
+      <Counter label="Հարյուրական" step={100} />
+    </div>
+  );
+}
+end
+test:
+await click($$("button")[2]);
+await click($$("button")[1]);
+eq($$("b").map((b) => b.textContent).join(","), "0,10,100");
+end
+# extra
+@ Գտիր բոլոր սխալները [kind:Գտիր սխալը]
+Այս կոդում 5 սխալ կա՝ տարբեր թեմաներից։ Գտիր բոլորը։
+code:
+import { useState } from "react";
+
+function Item({ name }) {
+  return <li class="item">{props.name}</li>;
+}
+
+export default function App() {
+  const [items, setItems] = useState(["Ա", "Բ"]);
+  return (
+    <ul>
+      {items.map((x) => <Item name={x} />)}
+      <button onClick={items.push("Գ")}>+</button>
+    </ul>
+  );
+}
+end
+sol:
+import { useState } from "react";
+
+function Item({ name }) {
+  return <li className="item">{name}</li>;
+}
+
+export default function App() {
+  const [items, setItems] = useState(["Ա", "Բ"]);
+  return (
+    <div>
+      <ul>
+        {items.map((x) => (
+          <Item key={x} name={x} />
+        ))}
+      </ul>
+      <button onClick={() => setItems([...items, "Գ"])}>+</button>
+    </div>
+  );
+}
+end
+test:
+await click("button");
+eq($$("li").length, 3);
+end
+@ Ի՞նչ կլինի [kind:Գուշակիր արդյունքը]
+Կոճակին սեղմում ենք 2 անգամ։ Ի՞նչ կերևա էկրանին և console-ում։
+code:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [a, setA] = useState(1);
+  useEffect(() => {
+    console.log("a =", a);
+  }, [a]);
+  return <button onClick={() => setA(a * 3)}>{a}</button>;
+}
+end
+test:
+await click("button");
+await click("button");
+eq(text("button"), "9");
+eq(logs.join(","), "a = 1,a = 3,a = 9");
+end
+@ Օձի մասնիկներ [kind:Մինի խաղ]
+10×10 ցանց։ ⬆⬇⬅➡ կոճակներով շարժիր 🐍-ին։ Պատահական տեղում 🍎 է, կերածի դեպքում հաշիվը +1 և նոր 🍎։
+sol:
+import { useState } from "react";
+
+const rnd = () => ({ x: Math.floor(Math.random() * 10), y: Math.floor(Math.random() * 10) });
+
+export default function App() {
+  const [snake, setSnake] = useState({ x: 0, y: 0 });
+  const [apple, setApple] = useState({ x: 1, y: 0 });
+  const [score, setScore] = useState(0);
+  const move = (dx, dy) => {
+    const next = { x: Math.min(9, Math.max(0, snake.x + dx)), y: Math.min(9, Math.max(0, snake.y + dy)) };
+    setSnake(next);
+    if (next.x === apple.x && next.y === apple.y) {
+      setScore(score + 1);
+      setApple(rnd());
+    }
+  };
+  const cells = [];
+  for (let y = 0; y < 10; y++) for (let x = 0; x < 10; x++) cells.push({ x, y });
+  return (
+    <div>
+      <h3>🍎 {score}</h3>
+      <div style={{ display: "flex", flexWrap: "wrap", width: "300px", background: "#d3f9d8" }}>
+        {cells.map((c) => (
+          <div key={c.x + "-" + c.y} style={{ width: "30px", height: "30px", textAlign: "center" }}>
+            {c.x === snake.x && c.y === snake.y ? "🐍" : c.x === apple.x && c.y === apple.y ? "🍎" : ""}
+          </div>
+        ))}
+      </div>
+      <button onClick={() => move(0, -1)}>⬆</button>
+      <button onClick={() => move(0, 1)}>⬇</button>
+      <button onClick={() => move(-1, 0)}>⬅</button>
+      <button onClick={() => move(1, 0)}>➡</button>
+    </div>
+  );
+}
+end
+test:
+await click($$("button")[3]);
+eq(text("h3"), "🍎 1");
+end
+@ Կրկնության մրցույթ [kind:Արագության մրցույթ] [min:15]
+Ո՞վ ամենաարագը կստեղծի «Իմ ընկերները» հավելված՝ ֆորմայով ավելացում, `Friend` կոմպոնենտ props-ով, ❌ ջնջում, և վերնագրում ընկերների քանակը (`useEffect` + `document.title`)։
+sol:
+import { useState, useEffect } from "react";
+
+function Friend({ name, onRemove }) {
+  return (
+    <li>
+      🙂 {name} <button onClick={onRemove}>❌</button>
+    </li>
+  );
+}
+
+export default function App() {
+  const [name, setName] = useState("");
+  const [friends, setFriends] = useState([]);
+  useEffect(() => {
+    document.title = `Ընկերներ՝ ${friends.length}`;
+  }, [friends]);
+  const add = (e) => {
+    e.preventDefault();
+    if (name) setFriends([...friends, name]);
+    setName("");
+  };
+  return (
+    <form onSubmit={add}>
+      <input value={name} onChange={(e) => setName(e.target.value)} />
+      <button>Ավելացնել</button>
+      <ul>
+        {friends.map((f) => (
+          <Friend key={f} name={f} onRemove={() => setFriends(friends.filter((x) => x !== f))} />
+        ))}
+      </ul>
+    </form>
+  );
+}
+end
+test:
+await type("input", "Գոռ");
+await submit("form");
+await type("input", "Անի");
+await submit("form");
+eq(title(), "Ընկերներ՝ 2");
+await click("li button");
+eq($$("li").length, 1);
+end
+@ Ազատ կրկնություն [kind:Ազատ թեմա]
+Ստեղծիր փոքր «Օրագիր» հավելված՝ ամսաթիվ, տրամադրության էմոջի (select), տեքստ (textarea), գրառումների ցուցակ և ֆիլտր ըստ տրամադրության։

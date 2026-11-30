@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<title>Աշխատող լուսացույց</title>
+<style>
+.light { width: 130px; padding: 16px 0; background-color: #333333; border-radius: 22px; display: flex; flex-direction: column; align-items: center; }
+.red { width: 80px; height: 80px; margin: 8px; border-radius: 40px; background-color: #e53935; animation: glow 3s infinite; }
+.yellow { width: 80px; height: 80px; margin: 8px; border-radius: 40px; background-color: #fdd835; opacity: 0.2; animation: glow 3s infinite 1s; }
+.green { width: 80px; height: 80px; margin: 8px; border-radius: 40px; background-color: #43a047; opacity: 0.2; animation: glow 3s infinite 2s; }
+@keyframes glow {
+  0% { opacity: 1; }
+  30% { opacity: 1; }
+  34% { opacity: 0.2; }
+  100% { opacity: 0.2; }
+}
+</style>
+</head>
+<body>
+<div class="light">
+  <div class="red"></div>
+  <div class="yellow"></div>
+  <div class="green"></div>
+</div>
+</body>
+</html>

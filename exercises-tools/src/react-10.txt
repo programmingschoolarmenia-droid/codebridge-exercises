@@ -1,0 +1,787 @@
+# easy
+@ Հայելի
+`input` և `text` state։ Ինչ գրում ես, անմիջապես երևում է տակը (`value` + `onChange`)։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [text, setText] = useState("");
+  return (
+    <div>
+      <input value={text} onChange={(e) => setText(e.target.value)} />
+      <p>{text}</p>
+    </div>
+  );
+}
+end
+test:
+await type("input", "Բարև");
+eq(text("p"), "Բարև");
+end
+@ Մեծատառերով
+Գրածը ցույց տուր մեծատառերով՝ գրելու ընթացքում։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [text, setText] = useState("");
+  return (
+    <div>
+      <input value={text} onChange={(e) => setText(e.target.value)} />
+      <h2>{text.toUpperCase()}</h2>
+    </div>
+  );
+}
+end
+test:
+await type("input", "react");
+eq(text("h2"), "REACT");
+end
+@ Քանի՞ տառ
+Ցույց տուր գրածի երկարությունը՝ «5 տառ»։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [text, setText] = useState("");
+  return (
+    <div>
+      <input value={text} onChange={(e) => setText(e.target.value)} />
+      <p>{text.length} տառ</p>
+    </div>
+  );
+}
+end
+test:
+await type("input", "կատու");
+eq(text("p"), "5 տառ");
+end
+@ Մաքրիր input-ը
+`input` և «Մաքրել» կոճակ, որը դատարկում է այն (`setText("")`)։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [text, setText] = useState("");
+  return (
+    <div>
+      <input value={text} onChange={(e) => setText(e.target.value)} />
+      <button onClick={() => setText("")}>Մաքրել</button>
+    </div>
+  );
+}
+end
+test:
+await type("input", "աղբ");
+await click("button");
+eq(val("input"), "");
+end
+@ Անուն և ազգանուն
+Երկու `input`։ Տակը ցույց տուր «Բարև, Աննա Սարգսյան»։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [first, setFirst] = useState("");
+  const [last, setLast] = useState("");
+  return (
+    <div>
+      <input placeholder="Անուն" value={first} onChange={(e) => setFirst(e.target.value)} />
+      <input placeholder="Ազգանուն" value={last} onChange={(e) => setLast(e.target.value)} />
+      <h2>Բարև, {first} {last}</h2>
+    </div>
+  );
+}
+end
+test:
+await type($$("input")[0], "Աննա");
+await type($$("input")[1], "Սարգսյան");
+eq(text("h2"), "Բարև, Աննա Սարգսյան");
+end
+@ Գույնը input-ից
+Գրիր գույնի անունը (red, green...)՝ տեքստը ներկվում է այդ գույնով։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [color, setColor] = useState("black");
+  return (
+    <div>
+      <input value={color} onChange={(e) => setColor(e.target.value)} />
+      <h1 style={{ color }}>Գույնզգույն</h1>
+    </div>
+  );
+}
+end
+test:
+await type("input", "green");
+eq($("h1").style.color, "green");
+end
+@ Թվի քառակուսին
+`type="number"` input։ Ցույց տուր թվի քառակուսին։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [n, setN] = useState(0);
+  return (
+    <div>
+      <input type="number" value={n} onChange={(e) => setN(Number(e.target.value))} />
+      <p>{n}² = {n * n}</p>
+    </div>
+  );
+}
+end
+test:
+await type("input", "7");
+eq(text("p"), "7² = 49");
+end
+@ Ցույց տուր գաղտնաբառը
+Գաղտնաբառի `input` և 👁 կոճակ, որը `type`-ը փոխում է `password` ↔ `text`։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [pass, setPass] = useState("");
+  const [show, setShow] = useState(false);
+  return (
+    <div>
+      <input type={show ? "text" : "password"} value={pass} onChange={(e) => setPass(e.target.value)} />
+      <button onClick={() => setShow(!show)}>{show ? "🙈" : "👁"}</button>
+    </div>
+  );
+}
+end
+test:
+eq($("input").type, "password");
+await click("button");
+eq($("input").type, "text");
+end
+@ Կոճակն անջատված է
+«Ուղարկել» կոճակը `disabled` է, քանի դեռ input-ում ոչինչ գրված չէ։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [text, setText] = useState("");
+  return (
+    <div>
+      <input value={text} onChange={(e) => setText(e.target.value)} />
+      <button disabled={text === ""}>Ուղարկել</button>
+    </div>
+  );
+}
+end
+test:
+ok($("button").disabled, "սկզբում պետք է անջատված լինի");
+await type("input", "ա");
+ok(!$("button").disabled, "պետք է միանա");
+end
+@ Քանի՞ «ա»
+Հաշվիր, թե քանի «ա» տառ կա գրածում (`split("ա").length - 1`)։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [text, setText] = useState("");
+  return (
+    <div>
+      <input value={text} onChange={(e) => setText(e.target.value)} />
+      <p>«ա» տառ՝ {text.split("ա").length - 1}</p>
+    </div>
+  );
+}
+end
+test:
+await type("input", "արարատ");
+eq(text("p"), "«ա» տառ՝ 3");
+end
+@ Textarea և սահմանափակում
+`textarea`, որի տակ «12 / 100»։ 100-ից ավել տառ գրել չի թույլատրվում (`maxLength`)։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [msg, setMsg] = useState("");
+  return (
+    <div>
+      <textarea maxLength={100} rows={4} cols={40} value={msg} onChange={(e) => setMsg(e.target.value)} />
+      <p>{msg.length} / 100</p>
+    </div>
+  );
+}
+end
+test:
+await type("textarea", "Բարև ընկեր");
+eq(text("p"), "10 / 100");
+end
+@ Checkbox
+Checkbox «Համաձայն եմ»։ Նշված լինելու դեպքում երևում է «✅ Շնորհակալություն»։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [agree, setAgree] = useState(false);
+  return (
+    <div>
+      <label>
+        <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} /> Համաձայն եմ
+      </label>
+      {agree && <p>✅ Շնորհակալություն</p>}
+    </div>
+  );
+}
+end
+test:
+await click("input");
+eq(text("p"), "✅ Շնորհակալություն");
+end
+@ Select
+`select` 3 քաղաքով։ Ընտրածը երևում է տակը։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [city, setCity] = useState("Երևան");
+  return (
+    <div>
+      <select value={city} onChange={(e) => setCity(e.target.value)}>
+        <option>Երևան</option>
+        <option>Գյումրի</option>
+        <option>Դիլիջան</option>
+      </select>
+      <p>📍 {city}</p>
+    </div>
+  );
+}
+end
+test:
+await type("select", "Դիլիջան");
+eq(text("p"), "📍 Դիլիջան");
+end
+@ Ռադիո կոճակներ
+3 ռադիո (🍕 🍔 🌮)։ Ընտրածը ցույց տուր մեծ։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [food, setFood] = useState("🍕");
+  return (
+    <div>
+      {["🍕", "🍔", "🌮"].map((f) => (
+        <label key={f} style={{ marginRight: "12px" }}>
+          <input type="radio" name="food" value={f} checked={food === f} onChange={(e) => setFood(e.target.value)} /> {f}
+        </label>
+      ))}
+      <p style={{ fontSize: "60px" }}>{food}</p>
+    </div>
+  );
+}
+end
+test:
+await click($$("input")[2]);
+eq(text("p"), "🌮");
+end
+@ Range սլայդեր
+`type="range"` 10-ից 80։ Տեքստի չափը փոխվում է սլայդերով։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [size, setSize] = useState(24);
+  return (
+    <div>
+      <input type="range" min="10" max="80" value={size} onChange={(e) => setSize(Number(e.target.value))} />
+      <p style={{ fontSize: size + "px" }}>Aa {size}px</p>
+    </div>
+  );
+}
+end
+test:
+await type("input", "60");
+eq($("p").style.fontSize, "60px");
+end
+@ Ֆորմա onSubmit-ով
+Ֆորմա անունով և «Ուղարկել» կոճակով։ `onSubmit`-ում `e.preventDefault()` և ցույց տուր «Շնորհակալություն, Աննա!»։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [name, setName] = useState("");
+  const [sent, setSent] = useState(false);
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setSent(true);
+  };
+  return (
+    <form onSubmit={handleSubmit}>
+      <input value={name} onChange={(e) => setName(e.target.value)} />
+      <button>Ուղարկել</button>
+      {sent && <p>Շնորհակալություն, {name}!</p>}
+    </form>
+  );
+}
+end
+test:
+await type("input", "Աննա");
+await submit("form");
+eq(text("p"), "Շնորհակալություն, Աննա!");
+end
+@ Օբյեկտ state ֆորմայի համար
+Մեկ state՝ `{ name: "", age: "" }` երկու input-ով (`{ ...form, [e.target.name]: e.target.value }`)։ Տակը՝ «Աննա, 11 տարեկան»։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [form, setForm] = useState({ name: "", age: "" });
+  const change = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+  return (
+    <div>
+      <input name="name" placeholder="Անուն" value={form.name} onChange={change} />
+      <input name="age" placeholder="Տարիք" value={form.age} onChange={change} />
+      <p>{form.name}, {form.age} տարեկան</p>
+    </div>
+  );
+}
+end
+test:
+await type($$("input")[0], "Աննա");
+await type($$("input")[1], "11");
+eq(text("p"), "Աննա, 11 տարեկան");
+end
+@ Ապրանքի գինը
+`product` state `{ name: "Գնդակ", price: 3000 }`։ Input-ով փոխիր գինը, անունը թող մնա։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [product, setProduct] = useState({ name: "Գնդակ", price: 3000 });
+  return (
+    <div>
+      <h3>{product.name} — {product.price} դրամ</h3>
+      <input type="number" value={product.price} onChange={(e) => setProduct({ ...product, price: Number(e.target.value) })} />
+    </div>
+  );
+}
+end
+test:
+await type("input", "2500");
+eq(text("h3"), "Գնդակ — 2500 դրամ");
+end
+@ Uncontrolled input
+Առանց state-ի input (`defaultValue="Երևան"`, `name="city"`)։ Ֆորմա ուղարկելիս կարդա արժեքը `e.target.city.value`-ով և ցույց տուր alert-ով։
+sol:
+export default function App() {
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    alert("Քաղաք՝ " + e.target.city.value);
+  };
+  return (
+    <form onSubmit={handleSubmit}>
+      <input name="city" defaultValue="Երևան" />
+      <button>Պահել</button>
+    </form>
+  );
+}
+end
+test:
+$("input").value = "Գյումրի";
+await submit("form");
+eq(alerts[0], "Քաղաք՝ Գյումրի");
+end
+@ Controlled թե uncontrolled [kind:Հարց]
+Ո՞րն է տարբերությունը `value={text}` + `onChange` և `defaultValue` input-ների միջև։ Ե՞րբ է պետք controlled input։
+@ Լրացրու input-ը [kind:Լրացրու բացերը]
+Լրացրու, որ գրելիս տակը երևա «Բարև, ...»։
+code:
+import { useState } from "react";
+
+export default function App() {
+  const [name, setName] = useState(___);
+  return (
+    <div>
+      <input value={___} onChange={(e) => setName(e.___.___)} />
+      <p>Բարև, {name}</p>
+    </div>
+  );
+}
+end
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [name, setName] = useState("");
+  return (
+    <div>
+      <input value={name} onChange={(e) => setName(e.target.value)} />
+      <p>Բարև, {name}</p>
+    </div>
+  );
+}
+end
+test:
+await type("input", "Գոռ");
+eq(text("p"), "Բարև, Գոռ");
+end
+# medium
+@ Անելիքների ցուցակ
+`input` և «Ավելացնել»։ Գործը ավելանում է ցուցակին, input-ը մաքրվում է։ Դատարկ գործ չի ավելանում։ Ամեն գործի կողքին ❌։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [text, setText] = useState("");
+  const [todos, setTodos] = useState([]);
+  const add = () => {
+    if (text === "") return;
+    setTodos([...todos, { id: Date.now(), text }]);
+    setText("");
+  };
+  return (
+    <div>
+      <input value={text} onChange={(e) => setText(e.target.value)} />
+      <button onClick={add}>Ավելացնել</button>
+      <ul>
+        {todos.map((t) => (
+          <li key={t.id}>
+            {t.text} <button onClick={() => setTodos(todos.filter((x) => x.id !== t.id))}>❌</button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+end
+test:
+await click("button");
+eq($$("li").length, 0);
+await type("input", "Դասեր");
+await click("button");
+eq($$("li").length, 1);
+eq(val("input"), "");
+await click("li button");
+eq($$("li").length, 0);
+end
+@ Որոնում ցուցակում
+Մրգերի ցուցակ և որոնման input։ Ցույց տուր միայն այն մրգերը, որոնք պարունակում են գրածը (`includes`)։
+sol:
+import { useState } from "react";
+
+const fruits = ["խնձոր", "տանձ", "խաղող", "ծիրան", "նուռ", "խուրմա"];
+
+export default function App() {
+  const [q, setQ] = useState("");
+  const shown = fruits.filter((f) => f.includes(q));
+  return (
+    <div>
+      <input placeholder="🔍 Որոնել" value={q} onChange={(e) => setQ(e.target.value)} />
+      <ul>
+        {shown.map((f) => (
+          <li key={f}>{f}</li>
+        ))}
+      </ul>
+      {shown.length === 0 && <p>Ոչինչ չգտնվեց 😕</p>}
+    </div>
+  );
+}
+end
+test:
+await type("input", "խ");
+eq($$("li").length, 3);
+await type("input", "կիվի");
+eq(text("p"), "Ոչինչ չգտնվեց 😕");
+end
+@ Գրանցման ստուգում
+Ֆորմա՝ անուն, էլ. փոստ, գաղտնաբառ։ Ուղարկելիս ստուգիր՝ անունը դատարկ չէ, փոստը ունի «@», գաղտնաբառը ≥ 6։ Սխալները ցույց տուր կարմիր, իսկ եթե ամեն ինչ լավ է՝ «Գրանցված է 🎉»։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [form, setForm] = useState({ name: "", email: "", pass: "" });
+  const [errors, setErrors] = useState([]);
+  const [ok, setOk] = useState(false);
+  const change = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+  const submit = (e) => {
+    e.preventDefault();
+    const list = [];
+    if (form.name === "") list.push("Գրիր անունը");
+    if (!form.email.includes("@")) list.push("Փոստը սխալ է");
+    if (form.pass.length < 6) list.push("Գաղտնաբառը կարճ է");
+    setErrors(list);
+    setOk(list.length === 0);
+  };
+  return (
+    <form onSubmit={submit} style={{ display: "flex", flexDirection: "column", gap: "6px", width: "260px" }}>
+      <input name="name" placeholder="Անուն" value={form.name} onChange={change} />
+      <input name="email" placeholder="Էլ. փոստ" value={form.email} onChange={change} />
+      <input name="pass" type="password" placeholder="Գաղտնաբառ" value={form.pass} onChange={change} />
+      <button>Գրանցվել</button>
+      {errors.map((er) => (
+        <p key={er} className="err" style={{ color: "red", margin: 0 }}>{er}</p>
+      ))}
+      {ok && <h3>Գրանցված է 🎉</h3>}
+    </form>
+  );
+}
+end
+test:
+await type($$("input")[1], "ani.mail.am");
+await submit("form");
+eq($$(".err").length, 3);
+await type($$("input")[0], "Անի");
+await type($$("input")[1], "ani@mail.am");
+await type($$("input")[2], "123456");
+await submit("form");
+eq($$(".err").length, 0);
+eq(text("h3"), "Գրանցված է 🎉");
+end
+@ Հաշվիչ մեքենա
+Երկու թվի input և `select` (+ − × ÷)։ Արդյունքը երևում է անմիջապես։ 0-ի բաժանելիս՝ «Չի կարելի 🙅»։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [a, setA] = useState(0);
+  const [b, setB] = useState(0);
+  const [op, setOp] = useState("+");
+  let result = a + b;
+  if (op === "-") result = a - b;
+  if (op === "×") result = a * b;
+  if (op === "÷") result = b === 0 ? "Չի կարելի 🙅" : a / b;
+  return (
+    <div>
+      <input type="number" value={a} onChange={(e) => setA(Number(e.target.value))} />
+      <select value={op} onChange={(e) => setOp(e.target.value)}>
+        <option>+</option>
+        <option>-</option>
+        <option>×</option>
+        <option>÷</option>
+      </select>
+      <input type="number" value={b} onChange={(e) => setB(Number(e.target.value))} />
+      <h2>= {result}</h2>
+    </div>
+  );
+}
+end
+test:
+await type($$("input")[0], "12");
+await type($$("input")[1], "4");
+await type("select", "×");
+eq(text("h2"), "= 48");
+await type("select", "÷");
+eq(text("h2"), "= 3");
+await type($$("input")[1], "0");
+eq(text("h2"), "= Չի կարելի 🙅");
+end
+@ Մեկնաբանություններ
+Անուն և մեկնաբանություն (textarea) դաշտերով ֆորմա։ Ուղարկելիս մեկնաբանությունը ավելանում է ցուցակին («Աննա: Լավ էր»), դաշտերը մաքրվում են։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [form, setForm] = useState({ name: "", text: "" });
+  const [comments, setComments] = useState([]);
+  const submit = (e) => {
+    e.preventDefault();
+    if (form.name === "" || form.text === "") return;
+    setComments([...comments, { id: comments.length + 1, ...form }]);
+    setForm({ name: "", text: "" });
+  };
+  return (
+    <div>
+      <form onSubmit={submit}>
+        <input placeholder="Անուն" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+        <textarea placeholder="Մեկնաբանություն" value={form.text} onChange={(e) => setForm({ ...form, text: e.target.value })} />
+        <button>Ուղարկել</button>
+      </form>
+      {comments.map((c) => (
+        <p key={c.id}>
+          <b>{c.name}:</b> {c.text}
+        </p>
+      ))}
+    </div>
+  );
+}
+end
+test:
+await type("input", "Աննա");
+await type("textarea", "Լավ էր");
+await submit("form");
+eq(text("p"), "Աննա: Լավ էր");
+eq(val("input"), "");
+end
+@ Գույն ընտրող [kind:Ավելացրու ֆունկցիա]
+Այս քառակուսուն ավելացրու 3 սլայդեր (R, G, B 0-ից 255), որոնք փոխում են նրա գույնը, և տակը ցույց տուր `rgb(…)` տեքստը։
+code:
+export default function App() {
+  return <div style={{ width: "150px", height: "150px", background: "rgb(0, 0, 0)" }}></div>;
+}
+end
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [c, setC] = useState({ r: 0, g: 0, b: 0 });
+  const change = (e) => setC({ ...c, [e.target.name]: Number(e.target.value) });
+  const color = `rgb(${c.r}, ${c.g}, ${c.b})`;
+  return (
+    <div>
+      <div className="box" style={{ width: "150px", height: "150px", background: color }}></div>
+      <input type="range" name="r" min="0" max="255" value={c.r} onChange={change} />
+      <input type="range" name="g" min="0" max="255" value={c.g} onChange={change} />
+      <input type="range" name="b" min="0" max="255" value={c.b} onChange={change} />
+      <p>{color}</p>
+    </div>
+  );
+}
+end
+test:
+await type($$("input")[0], "255");
+await type($$("input")[2], "100");
+eq(text("p"), "rgb(255, 0, 100)");
+eq($(".box").style.backgroundColor, "rgb(255, 0, 100)");
+end
+# extra
+@ Չեմ կարողանում գրել [kind:Գտիր սխալը]
+Input-ում ոչինչ չի գրվում, իսկ ֆորման թարմացնում է էջը։ Գտիր 3 սխալը։
+code:
+import { useState } from "react";
+
+export default function App() {
+  const [name, setName] = useState("");
+  const submit = () => alert(name);
+  return (
+    <form onSubmit={submit}>
+      <input value={name} onChange={(e) => setName(e.value)} />
+      <button onclick={submit}>OK</button>
+    </form>
+  );
+}
+end
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [name, setName] = useState("");
+  const submit = (e) => {
+    e.preventDefault();
+    alert(name);
+  };
+  return (
+    <form onSubmit={submit}>
+      <input value={name} onChange={(e) => setName(e.target.value)} />
+      <button>OK</button>
+    </form>
+  );
+}
+end
+test:
+await type("input", "Արա");
+await submit("form");
+eq(alerts.join(","), "Արա");
+end
+@ Ի՞նչ կլինի գրելիս [kind:Գուշակիր արդյունքը]
+Գրում ենք «abc»։ Ի՞նչ կերևա input-ում և պարբերությունում։
+code:
+import { useState } from "react";
+
+export default function App() {
+  const [text, setText] = useState("");
+  return (
+    <div>
+      <input value={text} onChange={(e) => setText(e.target.value.length > 2 ? text : e.target.value)} />
+      <p>{text.length}</p>
+    </div>
+  );
+}
+end
+test:
+await type("input", "a");
+await type("input", "ab");
+await type("input", "abc");
+eq(val("input"), "ab");
+eq(text("p"), "2");
+end
+@ Գուշակիր թիվը [kind:Մինի խաղ]
+Համակարգիչը ընտրում է թիվ 1-100։ Input-ով գուշակիր․ պատասխան՝ «Մեծ է ⬆️», «Փոքր է ⬇️» կամ «Գտար 🎉 5 փորձով»։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [secret] = useState(Math.floor(Math.random() * 100) + 1);
+  const [guess, setGuess] = useState("");
+  const [tries, setTries] = useState(0);
+  const [msg, setMsg] = useState("Գուշակիր թիվը 1-100");
+  const check = (e) => {
+    e.preventDefault();
+    const g = Number(guess);
+    setTries(tries + 1);
+    if (g < secret) setMsg("Մեծ է ⬆️");
+    else if (g > secret) setMsg("Փոքր է ⬇️");
+    else setMsg(`Գտար 🎉 ${tries + 1} փորձով`);
+    setGuess("");
+  };
+  return (
+    <form onSubmit={check}>
+      <h2>{msg}</h2>
+      <input type="number" value={guess} onChange={(e) => setGuess(e.target.value)} />
+      <button>Ստուգել</button>
+    </form>
+  );
+}
+end
+test:
+await type("input", "0");
+await submit("form");
+eq(text("h2"), "Մեծ է ⬆️");
+await type("input", "101");
+await submit("form");
+eq(text("h2"), "Փոքր է ⬇️");
+end
+@ Արագ գրող [kind:Արագության մրցույթ] [min:10]
+Ո՞վ ամենաարագը կստեղծի «Իմ պրոֆիլը» ձևաթուղթ՝ անուն, տարիք, սիրելի գույն (select), հոբբիներ (checkbox-ներ)։ Աջ կողմում «կենդանի» քարտը փոխվում է գրելու ընթացքում։
+sol:
+import { useState } from "react";
+
+const hobbyList = ["⚽", "🎨", "🎮", "📚"];
+
+export default function App() {
+  const [p, setP] = useState({ name: "", age: "", color: "skyblue", hobbies: [] });
+  const toggle = (h) => setP({ ...p, hobbies: p.hobbies.includes(h) ? p.hobbies.filter((x) => x !== h) : [...p.hobbies, h] });
+  return (
+    <div style={{ display: "flex", gap: "20px" }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+        <input placeholder="Անուն" value={p.name} onChange={(e) => setP({ ...p, name: e.target.value })} />
+        <input placeholder="Տարիք" value={p.age} onChange={(e) => setP({ ...p, age: e.target.value })} />
+        <select value={p.color} onChange={(e) => setP({ ...p, color: e.target.value })}>
+          <option>skyblue</option>
+          <option>pink</option>
+          <option>lightgreen</option>
+        </select>
+        <div>
+          {hobbyList.map((h) => (
+            <label key={h}>
+              <input type="checkbox" checked={p.hobbies.includes(h)} onChange={() => toggle(h)} /> {h}
+            </label>
+          ))}
+        </div>
+      </div>
+      <div className="card" style={{ background: p.color, padding: "16px", borderRadius: "16px", width: "180px" }}>
+        <h2>{p.name || "Անուն"}</h2>
+        <p>{p.age} տարեկան</p>
+        <p>{p.hobbies.join(" ")}</p>
+      </div>
+    </div>
+  );
+}
+end
+test:
+await type($$("input")[0], "Լիլիթ");
+await click($$("input[type=checkbox]")[2]);
+await type("select", "pink");
+eq(text(".card h2"), "Լիլիթ");
+eq($(".card").style.backgroundColor, "pink");
+ok(text(".card").includes("🎮"), "հոբբին չերևաց");
+end
+@ Իմ մինի-խանութը [kind:Ազատ թեմա]
+Ստեղծիր պատվերի ձև քո հորինած սրճարանի համար՝ ընտրություն (select), քանակ (number), հավելումներ (checkbox), մեկնաբանություն (textarea) և ամփոփում գնով։

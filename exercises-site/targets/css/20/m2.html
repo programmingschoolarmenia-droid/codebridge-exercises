@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<title>Քո գույներով</title>
+<style>
+.head { padding: 14px 28px; color: white; background-color: #1b1f25; font-family: Arial, sans-serif; display: flex; justify-content: space-between; align-items: center; }
+.logo { font-size: 24px; font-weight: bold; color: #ff9933; }
+.hero { padding: 50px 20px; color: white; background-color: #26305c; font-family: Arial, sans-serif; text-align: center; animation: come 1s; }
+.cards { padding: 20px; background-color: #1b1f25; display: flex; flex-wrap: wrap; justify-content: center; }
+.card { width: 240px; margin: 10px; padding: 16px; color: white; background-color: #26305c; border-radius: 14px; box-sizing: border-box; font-family: Arial, sans-serif; text-align: center; transition: transform 0.3s; }
+.card:hover { transform: scale(1.06); }
+.pic { width: 110px; border-radius: 12px; }
+@keyframes come {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+</style>
+</head>
+<body>
+<div class="head"><div class="logo">Տիեզերական ակումբ</div><div>Մուտք</div></div>
+<div class="hero"><h1>Գնանք աստղերի մոտ</h1></div>
+<div class="cards">
+  <div class="card"><img class="pic" src="../../../assets/planet.svg" alt="Մոլորակ"><h3>Մոլորակներ</h3></div>
+  <div class="card"><img class="pic" src="../../../assets/rocket.svg" alt="Հրթիռ"><h3>Հրթիռներ</h3></div>
+  <div class="card"><img class="pic" src="../../../assets/moon.svg" alt="Լուսին"><h3>Լուսին</h3></div>
+</div>
+</body>
+</html>

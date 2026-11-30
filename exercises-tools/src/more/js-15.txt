@@ -1,0 +1,514 @@
+# easy
+@ Լռելյայն էմոջի
+`react(emoji = "👍")` տպում է էմոջին։ Կանչիր առանց և «❤️»-ով։
+> => 👍 | ❤️
+sol:
+function react(emoji = "👍") {
+  console.log(emoji);
+}
+react();
+react("❤️");
+end
+@ Լռելյայն քաղաք
+`welcome(city = "Երևան")` վերադարձնում է «Բարի գալուստ Երևան»։ Տպիր երկու կանչ։
+> => Բարի գալուստ Երևան | Բարի գալուստ Գյումրի
+sol:
+function welcome(city = "Երևան") {
+  return `Բարի գալուստ ${city}`;
+}
+console.log(welcome());
+console.log(welcome("Գյումրի"));
+end
+@ Լռելյայն քայլ
+`count(to, step = 1)` տպում է 0-ից մինչև `to`՝ `step`-ով։ Կանչիր `count(3)` և `count(6, 3)`։
+> => 0 | 1 | 2 | 3 | 0 | 3 | 6
+sol:
+function count(to, step = 1) {
+  for (let i = 0; i <= to; i += step) {
+    console.log(i);
+  }
+}
+count(3);
+count(6, 3);
+end
+@ Գինը առաքումով
+`total(price, delivery = 500)`։ Տպիր `total(2000)` և `total(2000, 0)`։
+> => 2500 | 2000
+sol:
+function total(price, delivery = 500) {
+  return price + delivery;
+}
+console.log(total(2000));
+console.log(total(2000, 0));
+end
+@ Գլոբալ միավոր
+`let score = 0` ֆունկցիայից դուրս։ `addPoint()` ավելացնում է 1։ Կանչիր 3 անգամ և տպիր `score`։
+> => 3
+sol:
+let score = 0;
+function addPoint() {
+  score++;
+}
+addPoint();
+addPoint();
+addPoint();
+console.log(score);
+end
+@ Տեղական փոփոխականը չի երևում դրսից
+`function test() { let secret = "🔒"; console.log(secret); }`։ Կանչիր և դրսից տպիր `typeof secret`։
+> => 🔒 | undefined
+sol:
+function test() {
+  let secret = "🔒";
+  console.log(secret);
+}
+test();
+console.log(typeof secret);
+end
+@ Նույն անուն ներսում
+`let x = "դուրս"`։ Ֆունկցիայի ներսում `let x = "ներս"` և տպիր։ Հետո դրսից տպիր x-ը։
+> => ներս | դուրս
+sol:
+let x = "դուրս";
+function show() {
+  let x = "ներս";
+  console.log(x);
+}
+show();
+console.log(x);
+end
+@ Բլոկի let
+`if (true) { let msg = "Բարև"; }` և հետո տպիր `typeof msg`։
+> => undefined
+sol:
+if (true) {
+  let msg = "Բարև";
+}
+console.log(typeof msg);
+end
+@ Կյանքեր և բուժում
+`let hp = 50`։ `hit(d = 10)` հանում է, `heal(h = 20)` ավելացնում։ Կանչիր `hit()`, `hit(25)`, `heal()` և տպիր hp։
+> => 35
+sol:
+let hp = 50;
+function hit(d = 10) {
+  hp -= d;
+}
+function heal(h = 20) {
+  hp += h;
+}
+hit();
+hit(25);
+heal();
+console.log(hp);
+end
+@ Կանչերի հաշվիչ
+`let calls = 0`։ `hello()` տպում է «Բարև» և ավելացնում `calls`-ը։ 3 կանչից հետո տպիր «Կանչվել է 3 անգամ»։
+> => Բարև | Բարև | Բարև | Կանչվել է 3 անգամ
+sol:
+let calls = 0;
+function hello() {
+  console.log("Բարև");
+  calls++;
+}
+hello();
+hello();
+hello();
+console.log(`Կանչվել է ${calls} անգամ`);
+end
+@ Պարամետրի փոփոխությունը չի ազդում
+`let n = 5`։ `function change(n) { n = 100; }`։ Կանչիր `change(n)` և տպիր n։
+> => 5
+sol:
+let n = 5;
+function change(n) {
+  n = 100;
+}
+change(n);
+console.log(n);
+end
+@ Զանգվածը փոխվում է
+`const bag = []`։ `add(item)` ֆունկցիան `push` է անում գլոբալ զանգվածին։ Ավելացրու 2 իր և տպիր։
+> => ["🔑", "🪙"]
+sol:
+const bag = [];
+function add(item) {
+  bag.push(item);
+}
+add("🔑");
+add("🪙");
+console.log(bag);
+end
+@ Լռելյայն տարիք և prompt
+`greet(name = "հյուր")`։ Հարցրու անուն։ Եթե դատարկ է, կանչիր `greet()`, այլապես `greet(name)`։
+> Աննա => Բարև, Աննա
+> (դատարկ) => Բարև, հյուր
+sol:
+function greet(name = "հյուր") {
+  console.log(`Բարև, ${name}`);
+}
+const n = prompt("Անուն");
+if (n === "") {
+  greet();
+} else {
+  greet(n);
+}
+end
+@ Լռելյայն տառաչափ
+`title(text, size = 1)` վերադարձնում է `<h1>`-ից `<h6>` տեքստ։ Էջում գրիր `title("Բարև")` և `title("Փոքր", 4)`։
+> => <h1>Բարև</h1> | <h4>Փոքր</h4>
+sol:
+function title(text, size = 1) {
+  return `<h${size}>${text}</h${size}>`;
+}
+document.write(title("Բարև") + "<br>");
+document.write(title("Փոքր", 4));
+end
+@ Ցիկլի i-ն դրսում
+`for (let i = 0; i < 3; i++) {}` ցիկլից հետո տպիր `typeof i`։ Հետո `let j = 0; for (j = 0; j < 3; j++) {}` և տպիր j։
+> => undefined | 3
+sol:
+for (let i = 0; i < 3; i++) {
+}
+console.log(typeof i);
+let j = 0;
+for (j = 0; j < 3; j++) {
+}
+console.log(j);
+end
+@ Երկու գլոբալ հաշվիչ
+`let red = 0, blue = 0`։ `vote(team)` ֆունկցիան ավելացնում է ճիշտ հաշվիչը։ 5 քվե՝ red, blue, red, red, blue։ Տպիր «🔴 3 : 🔵 2»։
+> => 🔴 3 : 🔵 2
+sol:
+let red = 0;
+let blue = 0;
+function vote(team) {
+  if (team === "red") {
+    red++;
+  } else {
+    blue++;
+  }
+}
+vote("red");
+vote("blue");
+vote("red");
+vote("red");
+vote("blue");
+console.log(`🔴 ${red} : 🔵 ${blue}`);
+end
+@ Լռելյայն զեղչ տոկոսով
+`discount(price, percent = 10)`։ Տպիր `discount(5000)` և `discount(5000, 50)`։
+> => 4500 | 2500
+sol:
+function discount(price, percent = 10) {
+  return price - price * percent / 100;
+}
+console.log(discount(5000));
+console.log(discount(5000, 50));
+end
+@ Լրացրու լռելյայնը [kind:Լրացրու բացերը]
+Լրացրու, որ `stars()`-ը տպի «⭐⭐⭐», իսկ `stars(1)`-ը՝ «⭐»։
+code:
+function stars(n ___ ___) {
+  let s = "";
+  for (let i = 0; i < n; i++) {
+    s += "⭐";
+  }
+  console.log(s);
+}
+stars();
+stars(1);
+end
+> => ⭐⭐⭐ | ⭐
+sol:
+function stars(n = 3) {
+  let s = "";
+  for (let i = 0; i < n; i++) {
+    s += "⭐";
+  }
+  console.log(s);
+}
+stars();
+stars(1);
+end
+@ Լրացրու scope-ը [kind:Լրացրու բացերը]
+Լրացրու, որ ֆունկցիան փոխի գլոբալ `coins`-ը և տպվի 15։
+code:
+___ coins = 10;
+function bonus() {
+  coins ___ 5;
+}
+___();
+console.log(coins);
+end
+> => 15
+sol:
+let coins = 10;
+function bonus() {
+  coins += 5;
+}
+bonus();
+console.log(coins);
+end
+# medium
+@ Խաղի խանութ
+`let gold = 100`։ `buy(price, item = "նետ")` գնում է, եթե գումարը հերիքում է՝ տպելով «Գնեցիր նետ», այլապես «Չի հերիքում»։ Գնիր 60-ով, հետո 50-ով «վահան», հետո 30-ով։
+> => Գնեցիր նետ | Չի հերիքում | Գնեցիր նետ | 10
+sol:
+let gold = 100;
+function buy(price, item = "նետ") {
+  if (gold >= price) {
+    gold -= price;
+    console.log(`Գնեցիր ${item}`);
+  } else {
+    console.log("Չի հերիքում");
+  }
+}
+buy(60);
+buy(50, "վահան");
+buy(30);
+console.log(gold);
+end
+@ Մակարդակի համակարգ
+`let xp = 0`, `let level = 1`։ `gain(amount = 40)` ավելացնում է xp, և ամեն 100 xp-ի դեպքում level++ (xp-ից հանիր 100)։ 4 անգամ `gain()` և մեկ `gain(90)`։ Տպիր level և xp։
+> => 3 | 50
+sol:
+let xp = 0;
+let level = 1;
+function gain(amount = 40) {
+  xp += amount;
+  while (xp >= 100) {
+    xp -= 100;
+    level++;
+  }
+}
+gain();
+gain();
+gain();
+gain();
+gain(90);
+console.log(level);
+console.log(xp);
+end
+@ Բանկոմատ ֆունկցիաներով
+`let balance = 5000`։ `deposit(x)`, `withdraw(x)` (եթե բավարար է), `show()`։ Կատարիր՝ withdraw 2000, deposit 1500, withdraw 6000, show։
+> => Չի հերիքում | Հաշիվ՝ 4500
+sol:
+let balance = 5000;
+function deposit(x) {
+  balance += x;
+}
+function withdraw(x) {
+  if (x > balance) {
+    console.log("Չի հերիքում");
+    return;
+  }
+  balance -= x;
+}
+function show() {
+  console.log(`Հաշիվ՝ ${balance}`);
+}
+withdraw(2000);
+deposit(1500);
+withdraw(6000);
+show();
+end
+@ Ֆորմատավորված ցուցակ
+`list(items, bullet = "•")` տպում է ամեն տարրը bullet-ով։ Կանչիր `list(["Ա", "Բ"])` և `list(["Գ"], "✅")`։
+> => • Ա | • Բ | ✅ Գ
+sol:
+function list(items, bullet = "•") {
+  items.forEach(function (it) {
+    console.log(`${bullet} ${it}`);
+  });
+}
+list(["Ա", "Բ"]);
+list(["Գ"], "✅");
+end
+@ Հերթ գլոբալ զանգվածով
+`const queue = []`։ `join(name)` ավելացնում է, `next()` տպում է առաջինը և հեռացնում (նոր զանգված կառուցելով)։ join Աննա, join Գոռ, next, join Մարի, next։
+> => Աննա | Գոռ
+sol:
+let queue = [];
+function join(name) {
+  queue.push(name);
+}
+function next() {
+  console.log(queue[0]);
+  const rest = [];
+  for (let i = 1; i < queue.length; i++) {
+    rest.push(queue[i]);
+  }
+  queue = rest;
+}
+join("Աննա");
+join("Գոռ");
+next();
+join("Մարի");
+next();
+end
+@ Մակերեսներ մի ֆունկցիայով
+`area(shape, a, b = a)`՝ «քառակուսի» (a*a), «ուղղանկյուն» (a*b), «եռանկյուն» (a*b/2)։ Տպիր 3 կանչ։
+> => 16 | 15 | 12
+sol:
+function area(shape, a, b = a) {
+  if (shape === "քառակուսի") {
+    return a * a;
+  }
+  if (shape === "ուղղանկյուն") {
+    return a * b;
+  }
+  return a * b / 2;
+}
+console.log(area("քառակուսի", 4));
+console.log(area("ուղղանկյուն", 3, 5));
+console.log(area("եռանկյուն", 4, 6));
+end
+@ Միավորների պատմություն
+`const history = []`։ `record(points = 1)` ավելացնում է history-ին։ `totalPoints()` վերադարձնում է գումարը։ Կանչիր record(), record(5), record(), և տպիր history և գումարը։
+> => [1, 5, 1] | 7
+sol:
+const history = [];
+function record(points = 1) {
+  history.push(points);
+}
+function totalPoints() {
+  let s = 0;
+  history.forEach(function (p) {
+    s += p;
+  });
+  return s;
+}
+record();
+record(5);
+record();
+console.log(history);
+console.log(totalPoints());
+end
+@ Լուսացույցի վիճակ
+`let state = 0` և `const lights = ["🔴", "🟡", "🟢"]`։ `next()` անցնում է հաջորդին (վերջից հետո՝ առաջին) և վերադարձնում էմոջին։ 5 անգամ տպիր `next()`։
+> => 🟡 | 🟢 | 🔴 | 🟡 | 🟢
+sol:
+let state = 0;
+const lights = ["🔴", "🟡", "🟢"];
+function next() {
+  state = (state + 1) % lights.length;
+  return lights[state];
+}
+for (let i = 0; i < 5; i++) {
+  console.log(next());
+}
+end
+@ Ձայնի կառավարում
+`let volume = 5` (0-10)։ `up(step = 1)` և `down(step = 1)` չպետք է դուրս գան 0-10-ից։ up(3), up(5), down(), down(20)։ Տպիր volume ամեն քայլից հետո։
+> => 8 | 10 | 9 | 0
+sol:
+let volume = 5;
+function up(step = 1) {
+  volume = Math.min(10, volume + step);
+  console.log(volume);
+}
+function down(step = 1) {
+  volume = Math.max(0, volume - step);
+  console.log(volume);
+}
+up(3);
+up(5);
+down();
+down(20);
+end
+@ Գաղտնի բառի փորձեր
+`let attempts = 0`։ `check(word, secret = "կոդ")` ավելացնում է attempts և վերադարձնում true/false։ Հարցրու բառեր մինչև ճիշտը և տպիր փորձերի քանակը։
+> ծով | կոդ => 2
+sol:
+let attempts = 0;
+function check(word, secret = "կոդ") {
+  attempts++;
+  return word === secret;
+}
+while (!check(prompt("Բառ"))) {
+}
+console.log(attempts);
+end
+# extra
+@ Ո՞ր x-ն է [kind:Գուշակիր արդյունքը]
+Գրիր, ինչ կտպի։
+code:
+let x = 1;
+function a() {
+  x = x + 1;
+}
+function b() {
+  let x = 10;
+  x++;
+  return x;
+}
+a();
+console.log(b());
+console.log(x);
+a();
+console.log(x);
+end
+@ Չփոխվող գլոբալ [kind:Գտիր սխալը]
+`score`-ը պետք է դառնա 30, բայց մնում է 0։ Գտիր 3 սխալը։
+code:
+let score = 0;
+function add(points = 10) {
+  let score = score + points;
+}
+add;
+add(10)
+add(10);
+console.log(score);
+end
+sol:
+let score = 0;
+function add(points = 10) {
+  score = score + points;
+}
+add();
+add(10);
+add(10);
+console.log(score);
+end
+> => 30
+@ Ճամփորդի պայուսակ [kind:Մինի խաղ]
+Գլոբալ `bag` զանգված և `weight`։ `pick(item, kg = 1)` վերցնում է իրը, եթե ընդհանուր քաշը չի անցնում 10-ը։ Ընկերդ թող հրամաններ տա, իսկ դու կանչիր ֆունկցիաները։
+> => Վերցրիր 🍎 | Վերցրիր 🪨 | Ծանր է 🏋️ | ["🍎", "🪨"] | 9
+sol:
+const bag = [];
+let weight = 0;
+function pick(item, kg = 1) {
+  if (weight + kg > 10) {
+    console.log("Ծանր է 🏋️");
+    return;
+  }
+  bag.push(item);
+  weight += kg;
+  console.log(`Վերցրիր ${item}`);
+}
+pick("🍎");
+pick("🪨", 8);
+pick("📚", 3);
+console.log(bag);
+console.log(weight);
+end
+@ Scope մրցույթ [kind:Արագության մրցույթ] [min:5]
+Ո՞վ ամենաարագը կգրի։ `let total = 0`։ `addItem(price, qty = 1)` ավելացնում է total-ին, `reset()` զրոյացնում։ addItem(500), addItem(200, 3), reset(), addItem(1000), տպիր total։
+> => 1000
+sol:
+let total = 0;
+function addItem(price, qty = 1) {
+  total += price * qty;
+}
+function reset() {
+  total = 0;
+}
+addItem(500);
+addItem(200, 3);
+reset();
+addItem(1000);
+console.log(total);
+end
+@ Իմ խաղի վիճակը [kind:Ազատ թեմա]
+Ստեղծիր խաղի «վիճակ» գլոբալ փոփոխականներով (կյանքեր, ոսկի, մակարդակ) և 5 ֆունկցիա լռելյայն պարամետրերով, որոնք փոխում են այն։

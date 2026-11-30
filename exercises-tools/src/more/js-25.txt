@@ -1,0 +1,413 @@
+# easy
+@ undefined ֆունկցիայից
+`function nothing() {}`։ Տպիր `nothing()`-ի արդյունքը։
+> => undefined
+sol:
+function nothing() {}
+console.log(nothing());
+end
+@ null-ով դատարկիր
+`let winner = "Աննա"`։ Խաղը վերսկսվեց՝ `winner = null`։ Տպիր `winner === null`։
+> => true
+sol:
+let winner = "Աննա";
+winner = null;
+console.log(winner === null);
+end
+@ ?. խորը օբյեկտում
+`user = { name: "Գոռ", pet: { name: "Բոբիկ" } }`։ Տպիր `user.pet?.name` և `user.car?.color`։
+> => Բոբիկ | undefined
+sol:
+const user = { name: "Գոռ", pet: { name: "Բոբիկ" } };
+console.log(user.pet?.name);
+console.log(user.car?.color);
+end
+@ Լռելյայն ?.-ով
+`settings = {}`։ Եթե `settings.theme?.color`-ը `undefined` է, տպիր «սպիտակ», այլապես գույնը։
+> => սպիտակ
+sol:
+const settings = {};
+const c = settings.theme?.color;
+console.log(c === undefined ? "սպիտակ" : c);
+end
+@ Շան մեթոդը
+`dog = { name: "Ռեքս", bark: function () { return this.name + "-ը հաչում է" } }`։ Տպիր `dog.bark()`։
+> => Ռեքս-ը հաչում է
+sol:
+const dog = {
+  name: "Ռեքս",
+  bark: function () {
+    return this.name + "-ը հաչում է";
+  },
+};
+console.log(dog.bark());
+end
+@ this հաշվիչ
+`counter = { n: 0, inc: function () { this.n++; } }`։ 3 անգամ `inc()` և տպիր `counter.n`։
+> => 3
+sol:
+const counter = {
+  n: 0,
+  inc: function () {
+    this.n++;
+  },
+};
+counter.inc();
+counter.inc();
+counter.inc();
+console.log(counter.n);
+end
+@ Զամբյուղի մեթոդ
+`cart = { items: [300, 500], total: function () {...} }` վերադարձնում է `this.items`-ի գումարը։
+> => 800
+sol:
+const cart = {
+  items: [300, 500],
+  total: function () {
+    let s = 0;
+    this.items.forEach((x) => (s += x));
+    return s;
+  },
+};
+console.log(cart.total());
+end
+@ Ամսաթվի տարին
+`const d = new Date(2026, 11, 25)`։ Տպիր տարին, ամիսը (+1) և օրը։
+> => 2026 | 12 | 25
+sol:
+const d = new Date(2026, 11, 25);
+console.log(d.getFullYear());
+console.log(d.getMonth() + 1);
+console.log(d.getDate());
+end
+@ Շաբաթվա օրը բառով
+`days = ["կիրակի", "երկուշաբթի", ...]`։ `new Date(2026, 0, 1).getDay()`-ով տպիր 2026-ի հունվարի 1-ի օրը։
+> => հինգշաբթի
+sol:
+const days = ["կիրակի", "երկուշաբթի", "երեքշաբթի", "չորեքշաբթի", "հինգշաբթի", "ուրբաթ", "շաբաթ"];
+console.log(days[new Date(2026, 0, 1).getDay()]);
+end
+@ Քանի՞ տարեկան կլինես
+Հարցրու ծննդյան տարին և տպիր, քանի տարեկան կլինես 2030-ին (`new Date(2030, 0, 1).getFullYear()`)։
+> 2015 => 15
+sol:
+const y = Number(prompt("Ծննդյան տարի"));
+console.log(new Date(2030, 0, 1).getFullYear() - y);
+end
+@ 2 վայրկյան հետո
+Կոճակ սեղմելուց 2 վայրկյան հետո `p`-ում «🎉 Պատրաստ է»։
+html:
+<button>Սկսել</button>
+<p></p>
+end
+sol:
+document.querySelector("button").onclick = () => {
+  setTimeout(() => {
+    document.querySelector("p").innerHTML = "🎉 Պատրաստ է";
+  }, 2000);
+};
+end
+test:
+click("button");
+tick(1000);
+eq($("p").innerHTML, "");
+tick(1000);
+eq($("p").innerHTML, "🎉 Պատրաստ է");
+end
+@ Անհետացող ծանուցում
+Էջը բացելիս `#toast`-ում «Բարի գալուստ», իսկ 3 վայրկյան հետո այն թաքնվում է։
+html:
+<div id="toast">Բարի գալուստ</div>
+end
+sol:
+setTimeout(() => {
+  document.querySelector("#toast").style.display = "none";
+}, 3000);
+end
+test:
+eq($("#toast").style.display, "");
+tick(3000);
+eq($("#toast").style.display, "none");
+end
+@ Վայրկյանների հաշվիչ
+`h1`-ում թիվը ամեն վայրկյան մեծանում է 1-ով (`setInterval`)։
+html:
+<h1>0</h1>
+end
+sol:
+let s = 0;
+setInterval(() => {
+  s++;
+  document.querySelector("h1").innerHTML = s;
+}, 1000);
+end
+test:
+tick(5000);
+eq($("h1").innerHTML, "5");
+end
+@ Թարթող աստղ
+`span` ⭐, որը ամեն կես վայրկյան թաքնվում/երևում է։
+html:
+<span>⭐</span>
+end
+sol:
+const s = document.querySelector("span");
+setInterval(() => {
+  s.style.visibility = s.style.visibility === "hidden" ? "visible" : "hidden";
+}, 500);
+end
+test:
+tick(500);
+eq($("span").style.visibility, "hidden");
+tick(500);
+eq($("span").style.visibility, "visible");
+end
+@ Հետհաշվարկ 5-ից
+`h1`-ում 5, 4 ... 1, հետո «🚀»։ Ինտերվալը կանգնեցրու դրոշակով (`if (n <= 0) return`)։
+html:
+<h1>5</h1>
+end
+sol:
+let n = 5;
+setInterval(() => {
+  if (n <= 0) return;
+  n--;
+  document.querySelector("h1").innerHTML = n === 0 ? "🚀" : n;
+}, 1000);
+end
+test:
+tick(2000);
+eq($("h1").innerHTML, "3");
+tick(5000);
+eq($("h1").innerHTML, "🚀");
+end
+@ Լրացրու setTimeout-ը [kind:Լրացրու բացերը]
+Լրացրու, որ 1 վայրկյան հետո ալերտ լինի «Բու 👻»։
+code:
+___(() => {
+  alert("Բու 👻");
+}, ___);
+end
+html:
+<p>Սպասիր...</p>
+end
+sol:
+setTimeout(() => {
+  alert("Բու 👻");
+}, 1000);
+end
+test:
+tick(1000);
+eq(alerts[0], "Բու 👻");
+end
+# medium
+@ Լուսացույց ժամանակով
+Լուսացույցը ինքը փոխվում է՝ կարմիր (3 վրկ) → կանաչ (3 վրկ) → դեղին (1 վրկ) → ... `div`-ի ֆոնով։
+html:
+<div style="width: 80px; height: 80px; border-radius: 50%; background: red"></div>
+end
+sol:
+const d = document.querySelector("div");
+const steps = [["red", 3000], ["green", 3000], ["yellow", 1000]];
+let i = 0;
+function next() {
+  i = (i + 1) % steps.length;
+  d.style.backgroundColor = steps[i][0];
+  setTimeout(next, steps[i][1]);
+}
+setTimeout(next, 3000);
+end
+test:
+tick(3000);
+eq($("div").style.backgroundColor, "green");
+tick(3000);
+eq($("div").style.backgroundColor, "yellow");
+tick(1000);
+eq($("div").style.backgroundColor, "red");
+end
+@ Թայմեր կոճակներով
+`h1` 10։ «▶» սկսում է հետհաշվարկը, «⏸» կանգնեցնում (դրոշակ `running`)։ 0-ին՝ «⏰»։
+html:
+<h1>10</h1>
+<button id="go">▶</button><button id="stop">⏸</button>
+end
+sol:
+let n = 10;
+let running = false;
+document.querySelector("#go").onclick = () => (running = true);
+document.querySelector("#stop").onclick = () => (running = false);
+setInterval(() => {
+  if (!running || n === 0) return;
+  n--;
+  document.querySelector("h1").innerHTML = n === 0 ? "⏰" : n;
+}, 1000);
+end
+test:
+tick(3000);
+eq($("h1").innerHTML, "10");
+click("#go");
+tick(4000);
+click("#stop");
+tick(3000);
+eq($("h1").innerHTML, "6");
+click("#go");
+tick(10000);
+eq($("h1").innerHTML, "⏰");
+end
+@ Գրամեքենա
+`text = "Բարև, ես ռոբոտ եմ"`։ Ամեն 100մվ `p`-ին ավելանում է մեկ տառ, մինչև ամբողջը գրվի։
+html:
+<p></p>
+end
+sol:
+const text = "Բարև, ես ռոբոտ եմ";
+let i = 0;
+setInterval(() => {
+  if (i >= text.length) return;
+  i++;
+  document.querySelector("p").innerHTML = text.slice(0, i);
+}, 100);
+end
+test:
+tick(400);
+eq($("p").innerHTML, "Բարև");
+tick(5000);
+eq($("p").innerHTML, "Բարև, ես ռոբոտ եմ");
+end
+@ Հերոսի օբյեկտ մեթոդներով
+`hero = { hp: 100, hit(d) {...}, heal() {...}, status() {...} }`։ `this`-ով `hit(30)`, `hit(30)`, `heal()` (+20, max 100), `status()` → «❤️ 60»։
+> => ❤️ 60
+sol:
+const hero = {
+  hp: 100,
+  hit: function (d) {
+    this.hp -= d;
+  },
+  heal: function () {
+    this.hp = Math.min(100, this.hp + 20);
+  },
+  status: function () {
+    return `❤️ ${this.hp}`;
+  },
+};
+hero.hit(30);
+hero.hit(30);
+hero.heal();
+console.log(hero.status());
+end
+@ Օրեր մինչև ամառ
+`today = new Date(2026, 4, 22)` (մայիսի 22)։ Քանի՞ օր է մնացել մինչև հունիսի 1 (`(b - a) / 86400000`)։
+> => 10
+sol:
+const today = new Date(2026, 4, 22);
+const summer = new Date(2026, 5, 1);
+console.log(Math.round((summer - today) / 86400000));
+end
+@ Ռեակցիայի ժամանակ
+«Սպասիր…» և 2 վայրկյան հետո կոճակը կանաչում է։ Եթե շուտ սեղմես՝ «Շուտ էր 😅», այլապես «Ապրես ⚡»։
+html:
+<button style="background: red">Սպասիր…</button>
+<p></p>
+end
+sol:
+const b = document.querySelector("button");
+let ready = false;
+setTimeout(() => {
+  ready = true;
+  b.style.backgroundColor = "green";
+  b.innerHTML = "ՍԵՂՄԻՐ";
+}, 2000);
+b.onclick = () => {
+  document.querySelector("p").innerHTML = ready ? "Ապրես ⚡" : "Շուտ էր 😅";
+};
+end
+test:
+click("button");
+eq($("p").innerHTML, "Շուտ էր 😅");
+tick(2000);
+click("button");
+eq($("p").innerHTML, "Ապրես ⚡");
+end
+# extra
+@ Ո՞ր հերթականությամբ [kind:Գուշակիր արդյունքը]
+Ի՞նչ հերթականությամբ կտպվեն տողերը։
+code:
+console.log("1");
+setTimeout(() => console.log("2"), 1000);
+setTimeout(() => console.log("3"), 0);
+console.log("4");
+end
+html:
+<p></p>
+end
+test:
+tick(1000);
+eq(logs.join(""), "1432");
+end
+@ this-ը կորավ [kind:Գտիր սխալը]
+`cat.meow()`-ը պետք է տպի «Մուրկա: մյաու»։ Գտիր 3 սխալը։
+code:
+const cat = {
+  name: "Մուրկա",
+  meow: function () {
+    console.log(name + ": մյաու");
+  }
+}
+cat.meow;
+end
+sol:
+const cat = {
+  name: "Մուրկա",
+  meow: function () {
+    console.log(this.name + ": մյաու");
+  },
+};
+cat.meow();
+end
+> => Մուրկա: մյաու
+@ 10 վայրկյանի սեղմիչ [kind:Մինի խաղ]
+«Սկսել»-ից հետո 10 վայրկյան ունես, որ որքան հնարավոր է շատ սեղմես «👆»։ Ժամանակը վերջանալիս կոճակը անջատվում է և `h2`-ում «Արդյունք՝ 12»։
+html:
+<button id="start">Սկսել</button>
+<button id="tap" disabled>👆</button>
+<h2></h2>
+end
+sol:
+let taps = 0;
+const tap = document.querySelector("#tap");
+document.querySelector("#start").onclick = () => {
+  taps = 0;
+  tap.disabled = false;
+  setTimeout(() => {
+    tap.disabled = true;
+    document.querySelector("h2").innerHTML = `Արդյունք՝ ${taps}`;
+  }, 10000);
+};
+tap.onclick = () => taps++;
+end
+test:
+click("#start");
+for (let i = 0; i < 12; i++) click("#tap");
+tick(10000);
+eq($("h2").innerHTML, "Արդյունք՝ 12");
+ok($("#tap").disabled, "կոճակը չանջատվեց");
+end
+@ Ժամացույցի մրցույթ [kind:Արագության մրցույթ] [min:6]
+Ո՞վ ամենաարագը կգրի։ `h1`-ում վայրկյանաչափ «00:00» ձևաչափով, որը ամեն վայրկյան մեծանում է (`padStart`-ի փոխարեն՝ ternary)։
+html:
+<h1>00:00</h1>
+end
+sol:
+let t = 0;
+const two = (n) => (n < 10 ? "0" + n : "" + n);
+setInterval(() => {
+  t++;
+  document.querySelector("h1").innerHTML = `${two(Math.floor(t / 60))}:${two(t % 60)}`;
+}, 1000);
+end
+test:
+tick(65000);
+eq($("h1").innerHTML, "01:05");
+end
+@ Իմ ժամանակային խաղը [kind:Ազատ թեմա]
+Ստեղծիր խաղ ժամանակով՝ օր.՝ «Կերակրիր ձկանը 5 վայրկյանը մեկ», «Լույսերի շարան» կամ «Ամենօրյա ժամացույց», օգտագործելով `setTimeout`, `setInterval`, `Date` և `this`։

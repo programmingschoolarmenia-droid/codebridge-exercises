@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<title>Ակվարիում</title>
+<style>
+.water { position: relative; height: 380px; background-color: #2f8fe0; border: 8px solid #1b1f25; border-radius: 16px; }
+.fish1 { position: absolute; top: 50px; left: 30px; width: 110px; border-radius: 16px; animation: swim 5s infinite alternate ease-in-out; }
+.fish2 { position: absolute; top: 200px; left: 30px; width: 80px; border-radius: 12px; animation: swim 3s infinite alternate ease-in-out; }
+.bubble { position: absolute; bottom: 0; left: 400px; width: 22px; height: 22px; background-color: white; opacity: 0.6; border-radius: 11px; animation: rise 3s infinite linear; }
+.bubble2 { position: absolute; bottom: 0; left: 560px; width: 14px; height: 14px; background-color: white; opacity: 0.6; border-radius: 7px; animation: rise 2s infinite linear 1s; }
+@keyframes swim {
+  from { transform: translate(0, 0); }
+  to { transform: translate(600px, 30px); }
+}
+@keyframes rise {
+  from { transform: translate(0, 0); }
+  to { transform: translate(0, -340px); }
+}
+</style>
+</head>
+<body>
+<div class="water">
+  <img class="fish1" src="../../../assets/fish.svg" alt="Ձուկ">
+  <img class="fish2" src="../../../assets/fish.svg" alt="Ձուկ">
+  <div class="bubble"></div>
+  <div class="bubble2"></div>
+</div>
+</body>
+</html>

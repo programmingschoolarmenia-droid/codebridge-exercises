@@ -1,0 +1,696 @@
+# easy
+@ Տեղադրիր router-ը [kind:Հարց]
+Տերմինալում գրիր `npm install react-router-dom`։ Որտե՞ղ `package.json`-ում կերևա նոր փաթեթը։ Ինչո՞ւ էջերը փոխվում են առանց ամբողջ կայքը թարմացնելու (SPA)։
+@ Երկու էջ
+`BrowserRouter`, `Routes` և երկու `Route`՝ `/` → «🏠 Գլխավոր» և `/about` → «ℹ️ Մեր մասին»։ Վերևում երկու `Link`։
+sol:
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+
+function Home() {
+  return <h1>🏠 Գլխավոր</h1>;
+}
+
+function About() {
+  return <h1>ℹ️ Մեր մասին</h1>;
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <nav>
+        <Link to="/">Գլխավոր</Link> | <Link to="/about">Մեր մասին</Link>
+      </nav>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+end
+test:
+eq(text("h1"), "🏠 Գլխավոր");
+await click("a[href='/about']");
+eq(text("h1"), "ℹ️ Մեր մասին");
+end
+@ Երեք էջ և նավիգացիա
+Էջեր `/`, `/games`, `/contact`։ Նավիգացիան մուգ գոտում, հղումները՝ սպիտակ։
+sol:
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+
+const link = { color: "white", marginRight: "16px" };
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <nav style={{ background: "#1b1f25", padding: "12px" }}>
+        <Link style={link} to="/">Գլխավոր</Link>
+        <Link style={link} to="/games">Խաղեր</Link>
+        <Link style={link} to="/contact">Կապ</Link>
+      </nav>
+      <Routes>
+        <Route path="/" element={<h1>Բարի գալուստ</h1>} />
+        <Route path="/games" element={<h1>🎮 Խաղեր</h1>} />
+        <Route path="/contact" element={<h1>📞 Կապ</h1>} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+end
+test:
+await click("a[href='/games']");
+eq(text("h1"), "🎮 Խաղեր");
+await click("a[href='/contact']");
+eq(text("h1"), "📞 Կապ");
+end
+@ 404 էջ
+Ավելացրու `path="*"` Route, որը ցույց է տալիս «😵 404 — Էջը չգտնվեց»։ Ստեղծիր հղում դեպի գոյություն չունեցող `/pizza` էջ։
+sol:
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Link to="/">Գլխավոր</Link> | <Link to="/pizza">Պիցցա</Link>
+      <Routes>
+        <Route path="/" element={<h1>Գլխավոր</h1>} />
+        <Route path="*" element={<h1>😵 404 — Էջը չգտնվեց</h1>} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+end
+test:
+await click("a[href='/pizza']");
+eq(text("h1"), "😵 404 — Էջը չգտնվեց");
+end
+@ Link թե a [kind:Հարց]
+Ի՞նչ տարբերություն կա `<a href="/about">`-ի և `<Link to="/about">`-ի միջև։ Ի՞նչ է կատարվում էջի հետ `<a>` սեղմելիս։
+@ Էջերը առանձին կոմպոնենտներ
+Ստեղծիր `Home`, `Animals`, `Food` կոմպոնենտներ (ամեն մեկը իր էմոջիով և պարբերությամբ) և միացրու router-ով։
+sol:
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+
+const Home = () => (
+  <div>
+    <h1>🏡 Գլխավոր</h1>
+    <p>Ընտրիր բաժինը</p>
+  </div>
+);
+const Animals = () => (
+  <div>
+    <h1>🐾 Կենդանիներ</h1>
+    <p>Կատու, շուն, ձի</p>
+  </div>
+);
+const Food = () => (
+  <div>
+    <h1>🍽️ Ուտելիք</h1>
+    <p>Լավաշ, խորոված, գաթա</p>
+  </div>
+);
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Link to="/">Գլխավոր</Link> · <Link to="/animals">Կենդանիներ</Link> · <Link to="/food">Ուտելիք</Link>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/animals" element={<Animals />} />
+        <Route path="/food" element={<Food />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+end
+test:
+await click("a[href='/food']");
+eq(text("p"), "Լավաշ, խորոված, գաթա");
+end
+@ NavLink ակտիվ հղում
+`NavLink`-ով նավիգացիա, որտեղ ակտիվ էջի հղումը կարմիր և թավ է (`style={({ isActive }) => ...}`)։
+sol:
+import { BrowserRouter, Routes, Route, NavLink } from "react-router-dom";
+
+const style = ({ isActive }) => ({ color: isActive ? "red" : "gray", fontWeight: isActive ? "bold" : "normal", marginRight: "12px" });
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <NavLink style={style} to="/">Գլխավոր</NavLink>
+      <NavLink style={style} to="/news">Լուրեր</NavLink>
+      <Routes>
+        <Route path="/" element={<h1>Գլխավոր</h1>} />
+        <Route path="/news" element={<h1>Լուրեր</h1>} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+end
+test:
+await click("a[href='/news']");
+eq($("a[href='/news']").style.color, "red");
+eq($("a[href='/']").style.color, "gray");
+end
+@ Կոճակով էջ
+`useNavigate`-ով «Սկսել խաղը ▶» կոճակը տանում է `/game` էջ։
+sol:
+import { BrowserRouter, Routes, Route, useNavigate } from "react-router-dom";
+
+function Start() {
+  const navigate = useNavigate();
+  return (
+    <div>
+      <h1>🕹️ Պատրա՞ստ ես</h1>
+      <button onClick={() => navigate("/game")}>Սկսել խաղը ▶</button>
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Start />} />
+        <Route path="/game" element={<h1>🎮 Խաղը սկսվեց</h1>} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+end
+test:
+await click("button");
+eq(text("h1"), "🎮 Խաղը սկսվեց");
+end
+@ Հետ գնա
+`/` էջից Link դեպի `/info`։ `/info`-ում կոճակ «← Հետ» (`navigate(-1)`)։
+sol:
+import { BrowserRouter, Routes, Route, Link, useNavigate } from "react-router-dom";
+
+function Info() {
+  const navigate = useNavigate();
+  return (
+    <div>
+      <h1>ℹ️ Տեղեկություն</h1>
+      <button onClick={() => navigate(-1)}>← Հետ</button>
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Link to="/info">Տեղեկություն →</Link>} />
+        <Route path="/info" element={<Info />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+end
+test:
+await click("a");
+eq(text("h1"), "ℹ️ Տեղեկություն");
+await click("button");
+ok($("a"), "հետ չգնաց");
+end
+@ Պարամետր URL-ում
+Route `/hello/:name`։ `useParams`-ով ցույց տուր «Բարև, Աննա» (`/hello/Աննա`)։ Ստեղծիր 3 հղում տարբեր անուններով։
+sol:
+import { BrowserRouter, Routes, Route, Link, useParams } from "react-router-dom";
+
+function Hello() {
+  const { name } = useParams();
+  return <h1>Բարև, {name}</h1>;
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Link to="/hello/Աննա">Աննա</Link> · <Link to="/hello/Դավիթ">Դավիթ</Link> · <Link to="/hello/Մարի">Մարի</Link>
+      <Routes>
+        <Route path="/hello/:name" element={<Hello />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+end
+test:
+await click($$("a")[1]);
+eq(text("h1"), "Բարև, Դավիթ");
+end
+@ Ապրանքի էջ id-ով
+`products` զանգված։ Գլխավորում `map`-ով հղումներ (`/product/1`…), իսկ `/product/:id` էջում `find`-ով գտիր ապրանքը և ցույց տուր անունն ու գինը։
+sol:
+import { BrowserRouter, Routes, Route, Link, useParams } from "react-router-dom";
+
+const products = [
+  { id: 1, name: "⚽ Գնդակ", price: 5000 },
+  { id: 2, name: "🎒 Պայուսակ", price: 9000 },
+  { id: 3, name: "✏️ Մատիտ", price: 100 },
+];
+
+function List() {
+  return (
+    <ul>
+      {products.map((p) => (
+        <li key={p.id}>
+          <Link to={`/product/${p.id}`}>{p.name}</Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Product() {
+  const { id } = useParams();
+  const p = products.find((x) => x.id === Number(id));
+  return (
+    <div>
+      <h1>{p.name}</h1>
+      <p>{p.price} դրամ</p>
+      <Link to="/">← Բոլորը</Link>
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<List />} />
+        <Route path="/product/:id" element={<Product />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+end
+test:
+await click("a[href='/product/2']");
+eq(text("h1"), "🎒 Պայուսակ");
+eq(text("p"), "9000 դրամ");
+end
+@ Լրացրու Route-երը [kind:Լրացրու բացերը]
+Լրացրու, որ `/cats` էջը ցույց տա 🐱, իսկ `/dogs`-ը՝ 🐶։
+code:
+import { BrowserRouter, ___, Route, Link } from "react-router-dom";
+
+export default function App() {
+  return (
+    <___>
+      <Link ___="/cats">Կատուներ</Link> <Link to="/dogs">Շներ</Link>
+      <Routes>
+        <Route ___="/cats" element={<h1>🐱</h1>} />
+        <Route path="/dogs" ___={<h1>🐶</h1>} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+end
+sol:
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Link to="/cats">Կատուներ</Link> <Link to="/dogs">Շներ</Link>
+      <Routes>
+        <Route path="/cats" element={<h1>🐱</h1>} />
+        <Route path="/dogs" element={<h1>🐶</h1>} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+end
+test:
+await click("a[href='/dogs']");
+eq(text("h1"), "🐶");
+end
+# medium
+@ Layout և Outlet
+`Layout` կոմպոնենտ՝ վերևում նավիգացիա, ներքևում ստորագիր, մեջտեղում `<Outlet />`։ Բոլոր էջերը դիր `Layout`-ի ներսում (`<Route element={<Layout />}>`)։
+sol:
+import { BrowserRouter, Routes, Route, Link, Outlet } from "react-router-dom";
+
+function Layout() {
+  return (
+    <div>
+      <nav style={{ background: "#3399ff", padding: "10px" }}>
+        <Link to="/" style={{ color: "white", marginRight: "12px" }}>Գլխավոր</Link>
+        <Link to="/blog" style={{ color: "white" }}>Բլոգ</Link>
+      </nav>
+      <main style={{ padding: "20px" }}>
+        <Outlet />
+      </main>
+      <footer style={{ color: "gray" }}>© CodeBridge</footer>
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="/" element={<h1>Գլխավոր</h1>} />
+          <Route path="/blog" element={<h1>Բլոգ</h1>} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  );
+}
+end
+test:
+await click("a[href='/blog']");
+eq(text("main h1"), "Բլոգ");
+eq(text("footer"), "© CodeBridge");
+end
+@ Մուտքից հետո
+Էջ `/login`՝ անվան input և «Մուտք» կոճակ։ Սեղմելիս `navigate("/welcome/" + name)`, իսկ `/welcome/:name` էջը ասում է «Բարի գալուստ, Անի 👋»։
+sol:
+import { useState } from "react";
+import { BrowserRouter, Routes, Route, useNavigate, useParams } from "react-router-dom";
+
+function Login() {
+  const [name, setName] = useState("");
+  const navigate = useNavigate();
+  return (
+    <div>
+      <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Անուն" />
+      <button onClick={() => navigate("/welcome/" + name)}>Մուտք</button>
+    </div>
+  );
+}
+
+function Welcome() {
+  const { name } = useParams();
+  return <h1>Բարի գալուստ, {name} 👋</h1>;
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Login />} />
+        <Route path="/welcome/:name" element={<Welcome />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+end
+test:
+await type("input", "Անի");
+await click("button");
+eq(text("h1"), "Բարի գալուստ, Անի 👋");
+end
+@ Կենդանիների կատալոգ
+Կենդանիների զանգված (id, անուն, էմոջի, նկարագրություն)։ Գլխավորում՝ քարտեր-հղումներ, `/animal/:id` էջում՝ մանրամասները և «Հաջորդը →» հղում։
+sol:
+import { BrowserRouter, Routes, Route, Link, useParams } from "react-router-dom";
+
+const animals = [
+  { id: 1, name: "Առյուծ", emoji: "🦁", text: "Կենդանիների արքան" },
+  { id: 2, name: "Դելֆին", emoji: "🐬", text: "Շատ խելացի է" },
+  { id: 3, name: "Բու", emoji: "🦉", text: "Գիշերը տեսնում է" },
+];
+
+function Home() {
+  return (
+    <div style={{ display: "flex", gap: "10px" }}>
+      {animals.map((a) => (
+        <Link key={a.id} to={`/animal/${a.id}`} style={{ fontSize: "50px", textDecoration: "none" }}>{a.emoji}</Link>
+      ))}
+    </div>
+  );
+}
+
+function Animal() {
+  const { id } = useParams();
+  const a = animals.find((x) => x.id === Number(id));
+  const next = a.id === animals.length ? 1 : a.id + 1;
+  return (
+    <div>
+      <h1>{a.emoji} {a.name}</h1>
+      <p>{a.text}</p>
+      <Link to="/">Բոլորը</Link> · <Link to={`/animal/${next}`}>Հաջորդը →</Link>
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/animal/:id" element={<Animal />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+end
+test:
+await click("a[href='/animal/3']");
+eq(text("p"), "Գիշերը տեսնում է");
+await click("a[href='/animal/1']");
+eq(text("h1"), "🦁 Առյուծ");
+end
+@ Պաշտպանված էջ
+`isLoggedIn` state։ `/secret` էջը ցույց է տալիս «🔐 Գաղտնի տվյալներ» միայն մուտք գործածներին, իսկ մյուսներին `<Navigate to="/" />`-ով հետ է ուղարկում։
+sol:
+import { useState } from "react";
+import { BrowserRouter, Routes, Route, Link, Navigate } from "react-router-dom";
+
+export default function App() {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  return (
+    <BrowserRouter>
+      <button onClick={() => setIsLoggedIn(!isLoggedIn)}>{isLoggedIn ? "Ելք" : "Մուտք"}</button> <Link to="/secret">Գաղտնի էջ</Link>
+      <Routes>
+        <Route path="/" element={<h1>Գլխավոր</h1>} />
+        <Route path="/secret" element={isLoggedIn ? <h1>🔐 Գաղտնի տվյալներ</h1> : <Navigate to="/" />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+end
+test:
+await click("a");
+eq(text("h1"), "Գլխավոր");
+await click("button");
+await click("a");
+eq(text("h1"), "🔐 Գաղտնի տվյալներ");
+end
+@ Ավելացրու էջ [kind:Ավելացրու ֆունկցիա]
+Այս կայքին ավելացրու «Պատկերասրահ» էջ (`/gallery`) 3 նկարով և հղում նավիգացիայում։
+code:
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <nav>
+        <Link to="/">Գլխավոր</Link>
+      </nav>
+      <Routes>
+        <Route path="/" element={<h1>Իմ կայքը</h1>} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+end
+sol:
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+
+function Gallery() {
+  return (
+    <div>
+      <h1>🖼️ Պատկերասրահ</h1>
+      <img src="@/mountain.svg" width="120" alt="" />
+      <img src="@/sea.svg" width="120" alt="" />
+      <img src="@/forest.svg" width="120" alt="" />
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <nav>
+        <Link to="/">Գլխավոր</Link> | <Link to="/gallery">Պատկերասրահ</Link>
+      </nav>
+      <Routes>
+        <Route path="/" element={<h1>Իմ կայքը</h1>} />
+        <Route path="/gallery" element={<Gallery />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+end
+test:
+await click("a[href='/gallery']");
+eq($$("img").length, 3);
+end
+# extra
+@ Էջերը չեն բացվում [kind:Գտիր սխալը]
+Հղումները թարմացնում են ամբողջ էջը, իսկ «Մեր մասին» էջը երբեք չի երևում։ Գտիր 3 սխալը։
+code:
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <a href="/">Գլխավոր</a> <Link href="/about">Մեր մասին</Link>
+      <Routes>
+        <Route path="/" element={Home} />
+        <Route path="about" component={<h1>Մեր մասին</h1>} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+end
+sol:
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+
+function Home() {
+  return <h1>Գլխավոր</h1>;
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Link to="/">Գլխավոր</Link> <Link to="/about">Մեր մասին</Link>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<h1>Մեր մասին</h1>} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+end
+test:
+await click("a[href='/about']");
+eq(text("h1"), "Մեր մասին");
+end
+@ Ո՞ր էջը կբացվի [kind:Գուշակիր արդյունքը]
+Սեղմում ենք «Գնա» կոճակը։ Ի՞նչ կգրվի `h1`-ում։
+code:
+import { BrowserRouter, Routes, Route, useNavigate, useParams } from "react-router-dom";
+
+function Start() {
+  const navigate = useNavigate();
+  return <button onClick={() => navigate("/user/7/score")}>Գնա</button>;
+}
+
+function Score() {
+  const { id } = useParams();
+  return <h1>Խաղացող {id * 2}</h1>;
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Start />} />
+        <Route path="/user/:id" element={<h1>Պրոֆիլ</h1>} />
+        <Route path="/user/:id/score" element={<Score />} />
+        <Route path="*" element={<h1>404</h1>} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+end
+test:
+await click("button");
+eq(text("h1"), "Խաղացող 14");
+end
+@ Քվեստ էջերով [kind:Մինի խաղ]
+Արկածային խաղ՝ ամեն էջ (`/room/:id`) սենյակ է՝ պատմությամբ և 2 հղմամբ («Ձախ դուռ», «Աջ դուռ»)։ Մի սենյակում 💎 գանձ է, մյուսում 🐉 վիշապ (նորից սկսել)։
+sol:
+import { BrowserRouter, Routes, Route, Link, useParams } from "react-router-dom";
+
+const rooms = {
+  1: { text: "🏰 Դու ամրոցում ես։ Երկու դուռ կա։", left: 2, right: 3 },
+  2: { text: "🕯️ Մութ միջանցք։", left: 4, right: 5 },
+  3: { text: "🐉 Վիշապ! Փախի՛ր", end: true },
+  4: { text: "💎 Գտար գանձը։ Հաղթեցիր!", end: true },
+  5: { text: "🕳️ Ընկար փոսը", end: true },
+};
+
+function Room() {
+  const { id } = useParams();
+  const r = rooms[id];
+  return (
+    <div style={{ padding: "20px", background: "#2b2140", color: "white", borderRadius: "16px", width: "320px" }}>
+      <h2>{r.text}</h2>
+      {r.end ? (
+        <Link style={{ color: "gold" }} to="/room/1">↺ Նորից</Link>
+      ) : (
+        <p>
+          <Link style={{ color: "gold" }} to={`/room/${r.left}`}>⬅ Ձախ դուռ</Link> · <Link style={{ color: "gold" }} to={`/room/${r.right}`}>Աջ դուռ ➡</Link>
+        </p>
+      )}
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Link to="/room/1">▶ Սկսել արկածը</Link>} />
+        <Route path="/room/:id" element={<Room />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+end
+test:
+await click("a");
+await click("a[href='/room/2']");
+await click("a[href='/room/4']");
+eq(text("h2"), "💎 Գտար գանձը։ Հաղթեցիր!");
+end
+@ Router մրցույթ [kind:Արագության մրցույթ] [min:12]
+Ո՞վ ամենաարագը կստեղծի 4 էջանի կայք (Գլխավոր, Նկարներ, Մեր մասին, Կապ)՝ ընդհանուր `Layout`-ով, ակտիվ `NavLink`-ով և 404 էջով։
+sol:
+import { BrowserRouter, Routes, Route, NavLink, Outlet } from "react-router-dom";
+
+const s = ({ isActive }) => ({ marginRight: "10px", color: isActive ? "orange" : "white" });
+
+function Layout() {
+  return (
+    <div>
+      <nav style={{ background: "#222", padding: "10px" }}>
+        <NavLink style={s} to="/">Գլխավոր</NavLink>
+        <NavLink style={s} to="/pics">Նկարներ</NavLink>
+        <NavLink style={s} to="/about">Մեր մասին</NavLink>
+        <NavLink style={s} to="/contact">Կապ</NavLink>
+      </nav>
+      <Outlet />
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="/" element={<h1>Գլխավոր</h1>} />
+          <Route path="/pics" element={<h1>Նկարներ</h1>} />
+          <Route path="/about" element={<h1>Մեր մասին</h1>} />
+          <Route path="/contact" element={<h1>Կապ</h1>} />
+          <Route path="*" element={<h1>404</h1>} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  );
+}
+end
+test:
+await click("a[href='/about']");
+eq(text("h1"), "Մեր մասին");
+eq($("a[href='/about']").style.color, "orange");
+end
+@ Իմ բազմաէջ կայքը [kind:Ազատ թեմա]
+Ստեղծիր քո սիրելի խաղի / ֆիլմի / սպորտի մասին բազմաէջ կայք՝ Layout, NavLink, պարամետրով էջեր (`/hero/:id`) և 404։

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<title>Մեկ էջանի կայք</title>
+<style>
+html { scroll-behavior: smooth; }
+.top { padding: 14px; color: white; background-color: #1b1f25; display: flex; justify-content: space-between; }
+.hero { padding: 30px; text-align: center; background-color: #e3f2fd; }
+.rocket { width: 110px; animation: up 2s infinite alternate; }
+.cards { display: flex; justify-content: space-around; padding: 20px; }
+.card { width: 180px; padding: 14px; text-align: center; background-color: #fff3e0; border-radius: 14px; transition: transform 0.3s; }
+.card:hover { transform: translateY(-8px); }
+.foot { padding: 14px; color: white; text-align: center; background-color: #1b1f25; }
+@keyframes up { from { transform: translateY(0px); } to { transform: translateY(-20px); } }
+@media (max-width: 650px) { .cards { flex-direction: column; align-items: center; } .card { margin-bottom: 10px; } }
+</style>
+</head>
+<body>
+<div class="top"><strong>🚀 Տիեզերք</strong><div>Մենյու</div></div>
+<div class="hero"><img class="rocket" src="../../../assets/rocket.svg" alt=""><h1>Թռչենք աստղերին</h1></div>
+<div class="cards">
+  <div class="card"><h4>🌍 Երկիր</h4></div>
+  <div class="card"><h4>🌕 Լուսին</h4></div>
+  <div class="card"><h4>🪐 Սատուրն</h4></div>
+</div>
+<div class="foot">© 2026</div>
+</body>
+</html>

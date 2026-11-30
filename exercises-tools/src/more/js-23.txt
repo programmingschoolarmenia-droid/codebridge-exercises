@@ -1,0 +1,566 @@
+# easy
+@ Ձևը ողջունում է
+Ձև անվան ինփութով։ `submit`-ի ժամանակ `preventDefault` և `h2`-ում «Բարև, ...»։
+html:
+<form><input><button>OK</button></form>
+<h2></h2>
+end
+sol:
+document.querySelector("form").addEventListener("submit", function (e) {
+  e.preventDefault();
+  document.querySelector("h2").innerHTML = `Բարև, ${document.querySelector("input").value}`;
+});
+end
+test:
+type("input", "Աննա");
+submit("form");
+eq($("h2").innerHTML, "Բարև, Աննա");
+end
+@ Ուղարկելուց հետո ցուցակ
+Ձև։ Ամեն ուղարկելիս գրածը ավելանում է `ul`-ին, ինփութը մաքրվում է։
+html:
+<form><input><button>+</button></form>
+<ul></ul>
+end
+sol:
+document.querySelector("form").addEventListener("submit", function (e) {
+  e.preventDefault();
+  const inp = document.querySelector("input");
+  const li = document.createElement("li");
+  li.innerHTML = inp.value;
+  document.querySelector("ul").appendChild(li);
+  inp.value = "";
+});
+end
+test:
+type("input", "Ա");
+submit("form");
+type("input", "Բ");
+submit("form");
+eq($$("li").length, 2);
+eq($("input").value, "");
+end
+@ Դատարկը չի ուղարկվում
+Ձև։ Եթե ինփութը դատարկ է, `p`-ում կարմիր «Լրացրու դաշտը», այլապես կանաչ «Ուղարկված է ✅»։
+html:
+<form><input><button>Ուղարկել</button></form>
+<p></p>
+end
+sol:
+document.querySelector("form").addEventListener("submit", function (e) {
+  e.preventDefault();
+  const p = document.querySelector("p");
+  if (document.querySelector("input").value === "") {
+    p.innerHTML = "Լրացրու դաշտը";
+    p.style.color = "red";
+  } else {
+    p.innerHTML = "Ուղարկված է ✅";
+    p.style.color = "green";
+  }
+});
+end
+test:
+submit("form");
+eq($("p").innerHTML, "Լրացրու դաշտը");
+type("input", "x");
+submit("form");
+eq($("p").style.color, "green");
+end
+@ Focus և blur
+Ինփութ։ `focus`-ի ժամանակ եզրագիծը կապույտ է, `blur`-ի ժամանակ՝ մոխրագույն։
+html:
+<input style="border: 2px solid gray">
+end
+sol:
+const inp = document.querySelector("input");
+inp.addEventListener("focus", function () {
+  inp.style.borderColor = "blue";
+});
+inp.addEventListener("blur", function () {
+  inp.style.borderColor = "gray";
+});
+end
+test:
+$("input").focus();
+await flush();
+eq($("input").style.borderColor, "blue");
+$("input").blur();
+await flush();
+eq($("input").style.borderColor, "gray");
+end
+@ Հուշում ֆոկուսի ժամանակ
+Ինփութի `focus`-ին `p`-ում երևում է «Գոնե 6 նիշ», `blur`-ին՝ անհետանում։
+html:
+<input type="password">
+<p></p>
+end
+sol:
+const inp = document.querySelector("input");
+const p = document.querySelector("p");
+inp.addEventListener("focus", function () {
+  p.innerHTML = "Գոնե 6 նիշ";
+});
+inp.addEventListener("blur", function () {
+  p.innerHTML = "";
+});
+end
+test:
+$("input").focus();
+await flush();
+eq($("p").innerHTML, "Գոնե 6 նիշ");
+$("input").blur();
+await flush();
+eq($("p").innerHTML, "");
+end
+@ Checkbox-ով կոճակ
+Checkbox «Համաձայն եմ» և կոճակ։ Կոճակը `disabled` է, մինչև checkbox-ը նշվի։
+html:
+<label><input type="checkbox"> Համաձայն եմ</label>
+<button disabled>Շարունակել</button>
+end
+sol:
+const box = document.querySelector("input");
+box.addEventListener("change", function () {
+  document.querySelector("button").disabled = !box.checked;
+});
+end
+test:
+click("input");
+ok(!$("button").disabled, "կոճակը չմիացավ");
+click("input");
+ok($("button").disabled, "կոճակը չանջատվեց");
+end
+@ Radio-ով տրամադրություն
+3 radio (😄 😐 😢)։ Ընտրելիս (`change`) `h1`-ում ցույց տուր ընտրածի `value`-ն։
+html:
+<label><input type="radio" name="m" value="😄"> Լավ</label>
+<label><input type="radio" name="m" value="😐"> Նորմալ</label>
+<label><input type="radio" name="m" value="😢"> Վատ</label>
+<h1></h1>
+end
+sol:
+document.querySelectorAll("input").forEach(function (r) {
+  r.addEventListener("change", function () {
+    document.querySelector("h1").innerHTML = r.value;
+  });
+});
+end
+test:
+click($$("input")[2]);
+eq($("h1").innerHTML, "😢");
+end
+@ Select-ից գին
+`select` 3 տոմսով (value-ն գինն է)։ Ընտրելիս `p`-ում «Գին՝ 1500»։
+html:
+<select><option value="500">Մանկական</option><option value="1500">Սովորական</option><option value="800">Ուսանողական</option></select>
+<p>Գին՝ 500</p>
+end
+sol:
+const s = document.querySelector("select");
+s.addEventListener("change", function () {
+  document.querySelector("p").innerHTML = `Գին՝ ${s.value}`;
+});
+end
+test:
+type("select", "1500");
+eq($("p").innerHTML, "Գին՝ 1500");
+end
+@ Ձևից օբյեկտ կոնսոլում
+Ձև՝ անուն և տարիք։ Ուղարկելիս ստեղծիր օբյեկտ `{ name, age }` (age-ը թիվ) և տպիր կոնսոլում։
+html:
+<form><input id="n"><input id="a"><button>OK</button></form>
+end
+sol:
+document.querySelector("form").addEventListener("submit", function (e) {
+  e.preventDefault();
+  const user = { name: document.querySelector("#n").value, age: Number(document.querySelector("#a").value) };
+  console.log(user);
+});
+end
+test:
+type("#n", "Գոռ");
+type("#a", "11");
+submit("form");
+eq(logs[0], '{"name":"Գոռ","age":11}');
+end
+@ Էլ. փոստի ստուգում
+Ձև email-ով։ Ուղարկելիս, եթե email-ը 5 նիշից կարճ է, գրիր «Սխալ email», այլապես՝ «OK»։
+html:
+<form><input type="text"><button>OK</button></form>
+<p></p>
+end
+sol:
+document.querySelector("form").addEventListener("submit", function (e) {
+  e.preventDefault();
+  const v = document.querySelector("input").value;
+  if (v.length < 5) {
+    document.querySelector("p").innerHTML = "Սխալ email";
+  } else {
+    document.querySelector("p").innerHTML = "OK";
+  }
+});
+end
+test:
+type("input", "a@b");
+submit("form");
+eq($("p").innerHTML, "Սխալ email");
+type("input", "ani@mail.am");
+submit("form");
+eq($("p").innerHTML, "OK");
+end
+@ Գաղտնաբառերը համընկնում են
+2 գաղտնաբառի ինփութ։ Ուղարկելիս, եթե տարբեր են՝ «Չեն համընկնում ❌», այլապես «Գրանցվեցիր ✅»։
+html:
+<form><input type="password" id="p1"><input type="password" id="p2"><button>Գրանցվել</button></form>
+<p></p>
+end
+sol:
+document.querySelector("form").addEventListener("submit", function (e) {
+  e.preventDefault();
+  if (document.querySelector("#p1").value !== document.querySelector("#p2").value) {
+    document.querySelector("p").innerHTML = "Չեն համընկնում ❌";
+  } else {
+    document.querySelector("p").innerHTML = "Գրանցվեցիր ✅";
+  }
+});
+end
+test:
+type("#p1", "abc123");
+type("#p2", "abc124");
+submit("form");
+eq($("p").innerHTML, "Չեն համընկնում ❌");
+type("#p2", "abc123");
+submit("form");
+eq($("p").innerHTML, "Գրանցվեցիր ✅");
+end
+@ Հաշվիչ ձևով
+Ձև 2 թվային ինփութով։ Ուղարկելիս `p`-ում ցույց տուր արտադրյալը։
+html:
+<form><input id="a"> × <input id="b"><button>=</button></form>
+<p></p>
+end
+sol:
+document.querySelector("form").addEventListener("submit", function (e) {
+  e.preventDefault();
+  const a = Number(document.querySelector("#a").value);
+  const b = Number(document.querySelector("#b").value);
+  document.querySelector("p").innerHTML = a * b;
+});
+end
+test:
+type("#a", "6");
+type("#b", "7");
+submit("form");
+eq($("p").innerHTML, "42");
+end
+@ Մինչև 10 նիշ
+Ինփութ, որի տակ «7 / 10»։ Գրելիս, եթե 10-ից անցնում է, ինփութի եզրագիծը կարմիր է։
+html:
+<input>
+<p>0 / 10</p>
+end
+sol:
+const inp = document.querySelector("input");
+inp.addEventListener("input", function () {
+  document.querySelector("p").innerHTML = `${inp.value.length} / 10`;
+  if (inp.value.length > 10) {
+    inp.style.borderColor = "red";
+  } else {
+    inp.style.borderColor = "";
+  }
+});
+end
+test:
+type("input", "բարև");
+eq($("p").innerHTML, "4 / 10");
+type("input", "շատ երկար տեքստ");
+eq($("input").style.borderColor, "red");
+end
+@ Լրացրու submit-ը [kind:Լրացրու բացերը]
+Լրացրու, որ ձևը չթարմացնի էջը և ցույց տա գրածը։
+code:
+document.querySelector("form").addEventListener("___", function (___) {
+  e.___();
+  alert(document.querySelector("input").___);
+});
+end
+html:
+<form><input><button>OK</button></form>
+end
+sol:
+document.querySelector("form").addEventListener("submit", function (e) {
+  e.preventDefault();
+  alert(document.querySelector("input").value);
+});
+end
+test:
+type("input", "Ողջույն");
+submit("form");
+eq(alerts[0], "Ողջույն");
+end
+# medium
+@ Մեկնաբանությունների պատ
+Ձև՝ անուն և մեկնաբանություն (`textarea`)։ Ուղարկելիս ստեղծիր `div.comment` «Աննա: Լավ էր» (դատարկ դաշտերով չի ուղարկվում), և մաքրիր դաշտերը։
+html:
+<style>.comment { background: #f1f3f5; padding: 6px; margin: 4px 0; }</style>
+<form><input id="name"><textarea id="text"></textarea><button>Ուղարկել</button></form>
+<div id="wall"></div>
+end
+sol:
+document.querySelector("form").addEventListener("submit", function (e) {
+  e.preventDefault();
+  const n = document.querySelector("#name");
+  const t = document.querySelector("#text");
+  if (n.value === "" || t.value === "") {
+    return;
+  }
+  const c = document.createElement("div");
+  c.classList.add("comment");
+  c.innerHTML = `<strong>${n.value}:</strong> ${t.value}`;
+  document.querySelector("#wall").appendChild(c);
+  n.value = "";
+  t.value = "";
+});
+end
+test:
+type("#name", "Աննա");
+submit("form");
+eq($$(".comment").length, 0);
+type("#text", "Լավ էր");
+submit("form");
+eq($$(".comment").length, 1);
+eq($(".comment strong").innerHTML, "Աննա:");
+end
+@ Կինոյի ամրագրում
+Ձև՝ ֆիլմ (select), տոմսերի քանակ (number), «VIP» checkbox։ Տոմսը 1500, VIP-ը +1000 մեկ տոմսի համար։ Ուղարկելիս `h3`-ում «Մուլտֆիլմ · 2 տոմս · 3000 դրամ»։
+html:
+<form>
+<select id="film"><option>Մուլտֆիլմ</option><option>Արկած</option></select>
+<input id="qty" value="1">
+<label><input type="checkbox" id="vip"> VIP</label>
+<button>Ամրագրել</button>
+</form>
+<h3></h3>
+end
+sol:
+document.querySelector("form").addEventListener("submit", function (e) {
+  e.preventDefault();
+  const film = document.querySelector("#film").value;
+  const qty = Number(document.querySelector("#qty").value);
+  let price = 1500;
+  if (document.querySelector("#vip").checked) {
+    price += 1000;
+  }
+  document.querySelector("h3").innerHTML = `${film} · ${qty} տոմս · ${price * qty} դրամ`;
+});
+end
+test:
+type("#qty", "2");
+submit("form");
+eq($("h3").innerHTML, "Մուլտֆիլմ · 2 տոմս · 3000 դրամ");
+click("#vip");
+type("#film", "Արկած");
+submit("form");
+eq($("h3").innerHTML, "Արկած · 2 տոմս · 5000 դրամ");
+end
+@ Ստուգում ամեն դաշտի համար
+Ձև՝ անուն (≥2), տարիք (8-18), քաղաք (դատարկ չէ)։ Ուղարկելիս սխալ դաշտերի եզրագիծը կարմիր, ճիշտերինը՝ կանաչ։ Բոլորը ճիշտ լինելիս՝ «🎉 Գրանցված»։
+html:
+<form><input id="n"><input id="a"><input id="c"><button>OK</button></form>
+<p></p>
+end
+sol:
+function mark(el, ok) {
+  if (ok) {
+    el.style.borderColor = "green";
+  } else {
+    el.style.borderColor = "red";
+  }
+  return ok;
+}
+document.querySelector("form").addEventListener("submit", function (e) {
+  e.preventDefault();
+  const n = document.querySelector("#n");
+  const a = document.querySelector("#a");
+  const c = document.querySelector("#c");
+  const age = Number(a.value);
+  const ok1 = mark(n, n.value.length >= 2);
+  const ok2 = mark(a, age >= 8 && age <= 18);
+  const ok3 = mark(c, c.value !== "");
+  if (ok1 && ok2 && ok3) {
+    document.querySelector("p").innerHTML = "🎉 Գրանցված";
+  } else {
+    document.querySelector("p").innerHTML = "";
+  }
+});
+end
+test:
+type("#n", "Ա");
+type("#a", "25");
+submit("form");
+eq($("#n").style.borderColor, "red");
+eq($("#a").style.borderColor, "red");
+type("#n", "Աննա");
+type("#a", "11");
+type("#c", "Երևան");
+submit("form");
+eq($("p").innerHTML, "🎉 Գրանցված");
+end
+@ Միավորների փոխարկիչ ռադիոներով
+Ինփութ թվով և 2 radio («կմ → մ», «մ → սմ»)։ Ուղարկելիս `p`-ում արդյունքը։
+html:
+<form>
+<input id="v">
+<label><input type="radio" name="u" value="km" checked> կմ → մ</label>
+<label><input type="radio" name="u" value="m"> մ → սմ</label>
+<button>Փոխարկել</button>
+</form>
+<p></p>
+end
+sol:
+document.querySelector("form").addEventListener("submit", function (e) {
+  e.preventDefault();
+  const v = Number(document.querySelector("#v").value);
+  let mode = "km";
+  document.querySelectorAll("input[name=u]").forEach(function (r) {
+    if (r.checked) {
+      mode = r.value;
+    }
+  });
+  if (mode === "km") {
+    document.querySelector("p").innerHTML = `${v * 1000} մ`;
+  } else {
+    document.querySelector("p").innerHTML = `${v * 100} սմ`;
+  }
+});
+end
+test:
+type("#v", "3");
+submit("form");
+eq($("p").innerHTML, "3000 մ");
+click($$("input[name=u]")[1]);
+submit("form");
+eq($("p").innerHTML, "300 սմ");
+end
+# extra
+@ Կրկնակի ուղարկում [kind:Գուշակիր արդյունքը]
+Ինփութում գրում ենք «5» և 2 անգամ ուղարկում։ Ի՞նչ կլինի `p`-ում։
+code:
+let total = 0;
+document.querySelector("form").addEventListener("submit", function (e) {
+  e.preventDefault();
+  total += Number(document.querySelector("input").value) * 2;
+  document.querySelector("p").innerHTML = total;
+});
+end
+html:
+<form><input><button>OK</button></form>
+<p></p>
+end
+test:
+type("input", "5");
+submit("form");
+submit("form");
+eq($("p").innerHTML, "20");
+end
+@ Սխալ իրադարձություն [kind:Գտիր սխալը]
+Ձևը ուղարկելիս էջը թարմանում է և ոչինչ չի երևում։ Գտիր 3 սխալը։
+code:
+document.querySelector("form").addEventListener("click", function () {
+  preventDefault();
+  document.querySelector("p").innerHTML = document.querySelector("input").value;
+});
+end
+html:
+<form><input><button>OK</button></form>
+<p></p>
+end
+sol:
+document.querySelector("form").addEventListener("submit", function (e) {
+  e.preventDefault();
+  document.querySelector("p").innerHTML = document.querySelector("input").value;
+});
+end
+test:
+type("input", "Հեյ");
+submit("form");
+eq($("p").innerHTML, "Հեյ");
+end
+@ Մաթեմ ձևով [kind:Մինի խաղ]
+Էկրանին պատահական օրինակ «a + b = ?» (1-20)։ Ձևով ուղարկիր պատասխանը։ Ճիշտ դեպքում +1 միավոր և նոր օրինակ, սխալի դեպքում՝ «❌ Փորձիր նորից»։
+html:
+<h2 id="q"></h2>
+<form><input><button>OK</button></form>
+<p id="msg"></p>
+<h3>0</h3>
+end
+sol:
+let a = 0;
+let b = 0;
+let score = 0;
+function newQ() {
+  a = Math.floor(Math.random() * 20) + 1;
+  b = Math.floor(Math.random() * 20) + 1;
+  document.querySelector("#q").innerHTML = `${a} + ${b} = ?`;
+}
+newQ();
+document.querySelector("form").addEventListener("submit", function (e) {
+  e.preventDefault();
+  const inp = document.querySelector("input");
+  if (Number(inp.value) === a + b) {
+    score++;
+    document.querySelector("h3").innerHTML = score;
+    document.querySelector("#msg").innerHTML = "✅";
+    newQ();
+  } else {
+    document.querySelector("#msg").innerHTML = "❌ Փորձիր նորից";
+  }
+  inp.value = "";
+});
+end
+test:
+type("input", "999");
+submit("form");
+eq($("#msg").innerHTML, "❌ Փորձիր նորից");
+const parts = $("#q").innerHTML.split(" ");
+type("input", String(Number(parts[0]) + Number(parts[2])));
+submit("form");
+eq($("h3").innerHTML, "1");
+end
+@ Ձևերի մրցույթ [kind:Արագության մրցույթ] [min:7]
+Ո՞վ ամենաարագը կգրի։ Գրանցման ձև՝ մականուն, գաղտնաբառ (≥6), «Ընդունում եմ կանոնները» checkbox։ Ուղարկելիս ստուգիր բոլորը և ցույց տուր առաջին սխալը կամ «Բարի գալուստ, ...»։
+html:
+<form><input id="u"><input type="password" id="p"><label><input type="checkbox" id="ok"> Ընդունում եմ</label><button>OK</button></form>
+<p></p>
+end
+sol:
+document.querySelector("form").addEventListener("submit", function (e) {
+  e.preventDefault();
+  const u = document.querySelector("#u").value;
+  const p = document.querySelector("#p").value;
+  const msg = document.querySelector("p");
+  if (u === "") {
+    msg.innerHTML = "Գրիր մականունը";
+  } else if (p.length < 6) {
+    msg.innerHTML = "Գաղտնաբառը կարճ է";
+  } else if (!document.querySelector("#ok").checked) {
+    msg.innerHTML = "Ընդունիր կանոնները";
+  } else {
+    msg.innerHTML = `Բարի գալուստ, ${u}`;
+  }
+});
+end
+test:
+submit("form");
+eq($("p").innerHTML, "Գրիր մականունը");
+type("#u", "Fox");
+type("#p", "123");
+submit("form");
+eq($("p").innerHTML, "Գաղտնաբառը կարճ է");
+type("#p", "123456");
+click("#ok");
+submit("form");
+eq($("p").innerHTML, "Բարի գալուստ, Fox");
+end
+@ Իմ հարցաշարը [kind:Ազատ թեմա]
+Ստեղծիր հարցաշար քո դասարանի համար (5 դաշտ տարբեր տեսակի)։ Ուղարկելիս ստուգիր և պատասխանները ցույց տուր գեղեցիկ քարտով։

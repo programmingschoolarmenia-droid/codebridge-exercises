@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<title>Բեռնում</title>
+<style>
+.load { padding: 50px; background-color: #1b1f25; border-radius: 16px; display: flex; justify-content: center; }
+.a { width: 40px; height: 40px; margin: 10px; background-color: #3399ff; border-radius: 20px; animation: jump 0.9s infinite; }
+.b { width: 40px; height: 40px; margin: 10px; background-color: #ff9933; border-radius: 20px; animation: jump 0.9s infinite 0.2s; }
+.c { width: 40px; height: 40px; margin: 10px; background-color: white; border-radius: 20px; animation: jump 0.9s infinite 0.4s; }
+@keyframes jump {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(0, -30px); }
+  100% { transform: translate(0, 0); }
+}
+</style>
+</head>
+<body>
+<div class="load">
+  <div class="a"></div>
+  <div class="b"></div>
+  <div class="c"></div>
+</div>
+</body>
+</html>

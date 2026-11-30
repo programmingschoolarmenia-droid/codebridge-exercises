@@ -1,0 +1,612 @@
+# easy
+@ Պահիր սիրելի կենդանին
+Պահիր «pet» = «🐱» և `h1`-ում ցույց տուր պահվածը։
+html:
+<h1></h1>
+end
+sol:
+localStorage.setItem("pet", "🐱");
+document.querySelector("h1").innerHTML = localStorage.getItem("pet");
+end
+test:
+eq($("h1").innerHTML, "🐱");
+eq(localStorage.getItem("pet"), "🐱");
+end
+@ Եթե չկա՝ null
+Կարդա «nothing» բանալին և `p`-ում գրիր «Ոչինչ չկա», եթե արդյունքը `null` է։
+html:
+<p></p>
+end
+sol:
+if (localStorage.getItem("nothing") === null) {
+  document.querySelector("p").innerHTML = "Ոչինչ չկա";
+}
+end
+test:
+eq($("p").innerHTML, "Ոչինչ չկա");
+end
+@ Հիշիր քաղաքը
+Ինփութ և «Պահել» կոճակ։ Պահված քաղաքը էջը բացելիս գրվում է `p`-ում։
+html:
+<input>
+<button>Պահել</button>
+<p></p>
+end
+sol:
+const p = document.querySelector("p");
+if (localStorage.getItem("city") !== null) {
+  p.innerHTML = localStorage.getItem("city");
+}
+document.querySelector("button").onclick = function () {
+  localStorage.setItem("city", document.querySelector("input").value);
+};
+end
+test:
+type("input", "Գյումրի");
+click("button");
+---
+eq($("p").innerHTML, "Գյումրի");
+end
+@ Հիշող կոճակի սեղմումներ
+Կոճակ «+1» և `span`։ Թիվը պահվում է, թարմացնելուց հետո շարունակվում է։
+html:
+<button>+1</button> <span>0</span>
+end
+sol:
+let n = Number(localStorage.getItem("clicks"));
+document.querySelector("span").innerHTML = n;
+document.querySelector("button").onclick = function () {
+  n++;
+  localStorage.setItem("clicks", n);
+  document.querySelector("span").innerHTML = n;
+};
+end
+test:
+click("button");
+click("button");
+---
+eq($("span").innerHTML, "2");
+click("button");
+eq($("span").innerHTML, "3");
+end
+@ Մոռացիր ինձ
+«Մոռանալ» կոճակը `removeItem("name")` է անում և `p`-ում գրում «Մոռացա 🙈»։
+html:
+<button>Մոռանալ</button>
+<p></p>
+end
+sol:
+localStorage.setItem("name", "Աննա");
+document.querySelector("button").onclick = function () {
+  localStorage.removeItem("name");
+  document.querySelector("p").innerHTML = "Մոռացա 🙈";
+};
+end
+test:
+click("button");
+eq(localStorage.getItem("name"), null);
+eq($("p").innerHTML, "Մոռացա 🙈");
+end
+@ Միշտ տեքստ
+Պահիր թիվ 5, կարդա և տպիր `typeof`-ը։ Հետո `Number`-ով դարձրու թիվ և տպիր `typeof`։
+html:
+<p></p>
+end
+sol:
+localStorage.setItem("n", 5);
+const v = localStorage.getItem("n");
+console.log(typeof v);
+console.log(typeof Number(v));
+end
+test:
+eq(logs.join(","), "string,number");
+end
+@ JSON զանգված
+`fruits = ["🍎", "🍌"]`։ Պահիր `JSON.stringify`-ով, կարդա `JSON.parse`-ով և տպիր երկրորդ տարրը։
+html:
+<p></p>
+end
+sol:
+const fruits = ["🍎", "🍌"];
+localStorage.setItem("fruits", JSON.stringify(fruits));
+const back = JSON.parse(localStorage.getItem("fruits"));
+console.log(back[1]);
+end
+test:
+eq(logs[0], "🍌");
+end
+@ JSON օբյեկտ
+`player = { nick: "Fox", level: 3 }`։ Պահիր, կարդա և `h2`-ում գրիր «Fox — մակարդակ 3»։
+html:
+<h2></h2>
+end
+sol:
+const player = { nick: "Fox", level: 3 };
+localStorage.setItem("player", JSON.stringify(player));
+const p = JSON.parse(localStorage.getItem("player"));
+document.querySelector("h2").innerHTML = `${p.nick} — մակարդակ ${p.level}`;
+end
+test:
+eq($("h2").innerHTML, "Fox — մակարդակ 3");
+end
+@ Առանց JSON-ի սխալ
+Պահիր `[1, 2, 3]`-ը առանց `JSON.stringify`-ի։ Կարդա և տպիր արդյունքը և նրա `typeof`-ը։
+html:
+<p></p>
+end
+sol:
+localStorage.setItem("arr", [1, 2, 3]);
+const v = localStorage.getItem("arr");
+console.log(v);
+console.log(typeof v);
+end
+test:
+eq(logs.join("|"), "1,2,3|string");
+end
+@ Հիշիր ֆոնի գույնը
+3 կոճակ (red, green, blue)։ Սեղմելիս ֆոնը փոխվում է և գույնը պահվում։ Թարմացնելուց հետո ֆոնը նույնն է։
+html:
+<button id="red">Կարմիր</button><button id="green">Կանաչ</button><button id="blue">Կապույտ</button>
+end
+sol:
+const saved = localStorage.getItem("bg");
+if (saved !== null) {
+  document.querySelector("body").style.backgroundColor = saved;
+}
+function setBg(c) {
+  document.querySelector("body").style.backgroundColor = c;
+  localStorage.setItem("bg", c);
+}
+document.querySelector("#red").onclick = function () {
+  setBg("red");
+};
+document.querySelector("#green").onclick = function () {
+  setBg("green");
+};
+document.querySelector("#blue").onclick = function () {
+  setBg("blue");
+};
+end
+test:
+click("#green");
+---
+eq(document.body.style.backgroundColor, "green");
+end
+@ Լավագույն արդյունքը պահիր
+Ինփութ միավորի համար և «Պահել» կոճակ։ Պահիր միայն եթե նախորդ ռեկորդից մեծ է։ `p`-ում ցույց տուր ռեկորդը։
+html:
+<input>
+<button>Պահել</button>
+<p>Ռեկորդ՝ 0</p>
+end
+sol:
+let best = Number(localStorage.getItem("best"));
+document.querySelector("p").innerHTML = `Ռեկորդ՝ ${best}`;
+document.querySelector("button").onclick = function () {
+  const s = Number(document.querySelector("input").value);
+  if (s > best) {
+    best = s;
+    localStorage.setItem("best", best);
+  }
+  document.querySelector("p").innerHTML = `Ռեկորդ՝ ${best}`;
+};
+end
+test:
+type("input", "50");
+click("button");
+type("input", "30");
+click("button");
+eq($("p").innerHTML, "Ռեկորդ՝ 50");
+---
+eq($("p").innerHTML, "Ռեկորդ՝ 50");
+end
+@ Այցելությունների հաշիվ բառերով
+Ամեն բացելիս ավելացրու այցերը։ Առաջին անգամ՝ «Բարի գալուստ 👋», հաջորդներին՝ «Բարի վերադարձ, 2-րդ այց»։
+html:
+<h2></h2>
+end
+sol:
+let visits = Number(localStorage.getItem("visits")) + 1;
+localStorage.setItem("visits", visits);
+if (visits === 1) {
+  document.querySelector("h2").innerHTML = "Բարի գալուստ 👋";
+} else {
+  document.querySelector("h2").innerHTML = `Բարի վերադարձ, ${visits}-րդ այց`;
+}
+end
+test:
+eq($("h2").innerHTML, "Բարի գալուստ 👋");
+---
+eq($("h2").innerHTML, "Բարի վերադարձ, 2-րդ այց");
+end
+@ Ավելացրու պահված ցուցակին
+Ինփութ և կոճակ։ Ամեն սեղմելիս գրածը ավելանում է պահված զանգվածին, իսկ `p`-ում երևում է քանակը։
+html:
+<input>
+<button>Ավելացնել</button>
+<p>0</p>
+end
+sol:
+let list = JSON.parse(localStorage.getItem("list"));
+if (list === null) {
+  list = [];
+}
+document.querySelector("p").innerHTML = list.length;
+document.querySelector("button").onclick = function () {
+  list.push(document.querySelector("input").value);
+  localStorage.setItem("list", JSON.stringify(list));
+  document.querySelector("p").innerHTML = list.length;
+};
+end
+test:
+type("input", "Ա");
+click("button");
+type("input", "Բ");
+click("button");
+---
+eq($("p").innerHTML, "2");
+end
+@ Հիշիր ընտրած թիմը
+`select` 3 թիմով։ Ընտրելիս (`change`) պահիր, իսկ բացելիս վերականգնիր ընտրությունը և `h2`-ում գրիր «Իմ թիմը՝ ...»։
+html:
+<select><option>Արարատ</option><option>Փյունիկ</option><option>Շիրակ</option></select>
+<h2></h2>
+end
+sol:
+const sel = document.querySelector("select");
+const saved = localStorage.getItem("team");
+if (saved !== null) {
+  sel.value = saved;
+  document.querySelector("h2").innerHTML = `Իմ թիմը՝ ${saved}`;
+}
+sel.addEventListener("change", function () {
+  localStorage.setItem("team", sel.value);
+  document.querySelector("h2").innerHTML = `Իմ թիմը՝ ${sel.value}`;
+});
+end
+test:
+type("select", "Շիրակ");
+---
+eq($("select").value, "Շիրակ");
+eq($("h2").innerHTML, "Իմ թիմը՝ Շիրակ");
+end
+@ Պահիր տեքստի չափը
+«A+» և «A−» կոճակներ։ Տառաչափը (սկզբում 16) պահվում է և վերականգնվում։
+html:
+<p>Տեքստ</p>
+<button id="up">A+</button><button id="down">A−</button>
+end
+sol:
+let size = Number(localStorage.getItem("size"));
+if (size === 0) {
+  size = 16;
+}
+const p = document.querySelector("p");
+p.style.fontSize = size + "px";
+function apply() {
+  p.style.fontSize = size + "px";
+  localStorage.setItem("size", size);
+}
+document.querySelector("#up").onclick = function () {
+  size += 2;
+  apply();
+};
+document.querySelector("#down").onclick = function () {
+  size -= 2;
+  apply();
+};
+end
+test:
+click("#up");
+click("#up");
+---
+eq($("p").style.fontSize, "20px");
+end
+@ Լրացրու JSON-ը [kind:Լրացրու բացերը]
+Լրացրու, որ օբյեկտը պահվի և կարդացվի։
+code:
+const cat = { name: "Մուրկա" };
+localStorage.setItem("cat", JSON.___(cat));
+const c = JSON.___(localStorage.___("cat"));
+document.querySelector("p").innerHTML = c.name;
+end
+html:
+<p></p>
+end
+sol:
+const cat = { name: "Մուրկա" };
+localStorage.setItem("cat", JSON.stringify(cat));
+const c = JSON.parse(localStorage.getItem("cat"));
+document.querySelector("p").innerHTML = c.name;
+end
+test:
+eq($("p").innerHTML, "Մուրկա");
+end
+# medium
+@ Հիշող նշումների տետր
+`textarea` և «Պահել» կոճակ։ Պահված տեքստը էջը բացելիս վերադառնում է textarea, իսկ «Ջնջել»-ը մաքրում է և՛ դաշտը, և՛ պահոցը։
+html:
+<textarea></textarea>
+<button id="save">Պահել</button>
+<button id="del">Ջնջել</button>
+end
+sol:
+const t = document.querySelector("textarea");
+if (localStorage.getItem("note") !== null) {
+  t.value = localStorage.getItem("note");
+}
+document.querySelector("#save").onclick = function () {
+  localStorage.setItem("note", t.value);
+};
+document.querySelector("#del").onclick = function () {
+  t.value = "";
+  localStorage.removeItem("note");
+};
+end
+test:
+type("textarea", "Գնել հաց");
+click("#save");
+---
+eq($("textarea").value, "Գնել հաց");
+click("#del");
+---
+eq($("textarea").value, "");
+end
+@ Խաղի պրոֆիլ
+Ինփութներ՝ մականուն և սիրելի գույն, «Պահել»։ Պահիր որպես մեկ օբյեկտ JSON-ով։ Բացելիս `h2`-ում «👤 Fox», իսկ `h2`-ի գույնը՝ պահված գույնը։
+html:
+<input id="nick">
+<input id="color">
+<button>Պահել</button>
+<h2></h2>
+end
+sol:
+const h = document.querySelector("h2");
+const saved = JSON.parse(localStorage.getItem("profile"));
+if (saved !== null) {
+  h.innerHTML = `👤 ${saved.nick}`;
+  h.style.color = saved.color;
+}
+document.querySelector("button").onclick = function () {
+  const profile = { nick: document.querySelector("#nick").value, color: document.querySelector("#color").value };
+  localStorage.setItem("profile", JSON.stringify(profile));
+};
+end
+test:
+type("#nick", "Fox");
+type("#color", "orange");
+click("button");
+---
+eq($("h2").innerHTML, "👤 Fox");
+eq($("h2").style.color, "orange");
+end
+@ Մրգերի ընտրյալներ
+3 կոճակ (🍎 🍌 🍇)։ Սեղմելիս միրգը ավելանում է ընտրյալներին (առանց կրկնության՝ ցիկլով ստուգիր)։ `p`-ում ցույց տուր ընտրյալները, որոնք պահվում են։
+html:
+<button id="a">🍎</button><button id="b">🍌</button><button id="c">🍇</button>
+<p></p>
+end
+sol:
+let favs = JSON.parse(localStorage.getItem("favs"));
+if (favs === null) {
+  favs = [];
+}
+function show() {
+  let s = "";
+  favs.forEach(function (f) {
+    s += f;
+  });
+  document.querySelector("p").innerHTML = s;
+}
+function add(f) {
+  let has = false;
+  favs.forEach(function (x) {
+    if (x === f) {
+      has = true;
+    }
+  });
+  if (!has) {
+    favs.push(f);
+    localStorage.setItem("favs", JSON.stringify(favs));
+  }
+  show();
+}
+show();
+document.querySelector("#a").onclick = function () {
+  add("🍎");
+};
+document.querySelector("#b").onclick = function () {
+  add("🍌");
+};
+document.querySelector("#c").onclick = function () {
+  add("🍇");
+};
+end
+test:
+click("#c");
+click("#a");
+click("#c");
+eq($("p").innerHTML, "🍇🍎");
+---
+eq($("p").innerHTML, "🍇🍎");
+end
+@ Ամենօրյա քայլեր
+Ինփութ քայլերի համար և «Ավելացնել»։ Ամեն օրվա քայլերը պահվում են զանգվածում։ `p`-ում ցույց տուր ընդհանուրը և միջինը։
+html:
+<input>
+<button>Ավելացնել</button>
+<p></p>
+end
+sol:
+let days = JSON.parse(localStorage.getItem("steps"));
+if (days === null) {
+  days = [];
+}
+function show() {
+  let sum = 0;
+  days.forEach(function (d) {
+    sum += d;
+  });
+  if (days.length === 0) {
+    document.querySelector("p").innerHTML = "Տվյալ չկա";
+  } else {
+    document.querySelector("p").innerHTML = `Ընդամենը՝ ${sum}, միջինը՝ ${Math.round(sum / days.length)}`;
+  }
+}
+show();
+document.querySelector("button").onclick = function () {
+  days.push(Number(document.querySelector("input").value));
+  localStorage.setItem("steps", JSON.stringify(days));
+  show();
+};
+end
+test:
+eq($("p").innerHTML, "Տվյալ չկա");
+type("input", "4000");
+click("button");
+type("input", "6000");
+click("button");
+---
+eq($("p").innerHTML, "Ընդամենը՝ 10000, միջինը՝ 5000");
+end
+@ Լեզվի ընտրություն պահվող
+2 կոճակ «ՀԱՅ» և «ENG»։ `h1`-ը ցույց է տալիս «Բարև» կամ «Hello»։ Ընտրությունը պահվում է։
+html:
+<button id="hy">ՀԱՅ</button><button id="en">ENG</button>
+<h1></h1>
+end
+sol:
+let lang = localStorage.getItem("lang");
+if (lang === null) {
+  lang = "hy";
+}
+function show() {
+  if (lang === "hy") {
+    document.querySelector("h1").innerHTML = "Բարև";
+  } else {
+    document.querySelector("h1").innerHTML = "Hello";
+  }
+}
+show();
+document.querySelector("#hy").onclick = function () {
+  lang = "hy";
+  localStorage.setItem("lang", lang);
+  show();
+};
+document.querySelector("#en").onclick = function () {
+  lang = "en";
+  localStorage.setItem("lang", lang);
+  show();
+};
+end
+test:
+eq($("h1").innerHTML, "Բարև");
+click("#en");
+---
+eq($("h1").innerHTML, "Hello");
+end
+# extra
+@ Ի՞նչ կլինի թարմացնելիս [kind:Գուշակիր արդյունքը]
+Էջը բացում ենք 3 անգամ։ Ի՞նչ կգրվի `p`-ում 3-րդ անգամ։
+code:
+let s = localStorage.getItem("s");
+if (s === null) {
+  s = "";
+}
+s = s + "⭐";
+localStorage.setItem("s", s);
+document.querySelector("p").innerHTML = s;
+end
+html:
+<p></p>
+end
+test:
+---
+---
+eq($("p").innerHTML, "⭐⭐⭐");
+end
+@ Չհիշող հաշվիչ [kind:Գտիր սխալը]
+Հաշվիչը թարմացնելուց հետո պետք է շարունակվի, բայց ցույց է տալիս «0» կամ «01»։ Գտիր 3 սխալը։
+code:
+let n = localStorage.getItem("n");
+document.querySelector("span").innerHTML = n;
+document.querySelector("button").onclick = function () {
+  n = n + 1;
+  localStorage.setItem(n, "n");
+  document.querySelector("span").innerHTML = n;
+};
+end
+html:
+<button>+1</button> <span>0</span>
+end
+sol:
+let n = Number(localStorage.getItem("n"));
+document.querySelector("span").innerHTML = n;
+document.querySelector("button").onclick = function () {
+  n = n + 1;
+  localStorage.setItem("n", n);
+  document.querySelector("span").innerHTML = n;
+};
+end
+test:
+click("button");
+click("button");
+---
+eq($("span").innerHTML, "2");
+end
+@ Ամենօրյա խնդիր [kind:Մինի խաղ]
+«Կերակրել 🐶» կոճակ։ Շունը սոված է, եթե կերակրելուց անցել է 3 սեղմումից ավել «Ժամանակ ⏰» կոճակի։ Վիճակը (`hunger` թիվ) պահվում է։
+html:
+<button id="feed">Կերակրել 🐶</button>
+<button id="time">Ժամանակ ⏰</button>
+<h2></h2>
+end
+sol:
+let hunger = Number(localStorage.getItem("hunger"));
+function show() {
+  if (hunger > 3) {
+    document.querySelector("h2").innerHTML = "😢 Սոված եմ";
+  } else {
+    document.querySelector("h2").innerHTML = "😊 Կուշտ եմ";
+  }
+  localStorage.setItem("hunger", hunger);
+}
+show();
+document.querySelector("#feed").onclick = function () {
+  hunger = 0;
+  show();
+};
+document.querySelector("#time").onclick = function () {
+  hunger++;
+  show();
+};
+end
+test:
+for (let i = 0; i < 4; i++) click("#time");
+eq($("h2").innerHTML, "😢 Սոված եմ");
+---
+eq($("h2").innerHTML, "😢 Սոված եմ");
+click("#feed");
+eq($("h2").innerHTML, "😊 Կուշտ եմ");
+end
+@ Պահպանման մրցույթ [kind:Արագության մրցույթ] [min:6]
+Ո՞վ ամենաարագը կգրի։ Ինփութ անվան համար, որը գրելու ընթացքում (`input`) պահվում է և թարմացնելուց հետո մնում է ինփութում։
+html:
+<input>
+end
+sol:
+const inp = document.querySelector("input");
+if (localStorage.getItem("draft") !== null) {
+  inp.value = localStorage.getItem("draft");
+}
+inp.addEventListener("input", function () {
+  localStorage.setItem("draft", inp.value);
+});
+end
+test:
+type("input", "Լևոն");
+---
+eq($("input").value, "Լևոն");
+end
+@ Իմ հիշող օրագիրը [kind:Ազատ թեմա]
+Ստեղծիր օրագիր, որը պահում է գրառումները (ամսաթիվ + տեքստ + տրամադրություն) օբյեկտների զանգվածով և բացելիս ցույց է տալիս բոլորը։

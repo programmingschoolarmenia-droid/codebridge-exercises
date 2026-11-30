@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<title>Թռչող հրթիռ</title>
+<style>
+.sky { position: relative; width: 400px; height: 300px; background-color: #0d1b3e; border-radius: 16px; }
+.rocket { position: absolute; left: 160px; top: 200px; width: 80px; animation: fly 3s infinite; }
+.s1 { position: absolute; top: 30px; left: 40px; width: 30px; animation: twinkle 1s infinite alternate; }
+.s2 { position: absolute; top: 80px; left: 320px; width: 24px; animation: twinkle 1.4s infinite alternate; }
+@keyframes fly { from { transform: translateY(0px); } to { transform: translateY(-170px); } }
+@keyframes twinkle { from { opacity: 1; } to { opacity: 0.2; } }
+</style>
+</head>
+<body>
+<div class="sky">
+  <img class="s1" src="../../../assets/star.svg" alt="">
+  <img class="s2" src="../../../assets/star.svg" alt="">
+  <img class="rocket" src="../../../assets/rocket.svg" alt="">
+</div>
+</body>
+</html>

@@ -1,0 +1,710 @@
+# easy
+@ Մեծը երկուսից
+Գրիր `max(a, b)` առանց `Math.max`-ի։ Տպիր `max(3, 9)`։
+> => 9
+sol:
+const max = (a, b) => a > b ? a : b;
+console.log(max(3, 9));
+end
+@ Ամենափոքրը 3-ից
+Գրիր `min3(a, b, c)` առանց `Math`-ի։ Տպիր `min3(5, 2, 8)`։
+> => 2
+sol:
+function min3(a, b, c) {
+  let m = a;
+  if (b < m) {
+    m = b;
+  }
+  if (c < m) {
+    m = c;
+  }
+  return m;
+}
+console.log(min3(5, 2, 8));
+end
+@ Զանգվածի գումարը
+Գրիր `sum(arr)`։ Տպիր `[3, 5, 7]`-ի համար։
+> => 15
+sol:
+function sum(arr) {
+  let s = 0;
+  arr.forEach((n) => {
+    s += n;
+  });
+  return s;
+}
+console.log(sum([3, 5, 7]));
+end
+@ Միջինը
+Գրիր `avg(arr)`՝ օգտագործելով նախորդ `sum`-ը։ Տպիր `[2, 4, 6, 8]`-ի միջինը։
+> => 5
+sol:
+function sum(arr) {
+  let s = 0;
+  arr.forEach((n) => {
+    s += n;
+  });
+  return s;
+}
+const avg = (arr) => sum(arr) / arr.length;
+console.log(avg([2, 4, 6, 8]));
+end
+@ Ամենամեծը զանգվածում
+Գրիր `maxOf(arr)` ցիկլով։ Տպիր `[4, 19, 7, 23, 11]`։
+> => 23
+sol:
+function maxOf(arr) {
+  let m = arr[0];
+  for (let i = 1; i < arr.length; i++) {
+    if (arr[i] > m) {
+      m = arr[i];
+    }
+  }
+  return m;
+}
+console.log(maxOf([4, 19, 7, 23, 11]));
+end
+@ Ամենափոքրի ինդեքսը
+Գրիր `minIndex(arr)`, որը վերադարձնում է ամենափոքրի ինդեքսը։ Տպիր `[5, 3, 9, 1, 7]`։
+> => 3
+sol:
+function minIndex(arr) {
+  let k = 0;
+  for (let i = 1; i < arr.length; i++) {
+    if (arr[i] < arr[k]) {
+      k = i;
+    }
+  }
+  return k;
+}
+console.log(minIndex([5, 3, 9, 1, 7]));
+end
+@ Հաշվիր տարրը
+Գրիր `count(arr, x)`։ Տպիր՝ քանի 2 կա `[1, 2, 2, 3, 2]`-ում։
+> => 3
+sol:
+function count(arr, x) {
+  let c = 0;
+  arr.forEach((n) => {
+    if (n === x) {
+      c++;
+    }
+  });
+  return c;
+}
+console.log(count([1, 2, 2, 3, 2], 2));
+end
+@ Գծային որոնում
+Գրիր `find(arr, x)`, որը վերադարձնում է ինդեքսը կամ -1։ Տպիր 7-ի և 4-ի համար `[3, 7, 9]`-ում։
+> => 1 | -1
+sol:
+function find(arr, x) {
+  for (let i = 0; i < arr.length; i++) {
+    if (arr[i] === x) {
+      return i;
+    }
+  }
+  return -1;
+}
+console.log(find([3, 7, 9], 7));
+console.log(find([3, 7, 9], 4));
+end
+@ Շրջիր զանգվածը
+Գրիր `reverse(arr)` առանց պատրաստի մեթոդի։ Տպիր `[1, 2, 3, 4]`։
+> => [4, 3, 2, 1]
+sol:
+function reverse(arr) {
+  let r = [];
+  for (let i = arr.length - 1; i >= 0; i--) {
+    r.push(arr[i]);
+  }
+  return r;
+}
+console.log(reverse([1, 2, 3, 4]));
+end
+@ Ֆակտորիալ
+Գրիր `fact(n)` ցիկլով։ Տպիր 6-ի համար։
+> => 720
+sol:
+function fact(n) {
+  let p = 1;
+  for (let i = 2; i <= n; i++) {
+    p *= i;
+  }
+  return p;
+}
+console.log(fact(6));
+end
+@ Ֆիբոնաչի
+Տպիր Ֆիբոնաչիի առաջին 10 թիվը մեկ տողում՝ `join(" ")`։
+> => 1 1 2 3 5 8 13 21 34 55
+sol:
+let f = [1, 1];
+for (let i = 2; i < 10; i++) {
+  f.push(f[i - 1] + f[i - 2]);
+}
+console.log(f.join(" "));
+end
+@ Պարզ թիվ
+Գրիր `isPrime(n)`։ Տպիր 17 և 21։
+> => true | false
+sol:
+function isPrime(n) {
+  if (n < 2) {
+    return false;
+  }
+  for (let i = 2; i * i <= n; i++) {
+    if (n % i === 0) {
+      return false;
+    }
+  }
+  return true;
+}
+console.log(isPrime(17));
+console.log(isPrime(21));
+end
+@ Թվանշանների գումար
+Գրիր `digits(n)`՝ `String`-ի փոխարեն `split`-ով (`(n + "").split("")`)։ Տպիր 4096։
+> => 19
+sol:
+function digits(n) {
+  let s = 0;
+  (n + "").split("").forEach((d) => {
+    s += Number(d);
+  });
+  return s;
+}
+console.log(digits(4096));
+end
+@ Թվի պալինդրոմ
+Գրիր `isPal(n)`։ Տպիր 1221 և 1234։
+> => true | false
+sol:
+function isPal(n) {
+  let a = (n + "").split("");
+  let r = [];
+  for (let i = a.length - 1; i >= 0; i--) {
+    r.push(a[i]);
+  }
+  return r.join("") === n + "";
+}
+console.log(isPal(1221));
+console.log(isPal(1234));
+end
+@ Զույգերը առանձին
+Գրիր `evens(arr)`, որը վերադարձնում է միայն զույգերը։ Տպիր `[1, 2, 3, 4, 5, 6]`։
+> => [2, 4, 6]
+sol:
+function evens(arr) {
+  let r = [];
+  arr.forEach((n) => {
+    if (n % 2 === 0) {
+      r.push(n);
+    }
+  });
+  return r;
+}
+console.log(evens([1, 2, 3, 4, 5, 6]));
+end
+@ Ամեն մեկը կրկնապատկիր
+Գրիր `doubleAll(arr)`, որը վերադարձնում է նոր զանգված։ Տպիր `[1, 2, 3]`։
+> => [2, 4, 6]
+sol:
+function doubleAll(arr) {
+  let r = [];
+  arr.forEach((n) => r.push(n * 2));
+  return r;
+}
+console.log(doubleAll([1, 2, 3]));
+end
+@ Կրկնությունները հեռացրու
+Գրիր `unique(arr)`։ Տպիր `[3, 1, 3, 2, 1]`։
+> => [3, 1, 2]
+sol:
+function unique(arr) {
+  let r = [];
+  arr.forEach((n) => {
+    if (!r.includes(n)) {
+      r.push(n);
+    }
+  });
+  return r;
+}
+console.log(unique([3, 1, 3, 2, 1]));
+end
+@ Միացրու 2 զանգված
+Գրիր `merge(a, b)` առանց պատրաստի մեթոդի։ Տպիր `[1, 2]` և `[3, 4]`։
+> => [1, 2, 3, 4]
+sol:
+function merge(a, b) {
+  let r = [];
+  a.forEach((x) => r.push(x));
+  b.forEach((x) => r.push(x));
+  return r;
+}
+console.log(merge([1, 2], [3, 4]));
+end
+@ Ընդհանուր տարրեր
+Գրիր `common(a, b)`։ Տպիր `[1, 2, 3, 4]` և `[3, 4, 5]`։
+> => [3, 4]
+sol:
+function common(a, b) {
+  let r = [];
+  a.forEach((x) => {
+    if (b.includes(x)) {
+      r.push(x);
+    }
+  });
+  return r;
+}
+console.log(common([1, 2, 3, 4], [3, 4, 5]));
+end
+@ ԱԸԲ Էվկլիդեսով
+Գրիր `gcd(a, b)`՝ `while (b !== 0) { let t = b; b = a % b; a = t; }`։ Տպիր `gcd(48, 36)`։
+> => 12
+sol:
+function gcd(a, b) {
+  while (b !== 0) {
+    let t = b;
+    b = a % b;
+    a = t;
+  }
+  return a;
+}
+console.log(gcd(48, 36));
+end
+@ Աստիճան ցիկլով
+Գրիր `power(a, n)` առանց `Math.pow`-ի։ Տպիր `power(3, 4)`։
+> => 81
+sol:
+function power(a, n) {
+  let p = 1;
+  for (let i = 0; i < n; i++) {
+    p *= a;
+  }
+  return p;
+}
+console.log(power(3, 4));
+end
+@ Տարրերի հաճախականություն
+`["ա", "բ", "ա", "գ", "ա"]`։ Ամեն տարբեր տառի համար տպիր քանակը՝ `ա 3`։
+> => ա 3 | բ 1 | գ 1
+sol:
+let a = ["ա", "բ", "ա", "գ", "ա"];
+let seen = [];
+a.forEach((x) => {
+  if (!seen.includes(x)) {
+    seen.push(x);
+    let c = 0;
+    a.forEach((y) => {
+      if (y === x) {
+        c++;
+      }
+    });
+    console.log(x, c);
+  }
+});
+end
+@ Բառի տառերի հաշիվ
+Գրիր `countLetter(word, l)`։ Տպիր՝ քանի «ա» կա «անանաս»-ում։
+> => 3
+sol:
+const countLetter = (word, l) => {
+  let c = 0;
+  word.split("").forEach((x) => {
+    if (x === l) {
+      c++;
+    }
+  });
+  return c;
+};
+console.log(countLetter("անանաս", "ա"));
+end
+@ Անագրամ
+Բառերը անագրամ են, եթե նույն տառերից են։ Ստուգիր «կատու» և «տուկա»՝ ամեն տառի քանակը համեմատելով։
+> => true
+sol:
+function countOf(w, l) {
+  let c = 0;
+  w.split("").forEach((x) => {
+    if (x === l) {
+      c++;
+    }
+  });
+  return c;
+}
+function isAnagram(a, b) {
+  if (a.length !== b.length) {
+    return false;
+  }
+  let ok = true;
+  a.split("").forEach((l) => {
+    if (countOf(a, l) !== countOf(b, l)) {
+      ok = false;
+    }
+  });
+  return ok;
+}
+console.log(isAnagram("կատու", "տուկա"));
+end
+@ Տեղափոխիր երկու տարր
+Գրիր `swap(arr, i, j)`, որը փոխում է երկու տարրի տեղերը։ Տպիր `swap([1, 2, 3], 0, 2)`։
+> => [3, 2, 1]
+sol:
+function swap(arr, i, j) {
+  let t = arr[i];
+  arr[i] = arr[j];
+  arr[j] = t;
+  return arr;
+}
+console.log(swap([1, 2, 3], 0, 2));
+end
+@ Պտտիր զանգվածը
+Գրիր `rotate(arr)`, որը վերջին տարրը տեղափոխում է սկիզբ (`pop`, `splice`)։ Տպիր `[1, 2, 3, 4]`։
+> => [4, 1, 2, 3]
+sol:
+function rotate(arr) {
+  let last = arr.pop();
+  arr.splice(0, 0, last);
+  return arr;
+}
+console.log(rotate([1, 2, 3, 4]));
+end
+@ Կարգավորված է՞
+Գրիր `isSorted(arr)`։ Տպիր `[1, 3, 5]` և `[1, 5, 3]`։
+> => true | false
+sol:
+function isSorted(arr) {
+  for (let i = 1; i < arr.length; i++) {
+    if (arr[i] < arr[i - 1]) {
+      return false;
+    }
+  }
+  return true;
+}
+console.log(isSorted([1, 3, 5]));
+console.log(isSorted([1, 5, 3]));
+end
+@ Երկրորդ մեծը
+Գրիր `secondMax(arr)`։ Տպիր `[5, 9, 2, 7]`։
+> => 7
+sol:
+function secondMax(arr) {
+  let a = arr[0];
+  let b = arr[0];
+  arr.forEach((n) => {
+    if (n > a) {
+      b = a;
+      a = n;
+    }
+  });
+  arr.forEach((n) => {
+    if (n !== a && (b === a || n > b)) {
+      b = n;
+    }
+  });
+  return b;
+}
+console.log(secondMax([5, 9, 2, 7]));
+end
+@ Բազմապատիկների գումար
+Գտիր 1-ից 100 թվերի գումարը, որոնք բաժանվում են 3-ի կամ 5-ի։
+> => 2418
+sol:
+let s = 0;
+for (let i = 1; i <= 100; i++) {
+  if (i % 3 === 0 || i % 5 === 0) {
+    s += i;
+  }
+}
+console.log(s);
+end
+# medium
+@ Պղպջակային դասավորություն
+Գրիր `bubbleSort(arr)`։ Կրկնիր ցիկլը՝ համեմատելով կից տարրերը և փոխելով տեղերը, եթե ձախը մեծ է։ Տպիր `[5, 1, 4, 2, 8]`։
+> => [1, 2, 4, 5, 8]
+sol:
+function bubbleSort(arr) {
+  for (let i = 0; i < arr.length; i++) {
+    for (let j = 0; j < arr.length - 1 - i; j++) {
+      if (arr[j] > arr[j + 1]) {
+        let t = arr[j];
+        arr[j] = arr[j + 1];
+        arr[j + 1] = t;
+      }
+    }
+  }
+  return arr;
+}
+console.log(bubbleSort([5, 1, 4, 2, 8]));
+end
+@ Ընտրության դասավորություն
+Գրիր `selectionSort(arr)`։ Ամեն քայլում գտիր մնացածներից ամենափոքրը և դիր իր տեղը։ Տպիր `[64, 25, 12, 22, 11]`։
+> => [11, 12, 22, 25, 64]
+sol:
+function selectionSort(arr) {
+  for (let i = 0; i < arr.length; i++) {
+    let m = i;
+    for (let j = i + 1; j < arr.length; j++) {
+      if (arr[j] < arr[m]) {
+        m = j;
+      }
+    }
+    let t = arr[i];
+    arr[i] = arr[m];
+    arr[m] = t;
+  }
+  return arr;
+}
+console.log(selectionSort([64, 25, 12, 22, 11]));
+end
+@ Երկուական որոնում
+Կարգավորված զանգվածում գտիր թիվը կեսից սկսելով՝ `low`, `high`, `mid = Math.floor((low + high) / 2)`։ Տպիր 23-ի ինդեքսը `[2, 5, 8, 12, 16, 23, 38]`-ում և քայլերի քանակը։
+> => 5 | 2
+sol:
+let a = [2, 5, 8, 12, 16, 23, 38];
+let low = 0;
+let high = a.length - 1;
+let steps = 0;
+let found = -1;
+while (low <= high) {
+  steps++;
+  let mid = Math.floor((low + high) / 2);
+  if (a[mid] === 23) {
+    found = mid;
+    break;
+  } else if (a[mid] < 23) {
+    low = mid + 1;
+  } else {
+    high = mid - 1;
+  }
+}
+console.log(found);
+console.log(steps);
+end
+@ Պարզ թվեր Էրատոսթենեսով
+Ստեղծիր 0-ից 30 `true`-երի զանգված։ 2-ից սկսած ամեն պարզ թվի բազմապատիկները դարձրու `false`։ Տպիր պարզերը։
+> => 2 3 5 7 11 13 17 19 23 29
+sol:
+let p = [];
+for (let i = 0; i <= 30; i++) {
+  p.push(true);
+}
+p[0] = false;
+p[1] = false;
+for (let i = 2; i * i <= 30; i++) {
+  if (p[i]) {
+    for (let j = i * i; j <= 30; j += i) {
+      p[j] = false;
+    }
+  }
+}
+let r = [];
+p.forEach((x, i) => {
+  if (x) {
+    r.push(i);
+  }
+});
+console.log(r.join(" "));
+end
+@ Խառնիր զանգվածը
+Գրիր `shuffle(arr)`՝ վերջից սկսած ամեն տարրը փոխիր պատահական նախորդի հետ։ Տպիր երկարությունը և գումարը (դրանք չպետք է փոխվեն)։
+! out[0]==="5" && out[1]==="15"
+sol:
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    let j = Math.floor(Math.random() * (i + 1));
+    let t = arr[i];
+    arr[i] = arr[j];
+    arr[j] = t;
+  }
+  return arr;
+}
+let a = shuffle([1, 2, 3, 4, 5]);
+let s = 0;
+a.forEach((n) => {
+  s += n;
+});
+console.log(a.length);
+console.log(s);
+end
+@ Տասականից երկուական
+Գրիր `toBinary(n)`՝ բաժանիր 2-ի, պահիր մնացորդները, հետո շրջիր։ Տպիր 13։
+> => 1101
+sol:
+function toBinary(n) {
+  let r = [];
+  while (n > 0) {
+    r.push(n % 2);
+    n = Math.floor(n / 2);
+  }
+  let out = [];
+  for (let i = r.length - 1; i >= 0; i--) {
+    out.push(r[i]);
+  }
+  return out.join("");
+}
+console.log(toBinary(13));
+end
+@ Կեսարի ծածկագիր
+`abc = "աբգդեզէըթժիլխծկհձղճմյնշոչպջռսվտրցւփքօֆ".split("")`։ Գրիր `encode(word, k)`, որը ամեն տառը տեղափոխում է `k` քայլ առաջ (վերջից հետո՝ սկզբից)։ Տպիր `encode("գիրք", 1)`։
+> => դլցօ
+sol:
+let abc = "աբգդեզէըթժիլխծկհձղճմյնշոչպջռսվտրցւփքօֆ".split("");
+function encode(word, k) {
+  let r = [];
+  word.split("").forEach((l) => {
+    let i = 0;
+    for (let j = 0; j < abc.length; j++) {
+      if (abc[j] === l) {
+        i = j;
+      }
+    }
+    r.push(abc[(i + k) % abc.length]);
+  });
+  return r.join("");
+}
+console.log(encode("գիրք", 1));
+end
+@ Մատրիցի շրջում
+`[[1, 2, 3], [4, 5, 6]]`-ը շրջիր՝ տողերը դարձնելով սյուներ։ Տպիր արդյունքը։
+> => [[1, 4], [2, 5], [3, 6]]
+sol:
+let m = [[1, 2, 3], [4, 5, 6]];
+let r = [];
+for (let j = 0; j < m[0].length; j++) {
+  let row = [];
+  for (let i = 0; i < m.length; i++) {
+    row.push(m[i][j]);
+  }
+  r.push(row);
+}
+console.log(r);
+end
+@ Ամենաերկար շարքը
+Գտիր իրար հաջորդող միևնույն թվերի ամենաերկար շարքը `[1, 1, 2, 2, 2, 3, 1]`-ում։ Տպիր թիվը և երկարությունը։
+> => 2 3
+sol:
+let a = [1, 1, 2, 2, 2, 3, 1];
+let best = a[0];
+let bestLen = 1;
+let len = 1;
+for (let i = 1; i < a.length; i++) {
+  if (a[i] === a[i - 1]) {
+    len++;
+  } else {
+    len = 1;
+  }
+  if (len > bestLen) {
+    bestLen = len;
+    best = a[i];
+  }
+}
+console.log(best, bestLen);
+end
+@ Մանրադրամ
+Գումարը 3700 է։ Մետաղադրամներ՝ `[1000, 500, 200, 100]`։ Մեծից սկսած տուր ամենաքիչ մետաղադրամ։ Տպիր ամեն մեկի քանակը՝ `1000 × 3`։
+> => 1000 × 3 | 500 × 1 | 200 × 1
+sol:
+let sum = 3700;
+[1000, 500, 200, 100].forEach((c) => {
+  let n = Math.floor(sum / c);
+  if (n > 0) {
+    console.log(`${c} × ${n}`);
+    sum -= n * c;
+  }
+});
+end
+# extra
+@ Ի՞նչ է անում այս ալգորիթմը [kind:Գուշակիր արդյունքը]
+Առանց աշխատեցնելու ասա՝ ինչ կտպի և ինչ է անում ալգորիթմը։
+code:
+let a = [3, 8, 1, 6];
+let r = 0;
+for (let i = 0; i < a.length; i++) {
+  if (a[i] > r) {
+    r = a[i];
+  }
+}
+let c = 0;
+a.forEach((x) => {
+  c += x === r ? 0 : x;
+});
+console.log(r);
+console.log(c);
+end
+@ Չաշխատող որոնում [kind:Գտիր սխալը]
+`find`-ը պետք է վերադարձնի ինդեքսը կամ -1։ Գտիր 3 սխալը։
+code:
+function find(arr, x) {
+  for (let i = 1; i < arr.length; i++) {
+    if (arr[i] = x) {
+      return i;
+    }
+    return -1;
+  }
+}
+console.log(find([5, 6, 7], 5));
+end
+sol:
+function find(arr, x) {
+  for (let i = 0; i < arr.length; i++) {
+    if (arr[i] === x) {
+      return i;
+    }
+  }
+  return -1;
+}
+console.log(find([5, 6, 7], 5));
+end
+>> => 0
+@ Ով է հաղթողը [kind:Մինի խաղ]
+Մրցաշար։ `names` և `scores` զանգվածներ։ Դասավորիր միավորներով (պղպջակով՝ երկու զանգվածն էլ միասին փոխելով) և տպիր մրցանակային 3 տեղերը։
+> => 1. Սոնա 95 | 2. Անի 80 | 3. Լևոն 70
+sol:
+let names = ["Լևոն", "Սոնա", "Արամ", "Անի"];
+let scores = [70, 95, 60, 80];
+for (let i = 0; i < scores.length; i++) {
+  for (let j = 0; j < scores.length - 1 - i; j++) {
+    if (scores[j] < scores[j + 1]) {
+      let t = scores[j];
+      scores[j] = scores[j + 1];
+      scores[j + 1] = t;
+      let n = names[j];
+      names[j] = names[j + 1];
+      names[j + 1] = n;
+    }
+  }
+}
+for (let i = 0; i < 3; i++) {
+  console.log(`${i + 1}. ${names[i]} ${scores[i]}`);
+}
+end
+@ Արագ ալգորիթմներ [kind:Արագության մրցույթ] [min:6]
+Ո՞վ կգրի ամենաարագը։ Գրիր 3 ֆունկցիա՝ `isEven`, `sumTo(n)` (1-ից n), `countVowels(word)`։ Տպիր `isEven(4)`, `sumTo(10)`, `countVowels("ծրագիր")`։
+> => true | 55 | 2
+sol:
+const isEven = (n) => n % 2 === 0;
+const sumTo = (n) => {
+  let s = 0;
+  for (let i = 1; i <= n; i++) {
+    s += i;
+  }
+  return s;
+};
+const countVowels = (w) => {
+  let v = ["ա", "ե", "է", "ը", "ի", "ո", "օ"];
+  let c = 0;
+  w.split("").forEach((l) => {
+    if (v.includes(l)) {
+      c++;
+    }
+  });
+  return c;
+};
+console.log(isEven(4));
+console.log(sumTo(10));
+console.log(countVowels("ծրագիր"));
+end
+@ Իմ ալգորիթմը [kind:Ազատ թեմա]
+Հորինիր քո ալգորիթմը առօրյա խնդրի համար (օրինակ՝ թիմեր բաժանել, դասացուցակ կազմել)։ Բացատրիր քայլերը մեկնաբանություններով և գրիր կոդը։

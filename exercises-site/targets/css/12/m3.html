@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<title>Խաղաքարտեր հովհարով</title>
+<style>
+.hand { position: relative; width: 360px; height: 260px; }
+.c1 { position: absolute; top: 40px; left: 60px; width: 120px; height: 170px; font-size: 50px; background-color: white; border: 2px solid #333333; border-radius: 12px; display: flex; justify-content: center; align-items: center; transform: rotate(-15deg); transition: transform 0.3s; }
+.c2 { position: absolute; top: 30px; left: 120px; width: 120px; height: 170px; font-size: 50px; background-color: white; border: 2px solid #333333; border-radius: 12px; display: flex; justify-content: center; align-items: center; transition: transform 0.3s; }
+.c3 { position: absolute; top: 40px; left: 180px; width: 120px; height: 170px; font-size: 50px; background-color: white; border: 2px solid #333333; border-radius: 12px; display: flex; justify-content: center; align-items: center; transform: rotate(15deg); transition: transform 0.3s; }
+.c1:hover { transform: rotate(-15deg) translateY(-30px); }
+.c2:hover { transform: translateY(-30px); }
+.c3:hover { transform: rotate(15deg) translateY(-30px); }
+</style>
+</head>
+<body>
+<div class="hand">
+  <div class="c1">♠️</div>
+  <div class="c2">♥️</div>
+  <div class="c3">♦️</div>
+</div>
+</body>
+</html>

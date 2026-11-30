@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<title>Նկարների սլայդեր</title>
+<style>body{margin:16px;font-family:-apple-system,"Segoe UI",Arial,"Noto Sans Armenian",sans-serif;font-size:18px}button,input,select,textarea{font-size:inherit}</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="../../../assets/react/vendor.js"></script>
+<script>window.__inputs=[];</script>
+<script src="../../../assets/react/preview.js"></script>
+<script>
+(function(){var module={exports:{}},exports=module.exports;
+function require(n){if(n==="react")return React;if(n==="react-dom/client")return ReactDOMClient;if(n==="react-dom")return ReactDOM;if(n==="react-router-dom"||n==="react-router"){var r={};for(var k in ReactRouterDOM)r[k]=ReactRouterDOM[k];r.BrowserRouter=ReactRouterDOM.MemoryRouter;return r}return {}}
+var __defProp = Object.defineProperty;
+var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+var __getOwnPropNames = Object.getOwnPropertyNames;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __export = (target, all) => {
+  for (var name in all)
+    __defProp(target, name, { get: all[name], enumerable: true });
+};
+var __copyProps = (to, from, except, desc) => {
+  if (from && typeof from === "object" || typeof from === "function") {
+    for (let key of __getOwnPropNames(from))
+      if (!__hasOwnProp.call(to, key) && key !== except)
+        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+  }
+  return to;
+};
+var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+var stdin_exports = {};
+__export(stdin_exports, {
+  default: () => App
+});
+module.exports = __toCommonJS(stdin_exports);
+var import_react = require("react");
+const images = ["../../../assets/sun.svg", "../../../assets/moon.svg", "../../../assets/star.svg", "../../../assets/planet.svg"];
+function App() {
+  const [i, setI] = (0, import_react.useState)(0);
+  const prev = () => setI(i === 0 ? images.length - 1 : i - 1);
+  const next = () => setI(i === images.length - 1 ? 0 : i + 1);
+  return /* @__PURE__ */ React.createElement("div", { style: { textAlign: "center", width: "260px" } }, /* @__PURE__ */ React.createElement("img", { src: images[i], width: "160", alt: "" }), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("button", { onClick: prev }, "\u2190"), /* @__PURE__ */ React.createElement("b", null, " ", i + 1, " / ", images.length, " "), /* @__PURE__ */ React.createElement("button", { onClick: next }, "\u2192")));
+}
+
+var App=module.exports.default||module.exports.App;
+ReactDOMClient.createRoot(document.getElementById("root")).render(React.createElement(App));})();
+</script>
+</body>
+</html>

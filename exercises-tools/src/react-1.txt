@@ -1,0 +1,425 @@
+# easy
+@ Առաջին arrow ֆունկցիան
+Գրիր `const hello = () => ...` ֆունկցիա, որը տպում է «Բարև React»։ Կանչիր այն։
+> => Բարև React
+sol:
+const hello = () => console.log("Բարև React");
+hello();
+end
+@ Կրկնապատկիր
+Գրիր arrow ֆունկցիա `double(n)`, որը վերադարձնում է `n * 2`։ Տպիր `double(7)`։
+> => 14
+sol:
+const double = (n) => n * 2;
+console.log(double(7));
+end
+@ Գումարիր երկուսը
+Arrow ֆունկցիա `sum(a, b)`։ Հարցրու 2 թիվ և տպիր գումարը։
+> 4 | 6 => 10
+> 15 | 5 => 20
+sol:
+const sum = (a, b) => a + b;
+console.log(sum(Number(prompt("a")), Number(prompt("b"))));
+end
+@ Function-ից arrow
+Այս ֆունկցիան գրիր arrow ձևով՝ `function square(x) { return x * x; }`։ Տպիր `square(9)`։
+> => 81
+sol:
+const square = (x) => x * x;
+console.log(square(9));
+end
+@ Արգելք առանց փակագծի
+Գրիր `isBig = n => n > 100` (առանց փակագծի)։ Տպիր `isBig(150)` և `isBig(20)`։
+> => true | false
+sol:
+const isBig = n => n > 100;
+console.log(isBig(150));
+console.log(isBig(20));
+end
+@ Template ողջույն
+Հարցրու անուն և տարիք։ `${}`-ով տպիր «Ես Աննան եմ, 10 տարեկան»։
+> Աննա | 10 => Ես Աննան եմ, 10 տարեկան
+sol:
+const name = prompt("Անուն");
+const age = prompt("Տարիք");
+console.log(`Ես ${name}ն եմ, ${age} տարեկան`);
+end
+@ Հաշվիր տողի մեջ
+`${}`-ի մեջ հաշվիր և տպիր «5 + 3 = 8» (`8`-ը հաշվի JS-ը)։
+> => 5 + 3 = 8
+sol:
+const a = 5;
+const b = 3;
+console.log(`${a} + ${b} = ${a + b}`);
+end
+@ Զանգվածի destructuring
+`const colors = ["կարմիր", "կանաչ", "կապույտ"]`։ Destructuring-ով հանիր `first` և `second` և տպիր։
+> => կարմիր | կանաչ
+sol:
+const colors = ["կարմիր", "կանաչ", "կապույտ"];
+const [first, second] = colors;
+console.log(first);
+console.log(second);
+end
+@ Օբյեկտի destructuring
+`const cat = { name: "Մուրկա", age: 3 }`։ `const { name, age } = cat`-ով տպիր «Մուրկա 3»։
+> => Մուրկա 3
+sol:
+const cat = { name: "Մուրկա", age: 3 };
+const { name, age } = cat;
+console.log(name, age);
+end
+@ Նոր անուն
+`const player = { nick: "Ninja", score: 90 }`։ Destructuring-ով `score`-ը վերցրու `points` անունով (`{ score: points }`) և տպիր։
+> => 90
+sol:
+const player = { nick: "Ninja", score: 90 };
+const { score: points } = player;
+console.log(points);
+end
+@ Բաց թող մեկը
+`[1, 2, 3]`։ Destructuring-ով վերցրու միայն երրորդը՝ `const [, , third]`։
+> => 3
+sol:
+const [, , third] = [1, 2, 3];
+console.log(third);
+end
+@ Փոխանակիր տեղերը
+`let a = "🐱"` և `let b = "🐶"`։ Մեկ տողով փոխանակիր՝ `[a, b] = [b, a]`։ Տպիր a և b։
+> => 🐶 🐱
+sol:
+let a = "🐱";
+let b = "🐶";
+[a, b] = [b, a];
+console.log(a, b);
+end
+@ Spread միացում
+Միացրու `["խնձոր", "տանձ"]` և `["կիվի"]` մեկ զանգվածում `...`-ով և տպիր։
+> => ["խնձոր", "տանձ", "կիվի"]
+sol:
+const a = ["խնձոր", "տանձ"];
+const b = ["կիվի"];
+console.log([...a, ...b]);
+end
+@ Պատճենիր զանգվածը
+`const nums = [1, 2, 3]`։ Ստեղծիր պատճեն `[...nums]`, պատճենին ավելացրու `4`։ Տպիր երկուսն էլ։
+> => [1, 2, 3] | [1, 2, 3, 4]
+sol:
+const nums = [1, 2, 3];
+const copy = [...nums];
+copy.push(4);
+console.log(nums);
+console.log(copy);
+end
+@ Ավելացրու սկզբից
+`const list = ["բ", "գ"]`։ Spread-ով ստեղծիր նոր զանգված, որտեղ `"ա"`-ն առաջինն է։
+> => ["ա", "բ", "գ"]
+sol:
+const list = ["բ", "գ"];
+console.log(["ա", ...list]);
+end
+@ Օբյեկտի spread
+`const hero = { name: "Մարիո", lives: 3 }`։ Ստեղծիր նոր օբյեկտ `{ ...hero, lives: 2 }` և տպիր։
+> => {name: "Մարիո", lives: 2}
+sol:
+const hero = { name: "Մարիո", lives: 3 };
+console.log({ ...hero, lives: 2 });
+end
+@ Ավելացրու դաշտ
+`const pet = { name: "Բոբիկ" }`։ Spread-ով ստեղծիր նոր օբյեկտ՝ ավելացնելով `type: "շուն"`։
+> => {name: "Բոբիկ", type: "շուն"}
+sol:
+const pet = { name: "Բոբիկ" };
+console.log({ ...pet, type: "շուն" });
+end
+@ Առաջին map-ը
+`[1, 2, 3, 4]`։ `map`-ով ստացիր ամեն թվի կրկնապատիկը և տպիր։
+> => [2, 4, 6, 8]
+sol:
+const nums = [1, 2, 3, 4];
+console.log(nums.map((n) => n * 2));
+end
+@ Էմոջիներով
+`["կատու", "շուն"]`։ `map`-ով ամեն բառի վերջում ավելացրու « ❤️»։
+> => ["կատու ❤️", "շուն ❤️"]
+sol:
+const pets = ["կատու", "շուն"];
+console.log(pets.map((p) => p + " ❤️"));
+end
+@ Գներ դրամով
+`[500, 1200, 300]`։ `map`-ով ստացիր `["500 դրամ", ...]`։
+> => ["500 դրամ", "1200 դրամ", "300 դրամ"]
+sol:
+const prices = [500, 1200, 300];
+console.log(prices.map((p) => `${p} դրամ`));
+end
+@ Միայն անունները
+`users = [{ name: "Արամ", age: 11 }, { name: "Լիլիթ", age: 9 }]`։ `map`-ով ստացիր միայն անունների զանգվածը։
+> => ["Արամ", "Լիլիթ"]
+sol:
+const users = [{ name: "Արամ", age: 11 }, { name: "Լիլիթ", age: 9 }];
+console.log(users.map((u) => u.name));
+end
+@ map-ը և ինդեքսը
+`["ա", "բ", "գ"]`։ `map((x, i) => ...)`-ով ստացիր `["1. ա", "2. բ", "3. գ"]`։
+> => ["1. ա", "2. բ", "3. գ"]
+sol:
+const letters = ["ա", "բ", "գ"];
+console.log(letters.map((x, i) => `${i + 1}. ${x}`));
+end
+@ Միայն զույգերը
+`[1, 2, 3, 4, 5, 6]`։ `filter`-ով թող միայն զույգ թվերը։
+> => [2, 4, 6]
+sol:
+const nums = [1, 2, 3, 4, 5, 6];
+console.log(nums.filter((n) => n % 2 === 0));
+end
+@ Մեծ միավորներ
+`[45, 90, 70, 30, 100]`։ `filter`-ով թող 60-ից մեծերը։
+> => [90, 70, 100]
+sol:
+const scores = [45, 90, 70, 30, 100];
+console.log(scores.filter((s) => s > 60));
+end
+@ Կարճ բառեր
+`["արև", "ծիածան", "ծով", "հրաբուխ"]`։ `filter`-ով թող 3 տառից ոչ երկար բառերը։
+> => ["արև", "ծով"]
+sol:
+const words = ["արև", "ծիածան", "ծով", "հրաբուխ"];
+console.log(words.filter((w) => w.length <= 3));
+end
+@ Ջնջիր մեկը
+`["Աննա", "Դավիթ", "Մարի"]`։ `filter`-ով «ջնջիր» «Դավիթ»-ին (թող բոլորը, բացի նրանից)։
+> => ["Աննա", "Մարի"]
+sol:
+const names = ["Աննա", "Դավիթ", "Մարի"];
+console.log(names.filter((n) => n !== "Դավիթ"));
+end
+@ Գտիր find-ով
+`[3, 8, 12, 5]`։ `find`-ով գտիր առաջին 10-ից մեծ թիվը։
+> => 12
+sol:
+const nums = [3, 8, 12, 5];
+console.log(nums.find((n) => n > 10));
+end
+@ Գտիր խաղացողին
+`players = [{ id: 1, nick: "Fox" }, { id: 2, nick: "Owl" }]`։ `find`-ով գտիր `id === 2`-ը և տպիր nick-ը։
+> => Owl
+sol:
+const players = [{ id: 1, nick: "Fox" }, { id: 2, nick: "Owl" }];
+console.log(players.find((p) => p.id === 2).nick);
+end
+@ Չգտնվեց
+`[1, 2, 3]`։ `find`-ով փնտրիր 10-ից մեծ թիվ։ Տպիր արդյունքը (ի՞նչ է վերադարձնում, երբ չկա)։
+> => undefined
+sol:
+console.log([1, 2, 3].find((n) => n > 10));
+end
+@ Գումար reduce-ով
+`[10, 20, 30]`։ `reduce`-ով գտիր գումարը։
+> => 60
+sol:
+const nums = [10, 20, 30];
+console.log(nums.reduce((sum, n) => sum + n, 0));
+end
+@ Զամբյուղի գինը
+`cart = [{ name: "հաց", price: 300 }, { name: "կաթ", price: 500 }]`։ `reduce`-ով հաշվիր ընդհանուր գինը։
+> => 800
+sol:
+const cart = [{ name: "հաց", price: 300 }, { name: "կաթ", price: 500 }];
+console.log(cart.reduce((s, item) => s + item.price, 0));
+end
+@ some-ով ստուգիր
+`[4, 7, 10]`։ `some`-ով ստուգիր՝ կա՞ կենտ թիվ։
+> => true
+sol:
+console.log([4, 7, 10].some((n) => n % 2 === 1));
+end
+@ every-ով ստուգիր
+`[18, 20, 25]` տարիքներ։ `every`-ով ստուգիր՝ բոլորը 18 և ավել են։
+> => true
+sol:
+console.log([18, 20, 25].every((a) => a >= 18));
+end
+@ forEach arrow-ով
+`["Երևան", "Գյումրի", "Վանաձոր"]`։ `forEach`-ով և arrow-ով տպիր ամեն քաղաքը։
+> => Երևան | Գյումրի | Վանաձոր
+sol:
+["Երևան", "Գյումրի", "Վանաձոր"].forEach((c) => console.log(c));
+end
+@ Optional chaining
+`const user = { name: "Արամ" }`։ Տպիր `user.address?.city` (հասցե չկա)։ Ի՞նչ կտպվի։
+> => undefined
+sol:
+const user = { name: "Արամ" };
+console.log(user.address?.city);
+end
+@ Խորը օբյեկտ
+`const game = { level: { boss: { name: "Վիշապ" } } }`։ `?.`-ով տպիր բոսի անունը։
+> => Վիշապ
+sol:
+const game = { level: { boss: { name: "Վիշապ" } } };
+console.log(game.level?.boss?.name);
+end
+@ Ֆունկցիայի պարամետրի destructuring
+Գրիր `const show = ({ name, age }) => ...`, որը տպում է «Լիլիթ - 9»։ Կանչիր `show({ name: "Լիլիթ", age: 9 })`։
+> => Լիլիթ - 9
+sol:
+const show = ({ name, age }) => console.log(`${name} - ${age}`);
+show({ name: "Լիլիթ", age: 9 });
+end
+@ Լռելյայն արժեք
+Գրիր `const greet = (name = "ընկեր") => ...`։ Տպիր `greet()` և `greet("Մարի")`։
+> => Բարև, ընկեր | Բարև, Մարի
+sol:
+const greet = (name = "ընկեր") => console.log(`Բարև, ${name}`);
+greet();
+greet("Մարի");
+end
+@ Բացերը map-ում [kind:Լրացրու բացերը]
+Լրացրու `___`-ները, որ տպվի `[1, 4, 9]`։
+code:
+const nums = [1, 2, 3];
+const squares = nums.___((n) => ___);
+console.log(squares);
+end
+> => [1, 4, 9]
+sol:
+const nums = [1, 2, 3];
+const squares = nums.map((n) => n * n);
+console.log(squares);
+end
+@ Բացերը filter-ում [kind:Լրացրու բացերը]
+Լրացրու, որ մնան միայն «խ» տառով սկսվող մրգերը։
+code:
+const fruits = ["խնձոր", "տանձ", "խաղող"];
+console.log(fruits.___((f) => f[0] ___ "խ"));
+end
+> => ["խնձոր", "խաղող"]
+sol:
+const fruits = ["խնձոր", "տանձ", "խաղող"];
+console.log(fruits.filter((f) => f[0] === "խ"));
+end
+# medium
+@ Ամենաբարձր միավորը
+`[{ nick: "Fox", score: 70 }, { nick: "Owl", score: 95 }, { nick: "Cat", score: 80 }]`։ `reduce`-ով գտիր ամենաշատ միավոր ունեցողի nick-ը։
+> => Owl
+sol:
+const players = [{ nick: "Fox", score: 70 }, { nick: "Owl", score: 95 }, { nick: "Cat", score: 80 }];
+const best = players.reduce((b, p) => (p.score > b.score ? p : b));
+console.log(best.nick);
+end
+@ filter + map
+`products = [{ name: "գնդակ", price: 3000 }, { name: "գրիչ", price: 200 }, { name: "գիրք", price: 4000 }]`։ Տպիր 1000-ից թանկ ապրանքների անունները։
+> => ["գնդակ", "գիրք"]
+sol:
+const products = [{ name: "գնդակ", price: 3000 }, { name: "գրիչ", price: 200 }, { name: "գիրք", price: 4000 }];
+console.log(products.filter((p) => p.price > 1000).map((p) => p.name));
+end
+@ Թարմացրու մեկին
+`todos = [{ id: 1, done: false }, { id: 2, done: false }]`։ `map` և spread-ով ստեղծիր նոր զանգված, որտեղ `id: 2`-ը `done: true` է։
+> => [{id: 1, done: false}, {id: 2, done: true}]
+sol:
+const todos = [{ id: 1, done: false }, { id: 2, done: false }];
+console.log(todos.map((t) => (t.id === 2 ? { ...t, done: true } : t)));
+end
+@ Բառերի հաշվիչ
+Հարցրու նախադասություն։ `split` և `filter`-ով հաշվիր քանի բառ է 4 տառից երկար։
+> Ես սիրում եմ ծրագրավորել React => 3
+sol:
+const words = prompt("?").split(" ");
+console.log(words.filter((w) => w.length > 4).length);
+end
+@ Գնահատականների միջինը
+`[8, 10, 9, 7]`։ `reduce`-ով գտիր միջինը։
+> => 8.5
+sol:
+const marks = [8, 10, 9, 7];
+console.log(marks.reduce((s, m) => s + m, 0) / marks.length);
+end
+@ Ամեն տեսակից քանի՞սը
+`["կատու", "շուն", "կատու", "ձուկ", "կատու"]`։ `reduce`-ով ստեղծիր օբյեկտ՝ ամեն կենդանին քանի անգամ կա։
+> => {կատու: 3, շուն: 1, ձուկ: 1}
+sol:
+const pets = ["կատու", "շուն", "կատու", "ձուկ", "կատու"];
+const count = pets.reduce((o, p) => ({ ...o, [p]: (o[p] || 0) + 1 }), {});
+console.log(count);
+end
+@ Անցե՞լ են բոլորը
+Հարցրու 3 միավոր։ `every`-ով տպիր «Բոլորն անցան» (բոլորը ≥ 50), իսկ եթե ոչ՝ `some`-ով «Ինչ-որ մեկն անցավ» կամ «Ոչ ոք չանցավ»։
+> 60 | 70 | 90 => Բոլորն անցան
+> 20 | 70 | 10 => Ինչ-որ մեկն անցավ
+> 20 | 30 | 10 => Ոչ ոք չանցավ
+sol:
+const s = [Number(prompt("1")), Number(prompt("2")), Number(prompt("3"))];
+if (s.every((x) => x >= 50)) console.log("Բոլորն անցան");
+else if (s.some((x) => x >= 50)) console.log("Ինչ-որ մեկն անցավ");
+else console.log("Ոչ ոք չանցավ");
+end
+@ Ավելացրու առանց փոխելու
+`const state = { name: "Աննա", hobbies: ["նկարել"] }`։ Ստեղծիր նոր օբյեկտ, որի hobbies-ում ավելացված է «լողալ»։ Հին օբյեկտը չփոխես։ Տպիր երկուսի hobbies-ը։
+> => ["նկարել"] | ["նկարել", "լողալ"]
+sol:
+const state = { name: "Աննա", hobbies: ["նկարել"] };
+const next = { ...state, hobbies: [...state.hobbies, "լողալ"] };
+console.log(state.hobbies);
+console.log(next.hobbies);
+end
+@ Խանութի ցուցակ
+`items = [{ name: "հաց", qty: 2, price: 300 }, { name: "պանիր", qty: 1, price: 2000 }]`։ `map`-ով տպիր տողեր՝ «հաց x2 = 600» և `reduce`-ով «Ընդամենը՝ 2600»։
+> => հաց x2 = 600 | պանիր x1 = 2000 | Ընդամենը՝ 2600
+sol:
+const items = [{ name: "հաց", qty: 2, price: 300 }, { name: "պանիր", qty: 1, price: 2000 }];
+items.map((i) => `${i.name} x${i.qty} = ${i.qty * i.price}`).forEach((l) => console.log(l));
+console.log(`Ընդամենը՝ ${items.reduce((s, i) => s + i.qty * i.price, 0)}`);
+end
+@ Destructuring զանգվածից օբյեկտներով
+`const [winner, second] = [{ nick: "Owl" }, { nick: "Fox" }]`։ Մեկ տողով հանիր երկու nick-երը (`[{ nick: a }, { nick: b }]`) և տպիր «Owl, Fox»։
+> => Owl, Fox
+sol:
+const [{ nick: a }, { nick: b }] = [{ nick: "Owl" }, { nick: "Fox" }];
+console.log(`${a}, ${b}`);
+end
+# extra
+@ Ի՞նչ կտպվի [kind:Գուշակիր արդյունքը]
+Առանց աշխատեցնելու ասա՝ ինչ կտպվի։
+code:
+const a = [1, 2, 3];
+const b = a;
+const c = [...a];
+b.push(4);
+console.log(a.length, c.length);
+end
+@ Զանգվածը փոխվեց [kind:Գտիր սխալը]
+Կոդը պետք է տպի նոր զանգված 10-ից մեծ թվերով։ Գտիր 3 սխալը։
+code:
+const nums = [5, 12, 8, 20];
+const big = nums.filter(n => { n > 10 });
+console.log(nums.map(n => n > 10));
+end
+sol:
+const nums = [5, 12, 8, 20];
+const big = nums.filter((n) => n > 10);
+console.log(big);
+end
+> => [12, 20]
+@ Գաղտնի բառ [kind:Մինի խաղ]
+`words = ["react", "state", "props", "hook"]`։ Պատահական ընտրիր բառ, `map`-ով ցույց տուր միայն առաջին տառը և `_`-եր (օր.՝ `r _ _ _ _`)։ Հարցրու գուշակություն և ասա «Ճիշտ է» կամ ճիշտ բառը։
+inputs: hook
+! out.length === 2 && out[1] !== ""
+sol:
+const words = ["react", "state", "props", "hook"];
+const word = words[Math.floor(Math.random() * words.length)];
+console.log(word.split("").map((ch, i) => (i === 0 ? ch : "_")).join(" "));
+const guess = prompt("Գուշակիր");
+console.log(guess === word ? "Ճիշտ է" : `Բառը ${word} էր`);
+end
+@ Ո՞վ ավելի արագ [kind:Արագության մրցույթ] [min:7]
+Ո՞վ առաջինը կգրի։ `students = [{ name: "Արամ", marks: [8, 9] }, { name: "Լիլիթ", marks: [10, 10] }]`։ Տպիր ամեն աշակերտի անունն ու միջինը՝ միայն `map` և `reduce`-ով։
+> => Արամ 8.5 | Լիլիթ 10
+sol:
+const students = [{ name: "Արամ", marks: [8, 9] }, { name: "Լիլիթ", marks: [10, 10] }];
+students.map((s) => `${s.name} ${s.marks.reduce((a, b) => a + b, 0) / s.marks.length}`).forEach((l) => console.log(l));
+end
+@ Իմ մինի-տվյալները [kind:Ազատ թեմա]
+Ստեղծիր քո զանգվածը (խաղեր, ֆիլմեր, կենդանիներ)։ Օգտագործիր `map`, `filter`, `find` և `reduce` գոնե մեկական անգամ և տպիր հետաքրքիր արդյունքներ։

@@ -1,0 +1,359 @@
+# easy
+@ Ալերտով բարև
+`alert`-ով ցույց տուր «Բարև, կրկնություն 👋»։
+> => Բարև, կրկնություն 👋
+sol:
+alert("Բարև, կրկնություն 👋");
+end
+@ Հաշվիր ալերտում
+`alert`-ով ցույց տուր 15 × 4 - 10։
+> => 50
+sol:
+alert(15 * 4 - 10);
+end
+@ Փոփոխականներ
+Ստեղծիր `name` և `age` և ցույց տուր «Աննա 11» մեկ ալերտում։
+> => Աննա 11
+sol:
+let name = "Աննա";
+let age = 11;
+alert(name + " " + age);
+end
+@ Prompt և Number
+Հարցրու 2 թիվ և էջում գրիր գումարը։
+> 8 | 9 => 17
+sol:
+const a = Number(prompt("a"));
+const b = Number(prompt("b"));
+document.write(a + b);
+end
+@ Template կոնսոլում
+Հարցրու անուն և տպիր «👤 Անուն՝ ...» template-ով։
+> Գոռ => 👤 Անուն՝ Գոռ
+sol:
+const n = prompt("Անուն");
+console.log(`👤 Անուն՝ ${n}`);
+end
+@ typeof
+Տպիր `typeof 7`, `typeof "7"`, `typeof true`։
+> => number | string | boolean
+sol:
+console.log(typeof 7);
+console.log(typeof "7");
+console.log(typeof true);
+end
+@ if մեծ թիվ
+Հարցրու թիվ։ Եթե 100-ից մեծ է, ասա «Մեծ է»։
+> 150 => Մեծ է
+> 50 =>
+sol:
+const n = Number(prompt("Թիվ"));
+if (n > 100) {
+  alert("Մեծ է");
+}
+end
+@ else զույգ կենտ
+Հարցրու թիվ և ասա «Զույգ» կամ «Կենտ»։
+> 6 => Զույգ
+> 7 => Կենտ
+sol:
+const n = Number(prompt("Թիվ"));
+if (n % 2 === 0) {
+  alert("Զույգ");
+} else {
+  alert("Կենտ");
+}
+end
+@ Լուսացույց else if-ով
+Հարցրու գույնը և ասա «Գնա», «Սպասիր», «Կանգնիր» կամ «Սխալ գույն»։
+> կանաչ => Գնա
+> դեղին => Սպասիր
+> կարմիր => Կանգնիր
+> կապույտ => Սխալ գույն
+sol:
+const c = prompt("Գույն");
+if (c === "կանաչ") {
+  alert("Գնա");
+} else if (c === "դեղին") {
+  alert("Սպասիր");
+} else if (c === "կարմիր") {
+  alert("Կանգնիր");
+} else {
+  alert("Սխալ գույն");
+}
+end
+@ && և ||
+Հարցրու տարիքը։ 7-ից 12 դեպքում՝ «Կրտսեր դպրոց», այլապես «Ուրիշ»։
+> 9 => Կրտսեր դպրոց
+> 15 => Ուրիշ
+sol:
+const a = Number(prompt("Տարիք"));
+if (a >= 7 && a <= 12) {
+  alert("Կրտսեր դպրոց");
+} else {
+  alert("Ուրիշ");
+}
+end
+@ Զույգերը 2-ից 20
+Տպիր զույգ թվերը 2-ից 20 (ցիկլով)։
+> => 2 | 4 | 6 | 8 | 10 | 12 | 14 | 16 | 18 | 20
+sol:
+for (let i = 2; i <= 20; i += 2) {
+  console.log(i);
+}
+end
+@ 10-ից 1
+Տպիր 10-ից 1 հակառակ հաշվարկ։
+> => 10 | 9 | 8 | 7 | 6 | 5 | 4 | 3 | 2 | 1
+sol:
+for (let i = 10; i >= 1; i--) {
+  console.log(i);
+}
+end
+@ 1111222233334444
+Ներդրված ցիկլերով տպիր մեկ տողում «1111222233334444»։
+> => 1111222233334444
+sol:
+let s = "";
+for (let i = 1; i <= 4; i++) {
+  for (let j = 0; j < 4; j++) {
+    s += i;
+  }
+}
+console.log(s);
+end
+@ while մինչև ճիշտ
+Հարցրու «hello» գրել, մինչև ճիշտ գրեն։ Ամեն սխալին ասա «Սխալվեցիր»։
+> helo | hello => Սխալվեցիր
+sol:
+while (prompt("Գրիր hello") !== "hello") {
+  alert("Սխալվեցիր");
+}
+end
+@ Զանգվածի առաջինն ու վերջինը
+5 ուտելիքի զանգված։ Տպիր առաջինն ու վերջինը։
+> => պիցցա | ապուր
+sol:
+const food = ["պիցցա", "բուրգեր", "դոլմա", "խորոված", "ապուր"];
+console.log(food[0]);
+console.log(food[food.length - 1]);
+end
+@ Խաղերը համարներով
+`games = ["շախմատ", "ֆուտբոլ", "նարդի"]`։ `forEach`-ով տպիր «1. շախմատ»...
+> => 1. շախմատ | 2. ֆուտբոլ | 3. նարդի
+sol:
+const games = ["շախմատ", "ֆուտբոլ", "նարդի"];
+games.forEach(function (g, i) {
+  console.log(`${i + 1}. ${g}`);
+});
+end
+@ Զառ
+Տպիր պատահական թիվ 1-ից 6։
+! Number(out[0]) >= 1 && Number(out[0]) <= 6
+sol:
+console.log(Math.floor(Math.random() * 6) + 1);
+end
+@ Math.max և Math.sqrt
+Տպիր `Math.max(4, 6, 7, 9)` և `Math.sqrt(16)`։
+> => 9 | 4
+sol:
+console.log(Math.max(4, 6, 7, 9));
+console.log(Math.sqrt(16));
+end
+@ Ֆունկցիա մեծ թիվ
+`bigger(a, b)` վերադարձնում է մեծը։ Տպիր `bigger(3, 8)`։
+> => 8
+sol:
+function bigger(a, b) {
+  if (a > b) {
+    return a;
+  }
+  return b;
+}
+console.log(bigger(3, 8));
+end
+@ Օբյեկտ me
+Ստեղծիր `me` օբյեկտ (name, age, city) և տպիր «Լիլիթ, 10, Վանաձոր»։
+> => Լիլիթ, 10, Վանաձոր
+sol:
+const me = { name: "Լիլիթ", age: 10, city: "Վանաձոր" };
+console.log(`${me.name}, ${me.age}, ${me.city}`);
+end
+@ DOM տեքստ
+`p`-ի տեքստը JS-ով փոխիր «Փոխվեցի ✨»։
+html:
+<p>Հին</p>
+end
+sol:
+document.querySelector("p").innerHTML = "Փոխվեցի ✨";
+end
+test:
+eq($("p").innerHTML, "Փոխվեցի ✨");
+end
+@ Կոճակ ալերտով
+Կոճակ, որին սեղմելիս `alert` «Սեղմեցիր»։
+html:
+<button>Սեղմիր</button>
+end
+sol:
+document.querySelector("button").onclick = function () {
+  alert("Սեղմեցիր");
+};
+end
+test:
+click("button");
+eq(alerts[0], "Սեղմեցիր");
+end
+# medium
+@ Մանրեների աճ
+Սկզբում 1 մանրե, ամեն ժամ կրկնապատկվում է։ Տպիր, քանի ժամում կդառնան 1000-ից շատ։
+> => 10
+sol:
+let b = 1;
+let h = 0;
+while (b <= 1000) {
+  b *= 2;
+  h++;
+}
+console.log(h);
+end
+@ Դասարանի ամենալավը
+`kids = [{ name: "Ա", score: 7 }, { name: "Բ", score: 10 }, { name: "Գ", score: 9 }]`։ Տպիր լավագույնի անունը և միջինը։
+> => Բ | 8.666666666666666
+sol:
+const kids = [{ name: "Ա", score: 7 }, { name: "Բ", score: 10 }, { name: "Գ", score: 9 }];
+let best = kids[0];
+let sum = 0;
+kids.forEach(function (k) {
+  sum += k.score;
+  if (k.score > best.score) {
+    best = k;
+  }
+});
+console.log(best.name);
+console.log(sum / kids.length);
+end
+@ Հաշվիչ կոճակներով
+«+», «−», «0» կոճակներ և `h1` հաշվիչ։
+html:
+<h1>0</h1>
+<button id="p">+</button><button id="m">−</button><button id="z">0</button>
+end
+sol:
+let n = 0;
+const h = document.querySelector("h1");
+document.querySelector("#p").onclick = function () {
+  n++;
+  h.innerHTML = n;
+};
+document.querySelector("#m").onclick = function () {
+  n--;
+  h.innerHTML = n;
+};
+document.querySelector("#z").onclick = function () {
+  n = 0;
+  h.innerHTML = n;
+};
+end
+test:
+click("#p");
+click("#p");
+click("#m");
+eq($("h1").innerHTML, "1");
+click("#z");
+eq($("h1").innerHTML, "0");
+end
+@ Ցուցակ ինփութից
+Ինփութ և կոճակ։ Ամեն սեղմելիս `li` է ստեղծվում (`createElement`)։
+html:
+<input>
+<button>+</button>
+<ul></ul>
+end
+sol:
+document.querySelector("button").onclick = function () {
+  const li = document.createElement("li");
+  li.innerHTML = document.querySelector("input").value;
+  document.querySelector("ul").appendChild(li);
+};
+end
+test:
+type("input", "Կաթ");
+click("button");
+eq($("li").innerHTML, "Կաթ");
+end
+@ Պահվող անուն
+Հարցրու անուն միայն առաջին անգամ (`localStorage`) և `h2`-ում «Բարև, ...»։
+html:
+<h2></h2>
+end
+inputs: Արամ
+sol:
+let n = localStorage.getItem("name");
+if (n === null) {
+  n = prompt("Անուն");
+  localStorage.setItem("name", n);
+}
+document.querySelector("h2").innerHTML = `Բարև, ${n}`;
+end
+test:
+eq($("h2").innerHTML, "Բարև, Արամ");
+---
+eq($("h2").innerHTML, "Բարև, Արամ");
+end
+# extra
+@ Ի՞նչ կտպի ամեն ինչ [kind:Գուշակիր արդյունքը]
+Գրիր արդյունքը։
+code:
+let x = "3";
+let y = 3;
+console.log(x + y, x * y, x === y);
+const arr = [y, x];
+arr.push(x + 1);
+console.log(arr.length, arr[2]);
+end
+@ 6 սխալ մեկ կոդում [kind:Գտիր սխալը]
+Գտիր և ուղղիր 6 սխալը։
+code:
+let nums = (1, 2, 3)
+let sum;
+for (let i = 0; i <= nums.length; i++ {
+  sum += num[i];
+}
+Console.log(sum);
+end
+sol:
+let nums = [1, 2, 3];
+let sum = 0;
+for (let i = 0; i < nums.length; i++) {
+  sum += nums[i];
+}
+console.log(sum);
+end
+> => 6
+@ Արագ JS [kind:Արագության մրցույթ] [min:8]
+Ո՞վ ամենաարագը կգրի։ Հարցրու 5 թիվ, պահիր զանգվածում և տպիր գումարը, ամենամեծը և զույգերի քանակը։
+> 3 | 8 | 5 | 10 | 1 => 27 | 10 | 2
+sol:
+const a = [];
+for (let i = 0; i < 5; i++) {
+  a.push(Number(prompt("Թիվ")));
+}
+let sum = 0;
+let max = a[0];
+let even = 0;
+a.forEach(function (x) {
+  sum += x;
+  if (x > max) {
+    max = x;
+  }
+  if (x % 2 === 0) {
+    even++;
+  }
+});
+console.log(sum);
+console.log(max);
+console.log(even);
+end
+@ Իմ մինի ծրագիրը [kind:Ազատ թեմա]
+Գրիր ծրագիր, որտեղ կան՝ փոփոխականներ, `if`, ցիկլ, զանգված, ֆունկցիա և օբյեկտ։ Թեման ընտրիր ինքդ (խաղ, խանութ, դպրոց)։

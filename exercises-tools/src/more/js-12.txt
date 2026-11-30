@@ -1,0 +1,440 @@
+# easy
+@ forEach կենդանիներ
+`animals = ["🐱", "🐶", "🐰"]`։ `forEach`-ով տպիր ամեն մեկը։
+> => 🐱 | 🐶 | 🐰
+sol:
+const animals = ["🐱", "🐶", "🐰"];
+animals.forEach(function (a) {
+  console.log(a);
+});
+end
+@ Բարև ամեն մեկին
+`names = ["Աննա", "Գոռ", "Մարի"]`։ `forEach`-ով տպիր «Բարև, Աննա» և այլն։
+> => Բարև, Աննա | Բարև, Գոռ | Բարև, Մարի
+sol:
+const names = ["Աննա", "Գոռ", "Մարի"];
+names.forEach(function (n) {
+  console.log(`Բարև, ${n}`);
+});
+end
+@ Եռապատիկներ
+`nums = [2, 5, 7]`։ Տպիր ամեն թվի եռապատիկը։
+> => 6 | 15 | 21
+sol:
+const nums = [2, 5, 7];
+nums.forEach(function (n) {
+  console.log(n * 3);
+});
+end
+@ Համար և տարր
+`tasks = ["Դասեր", "Սպորտ", "Քուն"]`։ `forEach`-ի 2-րդ պարամետրով տպիր «1. Դասեր»...
+> => 1. Դասեր | 2. Սպորտ | 3. Քուն
+sol:
+const tasks = ["Դասեր", "Սպորտ", "Քուն"];
+tasks.forEach(function (t, i) {
+  console.log(`${i + 1}. ${t}`);
+});
+end
+@ Գումար forEach-ով
+`coins = [10, 50, 100, 20]`։ `forEach`-ով գտիր գումարը։
+> => 180
+sol:
+const coins = [10, 50, 100, 20];
+let sum = 0;
+coins.forEach(function (c) {
+  sum += c;
+});
+console.log(sum);
+end
+@ Բառերի տառերը
+`words = ["ծով", "արև", "ծիածան"]`։ Տպիր «ծով — 3»...
+> => ծով — 3 | արև — 3 | ծիածան — 6
+sol:
+const words = ["ծով", "արև", "ծիածան"];
+words.forEach(function (w) {
+  console.log(`${w} — ${w.length}`);
+});
+end
+@ Միայն կենտերը
+`nums = [1, 4, 7, 10, 13]`։ `forEach` և `if`-ով տպիր կենտերը։
+> => 1 | 7 | 13
+sol:
+const nums = [1, 4, 7, 10, 13];
+nums.forEach(function (n) {
+  if (n % 2 === 1) {
+    console.log(n);
+  }
+});
+end
+@ Քանի՞ չափահաս
+`ages = [5, 17, 30, 12, 45]`։ Հաշվիր, քանիսն են 18 և ավելի։
+> => 2
+sol:
+const ages = [5, 17, 30, 12, 45];
+let c = 0;
+ages.forEach(function (a) {
+  if (a >= 18) {
+    c++;
+  }
+});
+console.log(c);
+end
+@ Նոր զանգված կեսերով
+`nums = [10, 20, 30]`։ `forEach`-ով ստեղծիր նոր զանգված կես արժեքներով։
+> => [5, 10, 15]
+sol:
+const nums = [10, 20, 30];
+const half = [];
+nums.forEach(function (n) {
+  half.push(n / 2);
+});
+console.log(half);
+end
+@ Էջում կոճակներ
+`labels = ["Մուտք", "Գրանցում"]`։ `forEach`-ով էջում գրիր `<button>`-ներ։
+> => <button>Մուտք</button> | <button>Գրանցում</button>
+sol:
+const labels = ["Մուտք", "Գրանցում"];
+labels.forEach(function (l) {
+  document.write(`<button>${l}</button><br>`);
+});
+end
+@ Գների ցուցակ դրամով
+`prices = [500, 1200]`։ Տպիր «500 դրամ», «1200 դրամ»։
+> => 500 դրամ | 1200 դրամ
+sol:
+const prices = [500, 1200];
+prices.forEach(function (p) {
+  console.log(`${p} դրամ`);
+});
+end
+@ Մեկ տողում ստորակետով
+`cities = ["Երևան", "Գյումրի", "Վանաձոր"]`։ `forEach`-ով կառուցիր «Երևան, Գյումրի, Վանաձոր»։
+> => Երևան, Գյումրի, Վանաձոր
+sol:
+const cities = ["Երևան", "Գյումրի", "Վանաձոր"];
+let s = "";
+cities.forEach(function (c, i) {
+  if (i > 0) {
+    s += ", ";
+  }
+  s += c;
+});
+console.log(s);
+end
+@ Գնահատական բառով
+`grades = [10, 6, 9]`։ Տպիր «10 — գերազանց» (≥9), «6 — լավ» (այլապես)։
+> => 10 — գերազանց | 6 — լավ | 9 — գերազանց
+sol:
+const grades = [10, 6, 9];
+grades.forEach(function (g) {
+  if (g >= 9) {
+    console.log(`${g} — գերազանց`);
+  } else {
+    console.log(`${g} — լավ`);
+  }
+});
+end
+@ Prompt-ներից զանգված
+3 անգամ հարցրու երգ և պահիր զանգվածում։ Հետո `forEach`-ով տպիր «🎵 ...»։
+> Ծաղիկ | Լուսին | Արև => 🎵 Ծաղիկ | 🎵 Լուսին | 🎵 Արև
+sol:
+const songs = [];
+for (let i = 0; i < 3; i++) {
+  songs.push(prompt("Երգ"));
+}
+songs.forEach(function (s) {
+  console.log(`🎵 ${s}`);
+});
+end
+@ Ամենաերկար բառի երկարությունը
+`words = ["կատու", "փիղ", "կոկորդիլոս"]`։ `forEach`-ով գտիր ամենաերկար բառի երկարությունը։
+> => 10
+sol:
+const words = ["կատու", "փիղ", "կոկորդիլոս"];
+let max = 0;
+words.forEach(function (w) {
+  if (w.length > max) {
+    max = w.length;
+  }
+});
+console.log(max);
+end
+@ Զույգ ինդեքսներ
+`colors = ["🔴", "🟠", "🟡", "🟢", "🔵"]`։ Տպիր միայն զույգ ինդեքսով տարրերը։
+> => 🔴 | 🟡 | 🔵
+sol:
+const colors = ["🔴", "🟠", "🟡", "🟢", "🔵"];
+colors.forEach(function (c, i) {
+  if (i % 2 === 0) {
+    console.log(c);
+  }
+});
+end
+@ Զեղչված գին 20%
+`prices = [1000, 2500, 400]`։ Տպիր ամեն գինը 20%-ով պակաս։
+> => 800 | 2000 | 320
+sol:
+const prices = [1000, 2500, 400];
+prices.forEach(function (p) {
+  console.log(p - p / 5);
+});
+end
+@ Աստղերի տողեր
+`counts = [1, 3, 2]`։ Ամեն թվի համար տպիր այդքան ⭐։
+> => ⭐ | ⭐⭐⭐ | ⭐⭐
+sol:
+const counts = [1, 3, 2];
+counts.forEach(function (n) {
+  let s = "";
+  for (let i = 0; i < n; i++) {
+    s += "⭐";
+  }
+  console.log(s);
+});
+end
+@ Լրացրու forEach-ը [kind:Լրացրու բացերը]
+Լրացրու, որ տպի «1 🍎», «2 🍌»։
+code:
+const f = ["🍎", "🍌"];
+f.___(___ (x, ___) {
+  console.log(`${i + 1} ${x}`);
+});
+end
+> => 1 🍎 | 2 🍌
+sol:
+const f = ["🍎", "🍌"];
+f.forEach(function (x, i) {
+  console.log(`${i + 1} ${x}`);
+});
+end
+@ Լրացրու գումարը forEach-ով [kind:Լրացրու բացերը]
+Լրացրու, որ գտնի զանգվածի գումարը։
+code:
+const a = [3, 6, 9];
+let s = ___;
+a.forEach(function (n) {
+  s ___ n;
+});
+console.log(___);
+end
+> => 18
+sol:
+const a = [3, 6, 9];
+let s = 0;
+a.forEach(function (n) {
+  s += n;
+});
+console.log(s);
+end
+# medium
+@ Աշակերտների ռեպորտ
+`names = ["Աննա", "Գոռ", "Լիլիթ"]`, `scores = [92, 58, 75]`։ `forEach` (ինդեքսով) տպիր «Աննա — 92 ✅» (≥60) կամ «Գոռ — 58 ❌»։
+> => Աննա — 92 ✅ | Գոռ — 58 ❌ | Լիլիթ — 75 ✅
+sol:
+const names = ["Աննա", "Գոռ", "Լիլիթ"];
+const scores = [92, 58, 75];
+names.forEach(function (n, i) {
+  if (scores[i] >= 60) {
+    console.log(`${n} — ${scores[i]} ✅`);
+  } else {
+    console.log(`${n} — ${scores[i]} ❌`);
+  }
+});
+end
+@ Գնումների կտրոն
+`items = ["հաց", "կաթ"]`, `prices = [300, 500]`, `qty = [2, 1]`։ Տպիր ամեն տողը «հաց x2 = 600» և վերջում «Ընդամենը՝ 1100»։
+> => հաց x2 = 600 | կաթ x1 = 500 | Ընդամենը՝ 1100
+sol:
+const items = ["հաց", "կաթ"];
+const prices = [300, 500];
+const qty = [2, 1];
+let total = 0;
+items.forEach(function (it, i) {
+  const sum = prices[i] * qty[i];
+  total += sum;
+  console.log(`${it} x${qty[i]} = ${sum}`);
+});
+console.log(`Ընդամենը՝ ${total}`);
+end
+@ Ջերմաստիճանների վիճակագրություն
+`temps = [3, -2, 5, 0, -6, 8]`։ Տպիր դրականների, բացասականների և զրոների քանակը։
+> => 3 | 2 | 1
+sol:
+const temps = [3, -2, 5, 0, -6, 8];
+let pos = 0;
+let neg = 0;
+let zero = 0;
+temps.forEach(function (t) {
+  if (t > 0) {
+    pos++;
+  } else if (t < 0) {
+    neg++;
+  } else {
+    zero++;
+  }
+});
+console.log(pos);
+console.log(neg);
+console.log(zero);
+end
+@ Երկու զանգվածից մեկ
+`a = [1, 2, 3]`, `b = [10, 20, 30]`։ `forEach`-ով ստեղծիր նոր զանգված, որտեղ ամեն տարրը `a[i] + b[i]` է։
+> => [11, 22, 33]
+sol:
+const a = [1, 2, 3];
+const b = [10, 20, 30];
+const c = [];
+a.forEach(function (x, i) {
+  c.push(x + b[i]);
+});
+console.log(c);
+end
+@ Բառերը ըստ երկարության
+`words = ["ձի", "կատու", "եզ", "շուն", "փիղ"]`։ Ստեղծիր 2 զանգված՝ կարճ (≤2) և երկար բառեր։
+> => ["ձի", "եզ"] | ["կատու", "շուն", "փիղ"]
+sol:
+const words = ["ձի", "կատու", "եզ", "շուն", "փիղ"];
+const short = [];
+const long = [];
+words.forEach(function (w) {
+  if (w.length <= 2) {
+    short.push(w);
+  } else {
+    long.push(w);
+  }
+});
+console.log(short);
+console.log(long);
+end
+@ Հերթական տարբերություններ
+`steps = [1000, 1500, 1200, 2000]` (քայլեր ամեն օր)։ Տպիր, ամեն օր որքանով փոխվեց նախորդից (2-րդ օրից սկսած)։
+> => 500 | -300 | 800
+sol:
+const steps = [1000, 1500, 1200, 2000];
+steps.forEach(function (s, i) {
+  if (i > 0) {
+    console.log(s - steps[i - 1]);
+  }
+});
+end
+@ Աղյուսակ forEach-ով
+`products = ["Գնդակ", "Մատիտ"]`, `prices = [3000, 100]`։ Էջում գրիր աղյուսակի տողեր `<tr><td>Գնդակ</td><td>3000</td></tr>`։
+> => <tr><td>Գնդակ</td><td>3000</td></tr> | <tr><td>Մատիտ</td><td>100</td></tr>
+sol:
+const products = ["Գնդակ", "Մատիտ"];
+const prices = [3000, 100];
+products.forEach(function (p, i) {
+  document.write(`<tr><td>${p}</td><td>${prices[i]}</td></tr><br>`);
+});
+end
+@ Ուղղիր ամենամեծը
+`nums = [4, 9, 2, 9, 7]`։ Գտիր ամենամեծը և քանի անգամ է այն հանդիպում։
+> => 9 | 2
+sol:
+const nums = [4, 9, 2, 9, 7];
+let max = nums[0];
+nums.forEach(function (n) {
+  if (n > max) {
+    max = n;
+  }
+});
+let c = 0;
+nums.forEach(function (n) {
+  if (n === max) {
+    c++;
+  }
+});
+console.log(max);
+console.log(c);
+end
+@ Գաղտնագիր
+`code = [3, 1, 2]` և `words = ["արև", "ծով", "լեռ"]`։ `code`-ի ամեն թիվը բառի համարն է (1-ից)։ Կազմիր նախադասություն։
+> => լեռ արև ծով
+sol:
+const code = [3, 1, 2];
+const words = ["արև", "ծով", "լեռ"];
+let s = "";
+code.forEach(function (n, i) {
+  if (i > 0) {
+    s += " ";
+  }
+  s += words[n - 1];
+});
+console.log(s);
+end
+@ Կուտակային գումար
+`days = [2, 3, 1, 4]` (ամեն օր կարդացած գլուխներ)։ Տպիր, քանի գլուխ էր կարդացած ամեն օրվա վերջում։
+> => 2 | 5 | 6 | 10
+sol:
+const days = [2, 3, 1, 4];
+let total = 0;
+days.forEach(function (d) {
+  total += d;
+  console.log(total);
+});
+end
+# extra
+@ Ի՞նչ կտպի forEach-ը [kind:Գուշակիր արդյունքը]
+Գրիր արդյունքը։
+code:
+const a = [2, 4, 6];
+let s = 0;
+a.forEach(function (x, i) {
+  s += x * i;
+  console.log(s);
+});
+end
+@ Չաշխատող forEach [kind:Գտիր սխալը]
+Կոդը պետք է տպի բոլոր անունները համարներով։ Գտիր 4 սխալը։
+code:
+const names = ["Աննա", "Գոռ"];
+names.foreach(function (i, n) {
+  console.log(i + 1 + ". " + n)
+}
+end
+sol:
+const names = ["Աննա", "Գոռ"];
+names.forEach(function (n, i) {
+  console.log(i + 1 + ". " + n);
+});
+end
+> => 1. Աննա | 2. Գոռ
+@ Ռոբոտի երթուղի [kind:Մինի խաղ]
+`moves = ["աջ", "աջ", "վեր", "ձախ", "վեր"]`։ Ռոբոտը սկսում է (0, 0)-ից։ `forEach`-ով կատարիր քայլերը և տպիր վերջնական դիրքը «(1, 2)»։ Հետո ընկերդ թող գուշակի՝ առանց կոդի։
+> => (1, 2)
+sol:
+const moves = ["աջ", "աջ", "վեր", "ձախ", "վեր"];
+let x = 0;
+let y = 0;
+moves.forEach(function (m) {
+  if (m === "աջ") {
+    x++;
+  } else if (m === "ձախ") {
+    x--;
+  } else if (m === "վեր") {
+    y++;
+  } else {
+    y--;
+  }
+});
+console.log(`(${x}, ${y})`);
+end
+@ forEach մրցույթ [kind:Արագության մրցույթ] [min:4]
+Ո՞վ ամենաարագը կգրի։ `words = ["կոդ", "JS", "ֆունկցիա", "զանգված"]`։ Տպիր բառերի ընդհանուր տառերի քանակը և ամենակարճ բառը։
+> => 20 | JS
+sol:
+const words = ["կոդ", "JS", "ֆունկցիա", "զանգված"];
+let total = 0;
+let short = words[0];
+words.forEach(function (w) {
+  total += w.length;
+  if (w.length < short.length) {
+    short = w;
+  }
+});
+console.log(total);
+console.log(short);
+end
+@ Իմ ռեյտինգը [kind:Ազատ թեմա]
+Ստեղծիր 2 զանգված (ֆիլմեր և գնահատականներ) և `forEach`-ով կազմիր ռեյտինգ՝ աստղերով, լավագույնով և միջինով։

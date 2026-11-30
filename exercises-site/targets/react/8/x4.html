@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<title>Event մրցույթ</title>
+<style>body{margin:16px;font-family:-apple-system,"Segoe UI",Arial,"Noto Sans Armenian",sans-serif;font-size:18px}button,input,select,textarea{font-size:inherit}</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="../../../assets/react/vendor.js"></script>
+<script>window.__inputs=[];</script>
+<script src="../../../assets/react/preview.js"></script>
+<script>
+(function(){var module={exports:{}},exports=module.exports;
+function require(n){if(n==="react")return React;if(n==="react-dom/client")return ReactDOMClient;if(n==="react-dom")return ReactDOM;if(n==="react-router-dom"||n==="react-router"){var r={};for(var k in ReactRouterDOM)r[k]=ReactRouterDOM[k];r.BrowserRouter=ReactRouterDOM.MemoryRouter;return r}return {}}
+var __defProp = Object.defineProperty;
+var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+var __getOwnPropNames = Object.getOwnPropertyNames;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __export = (target, all) => {
+  for (var name in all)
+    __defProp(target, name, { get: all[name], enumerable: true });
+};
+var __copyProps = (to, from, except, desc) => {
+  if (from && typeof from === "object" || typeof from === "function") {
+    for (let key of __getOwnPropNames(from))
+      if (!__hasOwnProp.call(to, key) && key !== except)
+        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+  }
+  return to;
+};
+var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+var stdin_exports = {};
+__export(stdin_exports, {
+  default: () => App
+});
+module.exports = __toCommonJS(stdin_exports);
+var import_react = require("react");
+function App() {
+  const [on, setOn] = (0, import_react.useState)(false);
+  const [color, setColor] = (0, import_react.useState)("gold");
+  const [broken, setBroken] = (0, import_react.useState)(false);
+  return /* @__PURE__ */ React.createElement(
+    "div",
+    {
+      onMouseEnter: () => setOn(true),
+      onMouseLeave: () => setOn(false),
+      onDoubleClick: () => setColor(color === "gold" ? "skyblue" : "gold"),
+      onContextMenu: (e) => {
+        e.preventDefault();
+        setBroken(true);
+      },
+      style: { width: "140px", height: "140px", borderRadius: "50%", fontSize: "60px", textAlign: "center", lineHeight: "140px", background: broken ? "#333" : on ? color : "#ddd" }
+    },
+    broken ? "\u{1F4A5}" : "\u{1F4A1}"
+  );
+}
+
+var App=module.exports.default||module.exports.App;
+ReactDOMClient.createRoot(document.getElementById("root")).render(React.createElement(App));})();
+</script>
+</body>
+</html>

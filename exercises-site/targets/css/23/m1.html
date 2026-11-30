@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<title>Լրիվ կայք</title>
+<style>
+html { scroll-behavior: smooth; }
+.head { padding: 14px; color: white; background-color: #00796b; display: flex; justify-content: space-between; align-items: center; }
+.menu { display: flex; }
+.item { margin-left: 14px; }
+.hero { padding: 30px; text-align: center; background-color: #e0f2f1; }
+.pic { width: 110px; animation: sway 2s infinite alternate; }
+.cards { padding: 16px; display: flex; justify-content: space-around; }
+.card { width: 170px; padding: 14px; text-align: center; background-color: white; border: 2px solid #b2dfdb; border-radius: 14px; box-sizing: border-box; transition: transform 0.3s; }
+.card:hover { transform: translateY(-6px); }
+.foot { padding: 12px; color: white; text-align: center; background-color: #004d40; }
+@keyframes sway { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+@media (max-width: 650px) { .menu { display: none; } .cards { flex-direction: column; align-items: center; } .card { margin-bottom: 10px; } }
+</style>
+</head>
+<body>
+<div class="head"><h2>🌲 Անտառ</h2><div class="menu"><div class="item">Կենդանիներ</div><div class="item">Ծառեր</div></div></div>
+<div class="hero"><img class="pic" src="../../../assets/tree.svg" alt=""><h1>Բարի գալուստ անտառ</h1></div>
+<div class="cards">
+  <div class="card"><h4>🦊 Աղվես</h4></div>
+  <div class="card"><h4>🦉 Բու</h4></div>
+  <div class="card"><h4>🐻 Արջ</h4></div>
+</div>
+<div class="foot">© Անտառի ընկերներ</div>
+</body>
+</html>

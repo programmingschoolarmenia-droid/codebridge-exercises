@@ -1,0 +1,434 @@
+# easy
+@ Գույների զանգված
+Ստեղծիր `colors = ["կարմիր", "կանաչ", "կապույտ"]` և տպիր ամբողջ զանգվածը։
+> => ["կարմիր", "կանաչ", "կապույտ"]
+sol:
+const colors = ["կարմիր", "կանաչ", "կապույտ"];
+console.log(colors);
+end
+@ Երրորդ ընկերը
+`friends = ["Աննա", "Գոռ", "Մարի", "Տիգրան"]`։ Տպիր երրորդը (ինդեքս 2)։
+> => Մարի
+sol:
+const friends = ["Աննա", "Գոռ", "Մարի", "Տիգրան"];
+console.log(friends[2]);
+end
+@ Թվերի զանգվածի գումար ձեռքով
+`nums = [4, 8, 15]`։ Տպիր `nums[0] + nums[1] + nums[2]`։
+> => 27
+sol:
+const nums = [4, 8, 15];
+console.log(nums[0] + nums[1] + nums[2]);
+end
+@ Վերջինը length-ով
+`planets = ["Մերկուրի", "Վեներա", "Երկիր", "Մարս"]`։ Տպիր վերջինը `planets[planets.length - 1]`։
+> => Մարս
+sol:
+const planets = ["Մերկուրի", "Վեներա", "Երկիր", "Մարս"];
+console.log(planets[planets.length - 1]);
+end
+@ Փոխիր երկրորդը
+`pets = ["կատու", "շուն", "ձուկ"]`։ Երկրորդը փոխիր «թութակ» և տպիր զանգվածը։
+> => ["կատու", "թութակ", "ձուկ"]
+sol:
+const pets = ["կատու", "շուն", "ձուկ"];
+pets[1] = "թութակ";
+console.log(pets);
+end
+@ Push 3 անգամ
+Դատարկ `bag`։ `push`-ով ավելացրու «գիրք», «գրիչ», «խնձոր» և տպիր քանակը։
+> => 3
+sol:
+const bag = [];
+bag.push("գիրք");
+bag.push("գրիչ");
+bag.push("խնձոր");
+console.log(bag.length);
+end
+@ Pop և տպիր
+`stack = [1, 2, 3, 4]`։ `pop()` 2 անգամ և տպիր զանգվածը։
+> => [1, 2]
+sol:
+const stack = [1, 2, 3, 4];
+stack.pop();
+stack.pop();
+console.log(stack);
+end
+@ Հարցրու 3 մրգեր
+Ցիկլով 3 անգամ հարցրու միրգ, `push` և տպիր զանգվածը։
+> խնձոր | տանձ | սալոր => ["խնձոր", "տանձ", "սալոր"]
+sol:
+const fruits = [];
+for (let i = 0; i < 3; i++) {
+  fruits.push(prompt("Միրգ"));
+}
+console.log(fruits);
+end
+@ Ամեն տարրը տողով
+`days = ["երկ", "երք", "չրք"]`։ `for`-ով տպիր ամեն տարրը։
+> => երկ | երք | չրք
+sol:
+const days = ["երկ", "երք", "չրք"];
+for (let i = 0; i < days.length; i++) {
+  console.log(days[i]);
+}
+end
+@ Ինդեքս և տարր
+`games = ["շախմատ", "նարդի", "ֆուտբոլ"]`։ Տպիր «0: շախմատ» և այլն։
+> => 0: շախմատ | 1: նարդի | 2: ֆուտբոլ
+sol:
+const games = ["շախմատ", "նարդի", "ֆուտբոլ"];
+for (let i = 0; i < games.length; i++) {
+  console.log(`${i}: ${games[i]}`);
+}
+end
+@ Զանգվածից տող
+`words = ["Ես", "սիրում", "եմ", "կոդ"]`։ Ցիկլով միացրու մեկ տողում՝ բացատով։
+> => Ես սիրում եմ կոդ
+sol:
+const words = ["Ես", "սիրում", "եմ", "կոդ"];
+let s = words[0];
+for (let i = 1; i < words.length; i++) {
+  s += " " + words[i];
+}
+console.log(s);
+end
+@ 1-ից 5 զանգվածում
+Ցիկլով լցրու `nums` զանգվածը 1-ից 5 թվերով և տպիր։
+> => [1, 2, 3, 4, 5]
+sol:
+const nums = [];
+for (let i = 1; i <= 5; i++) {
+  nums.push(i);
+}
+console.log(nums);
+end
+@ Քառակուսիների զանգված
+Ցիկլով ստեղծիր `[1, 4, 9, 16, 25]`։
+> => [1, 4, 9, 16, 25]
+sol:
+const sq = [];
+for (let i = 1; i <= 5; i++) {
+  sq.push(i * i);
+}
+console.log(sq);
+end
+@ Քանի՞ «շուն»
+`animals = ["շուն", "կատու", "շուն", "ձի", "շուն"]`։ Հաշվիր, քանի անգամ կա «շուն»։
+> => 3
+sol:
+const animals = ["շուն", "կատու", "շուն", "ձի", "շուն"];
+let c = 0;
+for (let i = 0; i < animals.length; i++) {
+  if (animals[i] === "շուն") {
+    c++;
+  }
+}
+console.log(c);
+end
+@ Գների գումար
+`prices = [300, 1200, 450, 800]`։ Ցիկլով գտիր գումարը։
+> => 2750
+sol:
+const prices = [300, 1200, 450, 800];
+let sum = 0;
+for (let i = 0; i < prices.length; i++) {
+  sum += prices[i];
+}
+console.log(sum);
+end
+@ Միայն 5-ից մեծերը
+`scores = [3, 7, 5, 9, 2, 6]`։ Տպիր միայն 5-ից մեծերը։
+> => 7 | 9 | 6
+sol:
+const scores = [3, 7, 5, 9, 2, 6];
+for (let i = 0; i < scores.length; i++) {
+  if (scores[i] > 5) {
+    console.log(scores[i]);
+  }
+}
+end
+@ Ճաշացանկի համարը
+`menu = ["պիցցա", "բուրգեր", "ապուր"]`։ Հարցրու համար (1-3) և ցույց տուր ընտրված ուտեստը։
+> 2 => բուրգեր
+sol:
+const menu = ["պիցցա", "բուրգեր", "ապուր"];
+const n = Number(prompt("Համար"));
+alert(menu[n - 1]);
+end
+@ Pop-ի արժեքը
+`cards = ["♠", "♥", "♦"]`։ Վերցրու վերջին քարտը `pop()`-ով, տպիր այն և մնացածների քանակը։
+> => ♦ | 2
+sol:
+const cards = ["♠", "♥", "♦"];
+const last = cards.pop();
+console.log(last);
+console.log(cards.length);
+end
+@ Զանգվածը էջում ցուցակով
+`list = ["Հաց", "Կաթ", "Ձու"]`։ Էջում գրիր `<li>`-երով։
+> => <li>Հաց</li> | <li>Կաթ</li> | <li>Ձու</li>
+sol:
+const list = ["Հաց", "Կաթ", "Ձու"];
+for (let i = 0; i < list.length; i++) {
+  document.write(`<li>${list[i]}</li><br>`);
+}
+end
+@ Զանգված զանգվածում
+`grid = [[1, 2], [3, 4]]`։ Տպիր `grid[1][0]` և `grid[0][1]`։
+> => 3 | 2
+sol:
+const grid = [[1, 2], [3, 4]];
+console.log(grid[1][0]);
+console.log(grid[0][1]);
+end
+@ Լրացրու զանգվածը [kind:Լրացրու բացերը]
+Լրացրու, որ տպի «Մարս» և 4։
+code:
+const p = ___"Մերկուրի", "Վեներա", "Երկիր"___;
+p.___("Մարս");
+console.log(p[___]);
+console.log(p.___);
+end
+> => Մարս | 4
+sol:
+const p = ["Մերկուրի", "Վեներա", "Երկիր"];
+p.push("Մարս");
+console.log(p[3]);
+console.log(p.length);
+end
+@ Լրացրու ցիկլը զանգվածով [kind:Լրացրու բացերը]
+Լրացրու, որ տպի զանգվածի բոլոր տարրերը։
+code:
+const a = ["🍎", "🍌", "🍇"];
+for (let i = 0; i ___ a.___; i++) {
+  console.log(a___);
+}
+end
+> => 🍎 | 🍌 | 🍇
+sol:
+const a = ["🍎", "🍌", "🍇"];
+for (let i = 0; i < a.length; i++) {
+  console.log(a[i]);
+}
+end
+# medium
+@ Ամենափոքր տարրը
+`temps = [12, -3, 7, 0, -8, 5]`։ Գտիր ամենափոքրը։
+> => -8
+sol:
+const temps = [12, -3, 7, 0, -8, 5];
+let min = temps[0];
+for (let i = 1; i < temps.length; i++) {
+  if (temps[i] < min) {
+    min = temps[i];
+  }
+}
+console.log(min);
+end
+@ Ամենամեծի ինդեքսը
+`scores = [40, 95, 70, 88]`։ Տպիր ամենամեծի ինդեքսը։
+> => 1
+sol:
+const scores = [40, 95, 70, 88];
+let best = 0;
+for (let i = 1; i < scores.length; i++) {
+  if (scores[i] > scores[best]) {
+    best = i;
+  }
+}
+console.log(best);
+end
+@ Երկու զանգված կողք կողքի
+`names = ["Աննա", "Գոռ", "Լիլիթ"]`, `ages = [10, 12, 11]`։ Տպիր «Աննա — 10»...
+> => Աննա — 10 | Գոռ — 12 | Լիլիթ — 11
+sol:
+const names = ["Աննա", "Գոռ", "Լիլիթ"];
+const ages = [10, 12, 11];
+for (let i = 0; i < names.length; i++) {
+  console.log(`${names[i]} — ${ages[i]}`);
+}
+end
+@ Զանգվածի պատճեն հակառակ
+`a = [1, 2, 3, 4]`։ Ստեղծիր նոր զանգված հակառակ կարգով (ցիկլով և `push`-ով)։
+> => [4, 3, 2, 1]
+sol:
+const a = [1, 2, 3, 4];
+const b = [];
+for (let i = a.length - 1; i >= 0; i--) {
+  b.push(a[i]);
+}
+console.log(b);
+end
+@ Զույգ և կենտ ինդեքսներ
+`letters = ["ա", "բ", "գ", "դ", "ե"]`։ Ստեղծիր 2 զանգված՝ զույգ և կենտ ինդեքսներով տարրերով։
+> => ["ա", "գ", "ե"] | ["բ", "դ"]
+sol:
+const letters = ["ա", "բ", "գ", "դ", "ե"];
+const even = [];
+const odd = [];
+for (let i = 0; i < letters.length; i++) {
+  if (i % 2 === 0) {
+    even.push(letters[i]);
+  } else {
+    odd.push(letters[i]);
+  }
+}
+console.log(even);
+console.log(odd);
+end
+@ Կրկնություններ չկան
+Հարցրու 4 բառ։ Ավելացրու զանգվածին միայն եթե այնտեղ արդեն չկա (ցիկլով ստուգիր)։ Տպիր զանգվածը։
+> կատու | շուն | կատու | ձի => ["կատու", "շուն", "ձի"]
+sol:
+const words = [];
+for (let k = 0; k < 4; k++) {
+  const w = prompt("Բառ");
+  let found = false;
+  for (let i = 0; i < words.length; i++) {
+    if (words[i] === w) {
+      found = true;
+    }
+  }
+  if (!found) {
+    words.push(w);
+  }
+}
+console.log(words);
+end
+@ Մատրիցի անկյունագիծ
+`m = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]`։ Գտիր անկյունագծի գումարը (`m[i][i]`)։
+> => 15
+sol:
+const m = [[1, 2, 3], [4, 5, 6], [7, 8, 9]];
+let s = 0;
+for (let i = 0; i < m.length; i++) {
+  s += m[i][i];
+}
+console.log(s);
+end
+@ Գնումների ցուցակ հրամաններով
+Հրամաններ՝ «ավելացնել» (հարցրու ապրանքը), «ջնջել» (pop), «վերջ»։ Վերջում տպիր ցուցակը։
+> ավելացնել | հաց | ավելացնել | կաթ | ջնջել | ավելացնել | ձու | վերջ => ["հաց", "ձու"]
+sol:
+const list = [];
+let cmd = prompt("Հրաման");
+while (cmd !== "վերջ") {
+  if (cmd === "ավելացնել") {
+    list.push(prompt("Ապրանք"));
+  } else if (cmd === "ջնջել") {
+    list.pop();
+  }
+  cmd = prompt("Հրաման");
+}
+console.log(list);
+end
+@ Տեղաշարժ ձախ
+`a = [1, 2, 3, 4, 5]`։ Ստեղծիր նոր զանգված, որտեղ բոլորը մեկ տեղ ձախ են տեղաշարժված, իսկ առաջինը գնացել է վերջ։
+> => [2, 3, 4, 5, 1]
+sol:
+const a = [1, 2, 3, 4, 5];
+const b = [];
+for (let i = 1; i < a.length; i++) {
+  b.push(a[i]);
+}
+b.push(a[0]);
+console.log(b);
+end
+@ Ամենաշատ կրկնվողը
+`votes = ["Ա", "Բ", "Ա", "Գ", "Ա", "Բ"]`։ Գտիր, ով է հաղթել (երեք թեկնածուի համար հաշվիչներ)։
+> => Ա
+sol:
+const votes = ["Ա", "Բ", "Ա", "Գ", "Ա", "Բ"];
+let a = 0;
+let b = 0;
+let c = 0;
+for (let i = 0; i < votes.length; i++) {
+  if (votes[i] === "Ա") {
+    a++;
+  } else if (votes[i] === "Բ") {
+    b++;
+  } else {
+    c++;
+  }
+}
+if (a >= b && a >= c) {
+  console.log("Ա");
+} else if (b >= c) {
+  console.log("Բ");
+} else {
+  console.log("Գ");
+}
+end
+# extra
+@ Ի՞նչ կտպի զանգվածների հետ [kind:Գուշակիր արդյունքը]
+Գրիր արդյունքը։
+code:
+const a = [5, 10, 15];
+a.push(a[0] + a[2]);
+a[1] = a.length;
+console.log(a);
+console.log(a.pop());
+console.log(a[a.length - 1]);
+end
+@ Ինդեքսի սխալներ [kind:Գտիր սխալը]
+Կոդը պետք է տպի բոլոր մրգերը և վերջինը առանձին։ Գտիր 4 սխալը։
+code:
+const f = ("խնձոր", "տանձ", "սալոր");
+for (let i = 1; i <= f.length; i++) {
+  console.log(f[i]);
+}
+console.log(f[f.length]);
+end
+sol:
+const f = ["խնձոր", "տանձ", "սալոր"];
+for (let i = 0; i < f.length; i++) {
+  console.log(f[i]);
+}
+console.log(f[f.length - 1]);
+end
+> => խնձոր | տանձ | սալոր | սալոր
+@ Գուշակիր բառը [kind:Մինի խաղ]
+`words = ["արև", "ծով", "լեռ", "ծառ"]`։ Պատահական բառ չկա դեռ (Math չենք անցել), դրա համար ընկերդ թող հարցրի համարը (1-4), իսկ դու գուշակիր բառը 2 փորձով։
+> 3 | ծով | լեռ => Ճիշտ է 🎉
+> 1 | ծով | լեռ => Բառը արև էր
+sol:
+const words = ["արև", "ծով", "լեռ", "ծառ"];
+const secret = words[Number(prompt("Համար 1-4")) - 1];
+let won = false;
+for (let i = 0; i < 2; i++) {
+  if (prompt("Գուշակիր") === secret) {
+    won = true;
+    break;
+  }
+}
+if (won) {
+  alert("Ճիշտ է 🎉");
+} else {
+  alert(`Բառը ${secret} էր`);
+}
+end
+@ Զանգվածի մրցույթ [kind:Արագության մրցույթ] [min:5]
+Ո՞վ ամենաարագը կգրի։ `nums = [3, 8, 1, 9, 4]`։ Տպիր գումարը, միջինը, ամենամեծը և ամենափոքրը։
+> => 25 | 5 | 9 | 1
+sol:
+const nums = [3, 8, 1, 9, 4];
+let sum = 0;
+let max = nums[0];
+let min = nums[0];
+for (let i = 0; i < nums.length; i++) {
+  sum += nums[i];
+  if (nums[i] > max) {
+    max = nums[i];
+  }
+  if (nums[i] < min) {
+    min = nums[i];
+  }
+}
+console.log(sum);
+console.log(sum / nums.length);
+console.log(max);
+console.log(min);
+end
+@ Իմ հավաքածուն [kind:Ազատ թեմա]
+Ստեղծիր զանգված քո հավաքածուի համար (ստիկերներ, խաղեր, գրքեր)։ Ավելացրու, հեռացրու, փնտրիր և տպիր այն գեղեցիկ ձևով։

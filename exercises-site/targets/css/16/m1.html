@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<title>Արեգակնային համակարգ</title>
+<style>
+.space { position: relative; width: 520px; height: 520px; background-color: #141a33; border-radius: 16px; }
+.sun { position: absolute; top: 225px; left: 225px; width: 70px; height: 70px; background-color: #ff9933; border-radius: 35px; }
+.orbit1 { position: absolute; top: 160px; left: 160px; width: 200px; height: 200px; border: 1px solid gray; border-radius: 100px; animation: spin 4s linear infinite; }
+.orbit2 { position: absolute; top: 80px; left: 80px; width: 360px; height: 360px; border: 1px solid gray; border-radius: 180px; animation: spin 9s linear infinite; }
+.planet1 { position: absolute; top: -12px; left: 88px; width: 24px; height: 24px; background-color: #8cc8ff; border-radius: 12px; }
+.planet2 { position: absolute; top: -18px; left: 162px; width: 36px; height: 36px; background-color: #e0405a; border-radius: 18px; }
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+</style>
+</head>
+<body>
+<div class="space">
+  <div class="sun"></div>
+  <div class="orbit1"><div class="planet1"></div></div>
+  <div class="orbit2"><div class="planet2"></div></div>
+</div>
+</body>
+</html>

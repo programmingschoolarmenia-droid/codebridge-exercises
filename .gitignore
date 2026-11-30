@@ -1,0 +1,8 @@
+# Only the exercise website and its tools are tracked
+/*
+!/.gitignore
+!/README.md
+!/exercises-site/
+!/exercises-tools/
+node_modules/
+.DS_Store

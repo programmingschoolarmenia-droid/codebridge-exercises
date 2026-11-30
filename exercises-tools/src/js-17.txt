@@ -1,0 +1,653 @@
+# easy
+@ Փոխիր վերնագիրը
+Ստեղծիր `h1` «Բարև» տեքստով։ JS-ով `querySelector`-ով գտիր այն և `innerHTML`-ով դարձրու «Բարի գալուստ»։
+html:
+<h1>Բարև</h1>
+end
+sol:
+document.querySelector("h1").innerHTML = "Բարի գալուստ";
+end
+test:
+eq($("h1").innerHTML, "Բարի գալուստ");
+end
+@ Իմ անունը էջում
+Ստեղծիր դատարկ `p` `id="name"`-ով։ JS-ով գրիր մեջը քո անունը։
+html:
+<p id="name"></p>
+end
+sol:
+document.querySelector("#name").innerHTML = "Անի";
+end
+test:
+ok($("#name").innerHTML.length > 0, "p-ն դատարկ է");
+end
+@ Անունը prompt-ով
+Հարցրու անունը և գրիր `h2`-ում՝ `Բարև, Անի`։
+html:
+<h2></h2>
+end
+inputs: Անի
+sol:
+let n = prompt("Անունդ?");
+document.querySelector("h2").innerHTML = `Բարև, ${n}`;
+end
+test:
+eq($("h2").innerHTML, "Բարև, Անի");
+end
+@ Կարմիր տեքստ
+Ստեղծիր `p`։ JS-ով դարձրու նրա գույնը կարմիր՝ `.style.color`։
+html:
+<p>Ես կարմիր եմ</p>
+end
+sol:
+document.querySelector("p").style.color = "red";
+end
+test:
+eq($("p").style.color, "red");
+end
+@ Էջի ֆոնը
+JS-ով էջի ֆոնը դարձրու բաց կապույտ՝ `body`-ի `style.backgroundColor`-ով։
+html:
+<h1>Կապույտ էջ</h1>
+end
+sol:
+document.querySelector("body").style.backgroundColor = "lightblue";
+end
+test:
+eq(document.body.style.backgroundColor, "lightblue");
+end
+@ Մեծ տառեր
+Ստեղծիր `h1`։ JS-ով նրա տառաչափը դարձրու 60px։
+html:
+<h1>Մեծ</h1>
+end
+sol:
+document.querySelector("h1").style.fontSize = "60px";
+end
+test:
+eq($("h1").style.fontSize, "60px");
+end
+@ Թաքցրու
+Ստեղծիր 2 պարբերություն։ Երկրորդը թաքցրու JS-ով՝ `display = "none"`։
+html:
+<p>Ես երևում եմ</p>
+<p id="secret">Ես թաքնված եմ</p>
+end
+sol:
+document.querySelector("#secret").style.display = "none";
+end
+test:
+eq($("#secret").style.display, "none");
+end
+@ Ավելացրու աստղեր
+Ստեղծիր `p` «Գնահատական՝ » տեքստով։ `innerHTML +=`-ով ավելացրու «⭐⭐⭐»։
+html:
+<p>Գնահատական՝ </p>
+end
+sol:
+document.querySelector("p").innerHTML += "⭐⭐⭐";
+end
+test:
+eq($("p").innerHTML, "Գնահատական՝ ⭐⭐⭐");
+end
+@ HTML JS-ով
+`div`-ի մեջ JS-ով գրիր `<strong>Հաստ</strong> և <em>թեք</em>`։
+html:
+<div></div>
+end
+sol:
+document.querySelector("div").innerHTML = "<strong>Հաստ</strong> և <em>թեք</em>";
+end
+test:
+ok($("div strong") && $("div em"), "strong և em չկան");
+end
+@ Տուփի ձև
+Ստեղծիր դատարկ `div` `class="box"`-ով։ JS-ով տուր նրան 150px լայնություն և բարձրություն, նարնջագույն ֆոն։
+html:
+<div class="box"></div>
+end
+sol:
+let b = document.querySelector(".box");
+b.style.width = "150px";
+b.style.height = "150px";
+b.style.backgroundColor = "orange";
+end
+test:
+let b = $(".box");
+eq(b.style.width, "150px");
+eq(b.style.height, "150px");
+eq(b.style.backgroundColor, "orange");
+end
+@ Շրջան
+Նախորդ տուփը JS-ով դարձրու շրջան՝ `borderRadius`։
+html:
+<div class="box"></div>
+end
+sol:
+let b = document.querySelector(".box");
+b.style.width = "120px";
+b.style.height = "120px";
+b.style.backgroundColor = "green";
+b.style.borderRadius = "60px";
+end
+test:
+eq($(".box").style.borderRadius, "60px");
+end
+@ Ինփութի արժեք
+Ստեղծիր `input`։ JS-ով մեջը գրիր «Բարև»՝ `.value`-ով։
+html:
+<input>
+end
+sol:
+document.querySelector("input").value = "Բարև";
+end
+test:
+eq($("input").value, "Բարև");
+end
+@ Կարդա ինփութը
+Ստեղծիր `input value="Երևան"` և դատարկ `p`։ JS-ով կարդա ինփութի արժեքը և գրիր `p`-ում։
+html:
+<input value="Երևան">
+<p></p>
+end
+sol:
+document.querySelector("p").innerHTML = document.querySelector("input").value;
+end
+test:
+eq($("p").innerHTML, "Երևան");
+end
+@ Երկու id
+Ստեղծիր `#title` և `#text`։ JS-ով փոխիր երկուսի տեքստը։
+html:
+<h1 id="title"></h1>
+<p id="text"></p>
+end
+sol:
+document.querySelector("#title").innerHTML = "Իմ կայքը";
+document.querySelector("#text").innerHTML = "Ստեղծված է JS-ով";
+end
+test:
+eq($("#title").innerHTML, "Իմ կայքը");
+eq($("#text").innerHTML, "Ստեղծված է JS-ով");
+end
+@ Տարիքը թվով
+Հարցրու տարիքը։ `p`-ում գրիր `5 տարի հետո կլինես 15`։
+html:
+<p></p>
+end
+inputs: 10
+sol:
+let a = Number(prompt("?"));
+document.querySelector("p").innerHTML = `5 տարի հետո կլինես ${a + 5}`;
+end
+test:
+eq($("p").innerHTML, "5 տարի հետո կլինես 15");
+end
+@ Քառակուսին էջում
+Հարցրու թիվ։ `#result`-ում գրիր նրա քառակուսին։
+html:
+<p id="result"></p>
+end
+inputs: 7
+sol:
+let n = Number(prompt("?"));
+document.querySelector("#result").innerHTML = n * n;
+end
+test:
+eq($("#result").innerHTML, "49");
+end
+@ Ցիկլով ցուցակ
+Ստեղծիր դատարկ `ul`։ Ցիկլով ավելացրու `<li>Կետ 1</li>`-ից մինչև 5։
+html:
+<ul></ul>
+end
+sol:
+let u = document.querySelector("ul");
+for (let i = 1; i <= 5; i++) {
+  u.innerHTML += `<li>Կետ ${i}</li>`;
+}
+end
+test:
+eq($$("li").length, 5);
+eq($$("li")[4].innerHTML, "Կետ 5");
+end
+@ Զանգվածից ցուցակ
+`fruits = ["խնձոր", "տանձ", "դեղձ"]`։ `forEach`-ով լցրու `ul`-ը։
+html:
+<ul></ul>
+end
+sol:
+let fruits = ["խնձոր", "տանձ", "դեղձ"];
+let u = document.querySelector("ul");
+fruits.forEach(function (f) {
+  u.innerHTML += `<li>${f}</li>`;
+});
+end
+test:
+eq($$("li").length, 3);
+eq($$("li")[1].innerHTML, "տանձ");
+end
+@ Օբյեկտից քարտ
+`cat = {name: "Փիսո", age: 3}`։ `div`-ում գրիր `h2` անունով և `p` տարիքով։
+html:
+<div class="card"></div>
+end
+sol:
+let cat = { name: "Փիսո", age: 3 };
+document.querySelector(".card").innerHTML = `<h2>${cat.name}</h2><p>${cat.age} տարեկան</p>`;
+end
+test:
+eq($(".card h2").innerHTML, "Փիսո");
+eq($(".card p").innerHTML, "3 տարեկան");
+end
+@ Պատահական ֆոն
+`colors` զանգվածից պատահական գույն ընտրիր և դարձրու էջի ֆոն։ Թարմացրու էջը մի քանի անգամ։
+html:
+<h1>Թարմացրու ինձ</h1>
+end
+sol:
+let colors = ["pink", "lightblue", "lightgreen", "khaki"];
+document.querySelector("body").style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+end
+test:
+ok(["pink", "lightblue", "lightgreen", "khaki"].includes(document.body.style.backgroundColor), "գույնը զանգվածից չէ");
+end
+@ Զառ էջում
+Գցիր զառ և թիվը գրիր մեծ `h1`-ում։
+html:
+<h1 id="dice"></h1>
+end
+sol:
+document.querySelector("#dice").innerHTML = Math.floor(Math.random() * 6) + 1;
+end
+test:
+let n = Number($("#dice").innerHTML);
+ok(n >= 1 && n <= 6, "1-ից 6 չէ");
+end
+@ Գույնը ըստ տարիքի
+Հարցրու տարիքը։ `p`-ում գրիր «Երեխա» կանաչով (18-ից փոքր) կամ «Մեծահասակ» կապույտով։
+html:
+<p></p>
+end
+inputs: 10
+sol:
+let a = Number(prompt("?"));
+let p = document.querySelector("p");
+if (a < 18) {
+  p.innerHTML = "Երեխա";
+  p.style.color = "green";
+} else {
+  p.innerHTML = "Մեծահասակ";
+  p.style.color = "blue";
+}
+end
+test:
+eq($("p").innerHTML, "Երեխա");
+eq($("p").style.color, "green");
+end
+@ Գույնի անունը
+Հարցրու գույն անգլերեն (red, blue...)։ `h1`-ի գույնը դարձրու այդ գույնը, տեքստը՝ գույնի անունը։
+html:
+<h1></h1>
+end
+inputs: purple
+sol:
+let c = prompt("?");
+let h = document.querySelector("h1");
+h.innerHTML = c;
+h.style.color = c;
+end
+test:
+eq($("h1").innerHTML, "purple");
+eq($("h1").style.color, "purple");
+end
+@ Լայն տող
+Հարցրու թիվ։ `.bar` `div`-ի լայնությունը դարձրու այդքան պիքսել։ Ֆոնը՝ կապույտ, բարձրությունը՝ 30px։
+html:
+<div class="bar"></div>
+end
+inputs: 250
+sol:
+let w = prompt("?");
+let b = document.querySelector(".bar");
+b.style.width = w + "px";
+b.style.height = "30px";
+b.style.backgroundColor = "blue";
+end
+test:
+eq($(".bar").style.width, "250px");
+end
+@ Աղյուսակ JS-ով
+Ստեղծիր դատարկ `table border="1"`։ Ցիկլով ավելացրու 3 տող՝ `<tr><td>1</td><td>1</td></tr>` (թիվը և քառակուսին)։
+html:
+<table border="1"></table>
+end
+sol:
+let t = document.querySelector("table");
+let rows = "";
+for (let i = 1; i <= 3; i++) {
+  rows += `<tr><td>${i}</td><td>${i * i}</td></tr>`;
+}
+t.innerHTML = rows;
+end
+test:
+eq($$("tr").length, 3);
+eq($$("tr")[2].children[1].innerHTML, "9");
+end
+@ Ինփութից հաշվարկ
+Ստեղծիր 2 `input` արժեքներով (5 և 7) և `p`։ JS-ով կարդա երկուսը, գումարիր և գրիր `p`-ում։ Մի մոռացիր `Number`։
+html:
+<input id="a" value="5">
+<input id="b" value="7">
+<p></p>
+end
+sol:
+let a = Number(document.querySelector("#a").value);
+let b = Number(document.querySelector("#b").value);
+document.querySelector("p").innerHTML = a + b;
+end
+test:
+eq($("p").innerHTML, "12");
+end
+@ Մաքրիր
+Ստեղծիր `p` տեքստով։ JS-ով դարձրու դատարկ՝ `innerHTML = ""`։
+html:
+<p>Ջնջիր ինձ</p>
+end
+sol:
+document.querySelector("p").innerHTML = "";
+end
+test:
+eq($("p").innerHTML, "");
+end
+@ Կլոր նկար
+Ստեղծիր `img`։ JS-ով տուր 150px լայնություն և կլոր անկյուններ։
+html:
+<img src="cat.svg" alt="Կատու">
+end
+sol:
+let i = document.querySelector("img");
+i.style.width = "150px";
+i.style.borderRadius = "75px";
+end
+test:
+eq($("img").style.width, "150px");
+eq($("img").style.borderRadius, "75px");
+end
+@ Մեծ գումար
+Հարցրու 3 թիվ։ Գրիր նրանց գումարը `#sum`-ում։ Եթե 100-ից մեծ է, տեքստը դարձրու կարմիր։
+html:
+<p id="sum"></p>
+end
+inputs: 50 | 40 | 30
+sol:
+let s = 0;
+for (let i = 0; i < 3; i++) {
+  s += Number(prompt("?"));
+}
+let p = document.querySelector("#sum");
+p.innerHTML = s;
+if (s > 100) {
+  p.style.color = "red";
+}
+end
+test:
+eq($("#sum").innerHTML, "120");
+eq($("#sum").style.color, "red");
+end
+# medium
+@ Բազմապատկման աղյուսակ
+Հարցրու թիվ։ JS-ով ստեղծիր նրա աղյուսակը 1-ից 10՝ `ul`-ում։
+html:
+<h2>Աղյուսակ</h2>
+<ul></ul>
+end
+inputs: 3
+sol:
+let n = Number(prompt("?"));
+let u = document.querySelector("ul");
+for (let i = 1; i <= 10; i++) {
+  u.innerHTML += `<li>${n} × ${i} = ${n * i}</li>`;
+}
+end
+test:
+eq($$("li").length, 10);
+eq($$("li")[9].innerHTML, "3 × 10 = 30");
+end
+@ Ապրանքների քարտեր
+`products` օբյեկտների զանգվածից (`name`, `price`) JS-ով ստեղծիր քարտեր `.shop`-ում։ Ամեն քարտ՝ `h3` և `p`։
+html:
+<div class="shop"></div>
+end
+sol:
+let products = [
+  { name: "Գնդակ", price: 3000 },
+  { name: "Ռոբոտ", price: 9000 },
+  { name: "Գիրք", price: 2000 }
+];
+let shop = document.querySelector(".shop");
+products.forEach(function (p) {
+  shop.innerHTML += `<div><h3>${p.name}</h3><p>${p.price} դրամ</p></div>`;
+});
+end
+test:
+eq($$(".shop h3").length, 3);
+eq($$(".shop p")[1].innerHTML, "9000 դրամ");
+end
+@ Պրոֆիլի քարտ
+Հարցրու անուն, տարիք և սիրած գույն։ Ստեղծիր քարտ․ անունը `h2`-ում, տարիքը `p`-ում, քարտի ֆոնը՝ սիրած գույնը։
+html:
+<div class="card"><h2></h2><p></p></div>
+end
+inputs: Անի | 10 | pink
+sol:
+let n = prompt("?");
+let a = prompt("?");
+let c = prompt("?");
+document.querySelector(".card h2").innerHTML = n;
+document.querySelector(".card p").innerHTML = `${a} տարեկան`;
+document.querySelector(".card").style.backgroundColor = c;
+end
+test:
+eq($(".card h2").innerHTML, "Անի");
+eq($(".card p").innerHTML, "10 տարեկան");
+eq($(".card").style.backgroundColor, "pink");
+end
+@ Գնահատականների գրաֆիկ
+`grades = [9, 5, 7]`։ Ամեն գնահատականի համար ավելացրու `div`, որի լայնությունը `գնահատական × 30` պիքսել է։ Լավերը (7 և ավել) կանաչ են, մյուսները՝ կարմիր։
+html:
+<div id="chart"></div>
+end
+sol:
+let grades = [9, 5, 7];
+let html = "";
+grades.forEach(function (g) {
+  let color = "red";
+  if (g >= 7) {
+    color = "green";
+  }
+  html += `<div style="width: ${g * 30}px; height: 30px; margin: 4px; background-color: ${color}">${g}</div>`;
+});
+document.querySelector("#chart").innerHTML = html;
+end
+test:
+let d = $$("#chart div");
+eq(d.length, 3);
+eq(d[0].style.width, "270px");
+eq(d[1].style.backgroundColor, "red");
+eq(d[2].style.backgroundColor, "green");
+end
+@ Շախմատի տախտակ
+JS-ով 2 ցիկլով ստեղծիր 4×4 տախտակ `table`-ում։ Վանդակները հերթով սև և սպիտակ են՝ `style`-ով, 50×50։
+html:
+<table></table>
+end
+sol:
+let t = "";
+for (let i = 0; i < 4; i++) {
+  t += "<tr>";
+  for (let j = 0; j < 4; j++) {
+    let c = "white";
+    if ((i + j) % 2 === 1) {
+      c = "black";
+    }
+    t += `<td style="width: 50px; height: 50px; background-color: ${c}"></td>`;
+  }
+  t += "</tr>";
+}
+document.querySelector("table").innerHTML = t;
+end
+test:
+let td = $$("td");
+eq(td.length, 16);
+eq(td[0].style.backgroundColor, "white");
+eq(td[1].style.backgroundColor, "black");
+eq(td[4].style.backgroundColor, "black");
+end
+@ Թեստի արդյունք
+3 հարց տուր `prompt`-ով։ `h1`-ում գրիր միավորը, իսկ ֆոնը դարձրու կանաչ (3), դեղին (1-2) կամ կարմիր (0)։
+html:
+<h1></h1>
+end
+inputs: 4 | 9 | 1
+sol:
+let s = 0;
+if (prompt("2 + 2") === "4") {
+  s++;
+}
+if (prompt("3 × 3") === "9") {
+  s++;
+}
+if (prompt("10 - 5") === "5") {
+  s++;
+}
+let h = document.querySelector("h1");
+h.innerHTML = `${s} / 3`;
+let body = document.querySelector("body");
+if (s === 3) {
+  body.style.backgroundColor = "lightgreen";
+} else if (s > 0) {
+  body.style.backgroundColor = "khaki";
+} else {
+  body.style.backgroundColor = "salmon";
+}
+end
+test:
+eq($("h1").innerHTML, "2 / 3");
+eq(document.body.style.backgroundColor, "khaki");
+end
+@ Ինփութների հաշվիչ
+3 `input` (գին, քանակ, զեղչի տոկոս) արժեքներով։ JS-ով հաշվիր վճարվող գումարը և գրիր `#total`-ում։
+html:
+<input id="price" value="2000">
+<input id="count" value="3">
+<input id="off" value="10">
+<p id="total"></p>
+end
+sol:
+let p = Number(document.querySelector("#price").value);
+let c = Number(document.querySelector("#count").value);
+let o = Number(document.querySelector("#off").value);
+let s = p * c;
+document.querySelector("#total").innerHTML = s - s * o / 100;
+end
+test:
+eq($("#total").innerHTML, "5400");
+end
+@ Պատահական գաղտնաբառ
+Ստեղծիր 6 նիշանոց գաղտնաբառ՝ պատահական թվերով։ Գրիր `#pass`-ում և տառատեսակը դարձրու monospace։
+html:
+<h2 id="pass"></h2>
+end
+sol:
+let p = "";
+for (let i = 0; i < 6; i++) {
+  p += Math.floor(Math.random() * 10);
+}
+let h = document.querySelector("#pass");
+h.innerHTML = p;
+h.style.fontFamily = "monospace";
+end
+test:
+eq($("#pass").innerHTML.length, 6);
+eq($("#pass").style.fontFamily, "monospace");
+end
+# extra
+@ Ի՞նչ կերևա էջում [kind:Գուշակիր արդյունքը]
+Առանց աշխատեցնելու ասա՝ ինչ կգրվի `p`-ում և ինչ գույնով։ Հետո ստուգիր։
+code:
+let p = document.querySelector("p");
+p.innerHTML = "Ա";
+p.innerHTML += "Բ";
+p.innerHTML = p.innerHTML + "Գ";
+p.style.color = "red";
+p.style.color = "blue";
+console.log(p.innerHTML);
+end
+html:
+<p></p>
+end
+test:
+eq(logs[0], "ԱԲԳ");
+eq($("p").style.color, "blue");
+end
+@ Ոչինչ չի փոխվում [kind:Գտիր սխալը]
+Կոդը պետք է փոխի վերնագիրը և գույնը։ Գտիր 4 սխալը։
+code:
+<h1 id="title">Բարև</h1>
+<script>
+  let t = document.querySelector("title");
+  t.innerHtml = "Բարի գալուստ";
+  t.style.background-color = "yellow";
+  t.style.color = red;
+</script>
+end
+html:
+<h1 id="title">Բարև</h1>
+end
+sol:
+let t = document.querySelector("#title");
+t.innerHTML = "Բարի գալուստ";
+t.style.backgroundColor = "yellow";
+t.style.color = "red";
+end
+test:
+eq($("#title").innerHTML, "Բարի գալուստ");
+eq($("#title").style.backgroundColor, "yellow");
+end
+@ Բախտի կանխատեսում [kind:Մինի խաղ]
+Հարցրու անունը։ Զանգվածից պատահական կանխատեսում ընտրիր և գրիր `h2`-ում՝ `Անի, այսօր դու կգտնես գանձ`։ Ամեն թարմացնելիս նոր կանխատեսում։
+html:
+<h2></h2>
+end
+inputs: Անի
+sol:
+let n = prompt("?");
+let f = ["կգտնես գանձ", "կհաղթես խաղում", "կստանաս 10"];
+document.querySelector("h2").innerHTML = `${n}, այսօր դու ${f[Math.floor(Math.random() * f.length)]}`;
+end
+test:
+ok($("h2").innerHTML.startsWith("Անի, այսօր դու "), "սխալ տեքստ");
+end
+@ Արագ ձևավորում [kind:Արագության մրցույթ] [min:4]
+Ո՞վ կգրի ամենաարագը։ JS-ով `.box`-ին տուր 200px լայնություն, 100px բարձրություն, կապույտ ֆոն, սպիտակ տեքստ «Պատրաստ է» և կլոր անկյուններ (20px)։
+html:
+<div class="box"></div>
+end
+sol:
+let b = document.querySelector(".box");
+b.style.width = "200px";
+b.style.height = "100px";
+b.style.backgroundColor = "blue";
+b.style.color = "white";
+b.style.borderRadius = "20px";
+b.innerHTML = "Պատրաստ է";
+end
+test:
+let b = $(".box");
+eq(b.style.width, "200px");
+eq(b.style.color, "white");
+eq(b.innerHTML, "Պատրաստ է");
+end
+@ Իմ կայքը JS-ով [kind:Ազատ թեմա]
+Ստեղծիր դատարկ HTML էջ միայն մի քանի `div`-ով։ Ամբողջ բովանդակությունն ու գույները ավելացրու JS-ով՝ օգտագործելով զանգված և `prompt`։

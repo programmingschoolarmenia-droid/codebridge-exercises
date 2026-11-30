@@ -1,0 +1,441 @@
+# easy
+@ Կլորացրու
+4.7 թիվը կլորացրու `Math.round`-ով։
+> => 5
+sol:
+console.log(Math.round(4.7));
+end
+@ Դեպի ներքև
+4.9 թիվը կլորացրու ներքև `Math.floor`-ով։
+> => 4
+sol:
+console.log(Math.floor(4.9));
+end
+@ Դեպի վերև
+4.1 թիվը կլորացրու վերև `Math.ceil`-ով։
+> => 5
+sol:
+console.log(Math.ceil(4.1));
+end
+@ Երեքն էլ
+Հարցրու տասնորդական թիվ։ Տպիր երեք կլորացումներն էլ։
+> 3.4 => 3 | 3 | 4
+> 3.6 => 4 | 3 | 4
+sol:
+let n = Number(prompt("?"));
+console.log(Math.round(n));
+console.log(Math.floor(n));
+console.log(Math.ceil(n));
+end
+@ Ամենամեծը 3-ից
+`Math.max`-ով գտիր 12, 7, 22, 5 թվերից ամենամեծը։
+> => 22
+sol:
+console.log(Math.max(12, 7, 22, 5));
+end
+@ Ամենափոքրը
+`Math.min`-ով գտիր 9, 2, 15, 11 թվերից ամենափոքրը։
+> => 2
+sol:
+console.log(Math.min(9, 2, 15, 11));
+end
+@ Երկու թիվ
+Հարցրու 2 թիվ։ Ցույց տուր ամենամեծը՝ `Math.max`-ով։
+> 3 | 8 => 8
+sol:
+let a = Number(prompt("?"));
+let b = Number(prompt("?"));
+console.log(Math.max(a, b));
+end
+@ Աստիճան
+`Math.pow`-ով հաշվիր 2-ի 10 աստիճանը։
+> => 1024
+sol:
+console.log(Math.pow(2, 10));
+end
+@ Խորանարդ
+Հարցրու թիվ և տպիր խորանարդը։
+> 3 => 27
+sol:
+let n = Number(prompt("?"));
+console.log(Math.pow(n, 3));
+end
+@ Արմատ
+`Math.sqrt`-ով գտիր 144-ի արմատը։
+> => 12
+sol:
+console.log(Math.sqrt(144));
+end
+@ Հարցրու արմատի համար
+Հարցրու թիվ։ Տպիր արմատը՝ `Math.floor`-ով կլորացրած։
+> 50 => 7
+sol:
+let n = Number(prompt("?"));
+console.log(Math.floor(Math.sqrt(n)));
+end
+@ Պատահական թիվ
+Տպիր `Math.random()`։ Աշխատեցրու մի քանի անգամ։ Թիվը 0-ից 1 է։
+! out.length===1 && Number(out[0])>=0 && Number(out[0])<1
+sol:
+console.log(Math.random());
+end
+@ 0-ից 10
+Ստացիր պատահական ամբողջ թիվ՝ 0-ից 9։ `Math.floor(Math.random() * 10)`։
+! Number(out[0])>=0 && Number(out[0])<=9 && Number(out[0])%1===0
+sol:
+console.log(Math.floor(Math.random() * 10));
+end
+@ 1-ից 100
+Ստացիր պատահական թիվ 1-ից 100։
+! Number(out[0])>=1 && Number(out[0])<=100 && Number(out[0])%1===0
+sol:
+console.log(Math.floor(Math.random() * 100) + 1);
+end
+@ Զառ
+Գցիր զառ՝ պատահական թիվ 1-ից 6։ Ցույց տուր `alert`-ով։
+! Number(out[0])>=1 && Number(out[0])<=6
+sol:
+alert(Math.floor(Math.random() * 6) + 1);
+end
+@ Երկու զառ
+Գցիր 2 զառ։ Տպիր երկու թվերը և գումարը։
+! out.length===3 && Number(out[0])+Number(out[1])===Number(out[2])
+sol:
+let a = Math.floor(Math.random() * 6) + 1;
+let b = Math.floor(Math.random() * 6) + 1;
+console.log(a);
+console.log(b);
+console.log(a + b);
+end
+@ Մետաղադրամ
+Նետիր մետաղադրամ։ Պատահական թիվը 0 է՝ «Գիր», 1 է՝ «Պատկեր»։
+! out[0]==="Գիր" || out[0]==="Պատկեր"
+sol:
+let n = Math.floor(Math.random() * 2);
+if (n === 0) {
+  console.log("Գիր");
+} else {
+  console.log("Պատկեր");
+}
+end
+@ Պատահական անուն
+`["Անի", "Արամ", "Լևոն"]`։ Տպիր պատահական անուն։
+! ["Անի","Արամ","Լևոն"].some(x=>x===out[0])
+sol:
+let a = ["Անի", "Արամ", "Լևոն"];
+console.log(a[Math.floor(Math.random() * a.length)]);
+end
+@ Պատահական գույն
+5 գույնի զանգվածից ընտրիր պատահական գույն։ Էջում գրիր `Այսօրվա գույնը՝ ...`։
+! out[0].startsWith("Այսօրվա գույնը՝ ")
+sol:
+let c = ["կարմիր", "կապույտ", "կանաչ", "դեղին", "մանուշակագույն"];
+document.write(`Այսօրվա գույնը՝ ${c[Math.floor(Math.random() * c.length)]}`);
+end
+@ 5 պատահական թիվ
+Ցիկլով տպիր 5 պատահական թիվ 1-ից 10։
+! out.length===5 && out.every(x=>Number(x)>=1&&Number(x)<=10)
+sol:
+for (let i = 0; i < 5; i++) {
+  console.log(Math.floor(Math.random() * 10) + 1);
+}
+end
+@ Պատահական զանգված
+Լցրու զանգված 4 պատահական թվով՝ 1-ից 20։ Տպիր երկարությունը։
+> => 4
+sol:
+let a = [];
+for (let i = 0; i < 4; i++) {
+  a.push(Math.floor(Math.random() * 20) + 1);
+}
+console.log(a.length);
+end
+@ Քառակուսու կողմը
+Քառակուսու մակերեսը 81 է։ Գտիր կողմը։
+> => 9
+sol:
+console.log(Math.sqrt(81));
+end
+@ Շրջանի պարագիծ
+`const pi = 3.14`։ Հարցրու շառավիղը։ Տպիր պարագիծը՝ կլորացրած։
+> 5 => 31
+sol:
+const pi = 3.14;
+let r = Number(prompt("?"));
+console.log(Math.round(2 * pi * r));
+end
+@ Տոմսերի թիվը
+Կա `n` աշակերտ, ավտոբուսում՝ 40 տեղ։ Քանի՞ ավտոբուս է պետք։ Օգտագործիր `Math.ceil`։
+> 90 => 3
+> 80 => 2
+sol:
+let n = Number(prompt("?"));
+console.log(Math.ceil(n / 40));
+end
+@ Ամբողջ տուփեր
+25 կոնֆետ կա, տուփում՝ 4 կոնֆետ։ Քանի՞ լրիվ տուփ կստացվի։ `Math.floor`։
+> => 6
+sol:
+console.log(Math.floor(25 / 4));
+end
+@ Կլոր միջին
+Գնահատականներ՝ 7, 8, 8։ Տպիր միջինը՝ կլորացրած։
+> => 8
+sol:
+console.log(Math.round((7 + 8 + 8) / 3));
+end
+@ Գին կլորացրած
+Գինը 1999 դրամ է։ Զեղչը՝ 15%։ Տպիր վերջնական գինը՝ կլորացրած։
+> => 1699
+sol:
+console.log(Math.round(1999 - 1999 * 15 / 100));
+end
+@ Հեռավորություն
+Պյութագորաս։ Երկու կողմ՝ 3 և 4։ Գտիր երրորդը՝ `Math.sqrt(a*a + b*b)`։
+> => 5
+sol:
+let a = 3;
+let b = 4;
+console.log(Math.sqrt(a * a + b * b));
+end
+@ 3 թվի արմատներ
+Տպիր 1, 4, 9 թվերի արմատները՝ ցիկլով և զանգվածով։
+> => 1 | 2 | 3
+sol:
+let a = [1, 4, 9];
+for (let i = 0; i < a.length; i++) {
+  console.log(Math.sqrt(a[i]));
+}
+end
+@ Ամենամեծ գնահատականը
+Հարցրու 3 գնահատական։ Տպիր ամենամեծն ու ամենափոքրը։
+> 5 | 9 | 7 => 9 | 5
+sol:
+let a = Number(prompt("?"));
+let b = Number(prompt("?"));
+let c = Number(prompt("?"));
+console.log(Math.max(a, b, c));
+console.log(Math.min(a, b, c));
+end
+@ Թվի կեսը ամբողջով
+Հարցրու թիվ։ Տպիր կեսը՝ վերև կլորացրած։
+> 7 => 4
+sol:
+let n = Number(prompt("?"));
+console.log(Math.ceil(n / 2));
+end
+@ Հաջողության տոկոս
+Պատահական թիվ 1-ից 100։ Եթե 30-ից փոքր կամ հավասար է՝ «Հազվագյուտ», այլապես՝ «Սովորական»։
+! out[0]==="Հազվագյուտ"||out[0]==="Սովորական"
+sol:
+let n = Math.floor(Math.random() * 100) + 1;
+if (n <= 30) {
+  console.log("Հազվագյուտ");
+} else {
+  console.log("Սովորական");
+}
+end
+# medium
+@ Գուշակիր թիվը
+Ծրագիրը ընտրում է պատահական թիվ 1-ից 10։ Տուր 3 փորձ՝ հուշումներով։ Վերջում, եթե չգուշակեն, ցույց տուր թիվը։
+inputs: 5 | 5 | 5
+! out.length>=1
+sol:
+let secret = Math.floor(Math.random() * 10) + 1;
+let win = false;
+for (let i = 0; i < 3; i++) {
+  let g = Number(prompt("?"));
+  if (g === secret) {
+    win = true;
+    alert("Գտար");
+    break;
+  } else if (g > secret) {
+    alert("Ավելի փոքր է");
+  } else {
+    alert("Ավելի մեծ է");
+  }
+}
+if (!win) {
+  alert(`Թիվը ${secret} էր`);
+}
+end
+@ Քար, թուղթ, մկրատ
+Համակարգիչը պատահական ընտրում է զանգվածից։ Հարցրու ընտրությունը։ Տպիր 2 ընտրությունն էլ և ասա արդյունքը։
+inputs: քար
+! out.length===3 && ["Ոչ-ոքի","Հաղթեցիր","Պարտվեցիր"].some(x=>x===out[2])
+sol:
+let m = ["քար", "թուղթ", "մկրատ"];
+let c = m[Math.floor(Math.random() * m.length)];
+let u = prompt("?");
+console.log(u);
+console.log(c);
+if (u === c) {
+  console.log("Ոչ-ոքի");
+} else if ((u === "քար" && c === "մկրատ") || (u === "թուղթ" && c === "քար") || (u === "մկրատ" && c === "թուղթ")) {
+  console.log("Հաղթեցիր");
+} else {
+  console.log("Պարտվեցիր");
+}
+end
+@ Զառի վիճակագրություն
+Գցիր զառ 60 անգամ։ Հաշվիր՝ քանի անգամ է ընկել 6։ Տպիր քանակը։
+! Number(out[0])>=0 && Number(out[0])<=60
+sol:
+let c = 0;
+for (let i = 0; i < 60; i++) {
+  if (Math.floor(Math.random() * 6) + 1 === 6) {
+    c++;
+  }
+}
+console.log(c);
+end
+@ Մինչև 6
+Գցիր զառ, մինչև ընկնի 6։ Տպիր փորձերի քանակը։
+! Number(out[0])>=1
+sol:
+let c = 0;
+let d = 0;
+while (d !== 6) {
+  d = Math.floor(Math.random() * 6) + 1;
+  c++;
+}
+console.log(c);
+end
+@ Պատահական միջակայք
+Հարցրու փոքր և մեծ թիվը։ Տուր պատահական թիվ նրանց միջև՝ ներառյալ։
+inputs: 5 | 8
+! Number(out[0])>=5 && Number(out[0])<=8
+sol:
+let a = Number(prompt("?"));
+let b = Number(prompt("?"));
+console.log(Math.floor(Math.random() * (b - a + 1)) + a);
+end
+@ Պատահական գաղտնաբառ
+Ստեղծիր 4 թվից բաղկացած գաղտնաբառ՝ 0-ից 9 պատահական թվերով։ Տպիր տողը։
+! out[0].length===4
+sol:
+let p = "";
+for (let i = 0; i < 4; i++) {
+  p += Math.floor(Math.random() * 10);
+}
+console.log(p);
+end
+@ Առնվազն մեկ զույգ
+Լցրու զանգված 5 պատահական թվով 1-ից 100։ Տպիր զանգվածի ամենամեծը և ամենափոքրը՝ ցիկլով։ `Math.max`-ի փոխարեն համեմատիր։
+! out.length===2 && Number(out[0])>=Number(out[1])
+sol:
+let a = [];
+for (let i = 0; i < 5; i++) {
+  a.push(Math.floor(Math.random() * 100) + 1);
+}
+let mx = a[0];
+let mn = a[0];
+for (let i = 1; i < a.length; i++) {
+  if (a[i] > mx) {
+    mx = a[i];
+  }
+  if (a[i] < mn) {
+    mn = a[i];
+  }
+}
+console.log(mx);
+console.log(mn);
+end
+@ Հաշվի թեստ
+Ծրագիրը տալիս է 3 պատահական գումարում (1-ից 10 թվերով)։ Հաշվիր ճիշտ պատասխանները։ Վերջում ցույց տուր միավորը։
+inputs: 1 | 1 | 1
+! Number(out[0])>=0 && Number(out[0])<=3
+sol:
+let s = 0;
+for (let i = 0; i < 3; i++) {
+  let a = Math.floor(Math.random() * 10) + 1;
+  let b = Math.floor(Math.random() * 10) + 1;
+  if (Number(prompt(`${a} + ${b}`)) === a + b) {
+    s++;
+  }
+}
+alert(s);
+end
+@ Բառի ծնող
+Ունես 2 զանգված՝ ածականներ և կենդանիներ։ Պատահական ընտրիր մեկական և ստեղծիր անուն խաղացողի համար։
+! out[0].includes(" ")
+sol:
+let a = ["Արագ", "Ուժեղ", "Խելացի"];
+let b = ["վագր", "բազե", "արջ"];
+let x = a[Math.floor(Math.random() * a.length)];
+let y = b[Math.floor(Math.random() * b.length)];
+console.log(`${x} ${y}`);
+end
+@ Զառերի մրցույթ
+Երկու խաղացող գցում են զառ 5 անգամ։ Ամեն անգամ հաղթողը ստանում է միավոր։ Վերջում ասա՝ ով հաղթեց։
+! ["1-ինը հաղթեց","2-րդը հաղթեց","Ոչ-ոքի"].some(x=>x===out[out.length-1])
+sol:
+let s1 = 0;
+let s2 = 0;
+for (let i = 0; i < 5; i++) {
+  let a = Math.floor(Math.random() * 6) + 1;
+  let b = Math.floor(Math.random() * 6) + 1;
+  if (a > b) {
+    s1++;
+  } else if (b > a) {
+    s2++;
+  }
+}
+if (s1 > s2) {
+  console.log("1-ինը հաղթեց");
+} else if (s2 > s1) {
+  console.log("2-րդը հաղթեց");
+} else {
+  console.log("Ոչ-ոքի");
+}
+end
+# extra
+@ Math-ի հանելուկ [kind:Գուշակիր արդյունքը]
+Առանց աշխատեցնելու գրիր արդյունքները։ Հետո ստուգիր։
+code:
+console.log(Math.floor(9.99));
+console.log(Math.ceil(9.01));
+console.log(Math.round(9.5));
+console.log(Math.max(3, Math.min(10, 5)));
+console.log(Math.pow(2, 3) + Math.sqrt(16));
+end
+@ Սխալ զառ [kind:Գտիր սխալը]
+Զառը պետք է տա 1-ից 6։ Այս կոդը երբեմն տալիս է 0, կամ տասնորդական։ Գտիր 3 սխալը։
+code:
+let dice = math.round(Math.Random() * 6);
+console.log(dice);
+end
+sol:
+let dice = Math.floor(Math.random() * 6) + 1;
+console.log(dice);
+end
+! Number(out[0])>=1 && Number(out[0])<=6
+@ Պատահական արկած [kind:Մինի խաղ]
+Հերոսը գնում է արկածի։ Գցիր զառ։ 1-2՝ «Վիշապ», 3-4՝ «Գանձ», 5-6՝ «Ընկեր»։ Տպիր 3 քայլ։
+! out.length===3 && out.every(x=>x==="Վիշապ"||x==="Գանձ"||x==="Ընկեր")
+sol:
+for (let i = 0; i < 3; i++) {
+  let d = Math.floor(Math.random() * 6) + 1;
+  if (d <= 2) {
+    console.log("Վիշապ");
+  } else if (d <= 4) {
+    console.log("Գանձ");
+  } else {
+    console.log("Ընկեր");
+  }
+}
+end
+@ Պատահական ցուցակ [kind:Արագության մրցույթ] [min:3]
+Ո՞վ կգրի ամենաարագը։ Տպիր 3 պատահական թիվ 1-ից 50 և նրանց ամենամեծը՝ `Math.max`-ով։
+! out.length===4 && Number(out[3])===Math.max(Number(out[0]),Number(out[1]),Number(out[2]))
+sol:
+let a = Math.floor(Math.random() * 50) + 1;
+let b = Math.floor(Math.random() * 50) + 1;
+let c = Math.floor(Math.random() * 50) + 1;
+console.log(a);
+console.log(b);
+console.log(c);
+console.log(Math.max(a, b, c));
+end
+@ Իմ բախտի անիվը [kind:Ազատ թեմա]
+Ստեղծիր բախտի անիվ։ Զանգվածում պահիր մրցանակները։ Ամեն աշակերտի համար պատահական մրցանակ ընտրիր և ցույց տուր։

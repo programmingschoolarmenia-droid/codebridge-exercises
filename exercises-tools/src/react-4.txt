@@ -1,0 +1,669 @@
+# easy
+@ Header կոմպոնենտ
+Ստեղծիր `Header` կոմպոնենտ, որը վերադարձնում է `<h1>Իմ կայքը</h1>`։ Օգտագործիր `App`-ում։
+sol:
+function Header() {
+  return <h1>Իմ կայքը</h1>;
+}
+
+export default function App() {
+  return <Header />;
+}
+end
+test:
+eq(text("h1"), "Իմ կայքը");
+end
+@ Երեք անգամ
+Ստեղծիր `Star` կոմպոնենտ, որը ցույց է տալիս ⭐։ `App`-ում օգտագործիր այն 3 անգամ։
+sol:
+function Star() {
+  return <span style={{ fontSize: "40px" }}>⭐</span>;
+}
+
+export default function App() {
+  return (
+    <div>
+      <Star />
+      <Star />
+      <Star />
+    </div>
+  );
+}
+end
+test:
+eq($$("span").length, 3);
+end
+@ Header և Footer
+Ստեղծիր `Header` (`h1` «Բարի գալուստ») և `Footer` (`p` «© 2026 CodeBridge»)։ `App`-ում դիր դրանք իրար տակ։
+sol:
+function Header() {
+  return <h1>Բարի գալուստ</h1>;
+}
+
+function Footer() {
+  return <p>© 2026 CodeBridge</p>;
+}
+
+export default function App() {
+  return (
+    <div>
+      <Header />
+      <Footer />
+    </div>
+  );
+}
+end
+test:
+eq(text("h1"), "Բարի գալուստ");
+eq(text("p"), "© 2026 CodeBridge");
+end
+@ Arrow կոմպոնենտ
+`const Hello = () => <h2>Բարև arrow-ից</h2>`։ Օգտագործիր `App`-ում։
+sol:
+const Hello = () => <h2>Բարև arrow-ից</h2>;
+
+export default function App() {
+  return <Hello />;
+}
+end
+test:
+eq(text("h2"), "Բարև arrow-ից");
+end
+@ Կոմպոնենտի ներսի փոփոխական
+`Clock` կոմպոնենտի մեջ ստեղծիր `const time = "10:30"` և ցույց տուր `<h2>⏰ {time}</h2>`։
+sol:
+function Clock() {
+  const time = "10:30";
+  return <h2>⏰ {time}</h2>;
+}
+
+export default function App() {
+  return <Clock />;
+}
+end
+test:
+eq(text("h2"), "⏰ 10:30");
+end
+@ Ցուցակի կոմպոնենտ
+`FruitList` կոմպոնենտ, որը ցույց է տալիս `ul` 3 մրգով։
+sol:
+function FruitList() {
+  return (
+    <ul>
+      <li>Խնձոր</li>
+      <li>Տանձ</li>
+      <li>Ծիրան</li>
+    </ul>
+  );
+}
+
+export default function App() {
+  return <FruitList />;
+}
+end
+test:
+eq($$("li").length, 3);
+end
+@ Նավիգացիա
+`Navbar` կոմպոնենտ՝ 3 հղում (Գլխավոր, Մեր մասին, Կապ) մեկ տողում, մուգ ֆոնով։
+sol:
+function Navbar() {
+  const link = { color: "white", marginRight: "20px", textDecoration: "none" };
+  return (
+    <nav style={{ background: "#1b1f25", padding: "14px" }}>
+      <a href="#" style={link}>Գլխավոր</a>
+      <a href="#" style={link}>Մեր մասին</a>
+      <a href="#" style={link}>Կապ</a>
+    </nav>
+  );
+}
+
+export default function App() {
+  return <Navbar />;
+}
+end
+test:
+eq($$("nav a").length, 3);
+end
+@ Կոճակի կոմպոնենտ
+`LikeButton` կոմպոնենտ՝ կարմիր կլոր կոճակ «❤️ Like»։ `App`-ում դիր 2 հատ։
+sol:
+function LikeButton() {
+  return <button style={{ background: "crimson", color: "white", border: "none", borderRadius: "20px", padding: "8px 16px", margin: "4px" }}>❤️ Like</button>;
+}
+
+export default function App() {
+  return (
+    <div>
+      <LikeButton />
+      <LikeButton />
+    </div>
+  );
+}
+end
+test:
+eq($$("button").length, 2);
+end
+@ Կոմպոնենտ կոմպոնենտի մեջ
+`Logo` (🚀 CodeBridge) կոմպոնենտը օգտագործիր `Header`-ի մեջ, իսկ `Header`-ը՝ `App`-ում։
+sol:
+function Logo() {
+  return <b>🚀 CodeBridge</b>;
+}
+
+function Header() {
+  return (
+    <header style={{ padding: "10px", borderBottom: "2px solid #3399ff" }}>
+      <Logo />
+    </header>
+  );
+}
+
+export default function App() {
+  return <Header />;
+}
+end
+test:
+eq(text("header b"), "🚀 CodeBridge");
+end
+@ Նկարի կոմպոнենտ
+`Avatar` կոմպոնենտ՝ կլոր նկար `avatar-c.svg` (100×100, `borderRadius: "50%"`)։
+sol:
+function Avatar() {
+  return <img src="@/avatar-c.svg" width="100" height="100" alt="Ավատար" style={{ borderRadius: "50%", border: "3px solid #3399ff" }} />;
+}
+
+export default function App() {
+  return <Avatar />;
+}
+end
+test:
+eq($("img").style.borderRadius, "50%");
+end
+@ Քարտ կոմպոնենտ
+`PetCard` կոմպոնենտ՝ շան նկար, անուն «Բոբիկ» և «3 տարեկան»։ Ձևավորիր `App.css`-ով `.pet-card` class-ով։
+css:
+.pet-card { width: 200px; padding: 16px; border-radius: 16px; background: #fff7e6; border: 2px solid #ff9933; text-align: center; }
+end
+sol:
+import "./App.css";
+
+function PetCard() {
+  return (
+    <div className="pet-card">
+      <img src="@/dog.svg" width="100" alt="Շուն" />
+      <h3>Բոբիկ</h3>
+      <p>3 տարեկան</p>
+    </div>
+  );
+}
+
+export default function App() {
+  return <PetCard />;
+}
+end
+test:
+ok($(".pet-card h3"), "քարտ չկա");
+end
+@ Երկու քարտ կողք կողքի
+Նախորդ `PetCard`-ը `App`-ում օգտագործիր 2 անգամ և դիր կողք կողքի (`display: "flex"`, `gap`)։
+css:
+.pet-card { width: 200px; padding: 16px; border-radius: 16px; background: #fff7e6; border: 2px solid #ff9933; text-align: center; }
+end
+sol:
+import "./App.css";
+
+function PetCard() {
+  return (
+    <div className="pet-card">
+      <img src="@/dog.svg" width="100" alt="Շուն" />
+      <h3>Բոբիկ</h3>
+      <p>3 տարեկան</p>
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <div style={{ display: "flex", gap: "16px" }}>
+      <PetCard />
+      <PetCard />
+    </div>
+  );
+}
+end
+test:
+eq($$(".pet-card").length, 2);
+end
+@ Կոմպոնենտը առանձին ֆայլում
+Ստեղծիր `src/components/Weather.jsx`՝ `export default function Weather()` «☀️ Երևան 28°»։ `App`-ում `import Weather from "./components/Weather"`։
+sol:
+function Weather() {
+  return <h2>☀️ Երևան 28°</h2>;
+}
+
+export default function App() {
+  return <Weather />;
+}
+end
+test:
+eq(text("h2"), "☀️ Երևան 28°");
+end
+@ Մեծատառով անուն [kind:Հարց]
+Ինչո՞ւ `<header />`-ը և `<Header />`-ը տարբեր բաներ են React-ի համար։ Ի՞նչ կլինի, եթե կոմպոնենտը կոչես `header`։
+@ Էջի կմախք
+Ստեղծիր `Header`, `Main` և `Footer` կոմպոնենտներ տարբեր ֆոներով և `App`-ում դիր իրար տակ՝ էջի տեսքով։
+sol:
+function Header() {
+  return <header style={{ background: "#3399ff", color: "white", padding: "16px" }}>Վերնագիր</header>;
+}
+
+function Main() {
+  return <main style={{ background: "#f4f4f4", padding: "40px 16px" }}>Գլխավոր մաս</main>;
+}
+
+function Footer() {
+  return <footer style={{ background: "#1b1f25", color: "white", padding: "12px" }}>Ստորագիր</footer>;
+}
+
+export default function App() {
+  return (
+    <div>
+      <Header />
+      <Main />
+      <Footer />
+    </div>
+  );
+}
+end
+test:
+ok($("header") && $("main") && $("footer"), "կմախքը լրիվ չէ");
+end
+@ Պատահական օր
+`DayTip` կոմպոնենտ, որն ամեն բացելիս պատահական ցույց է տալիս մեկը՝ «Ջուր խմիր 💧», «Կարդա 📚», «Վազիր 🏃»։
+sol:
+function DayTip() {
+  const tips = ["Ջուր խմիր 💧", "Կարդա 📚", "Վազիր 🏃"];
+  const tip = tips[Math.floor(Math.random() * tips.length)];
+  return <h2>{tip}</h2>;
+}
+
+export default function App() {
+  return <DayTip />;
+}
+end
+test:
+ok(["Ջուր խմիր 💧", "Կարդա 📚", "Վազիր 🏃"].includes(text("h2")), "անհայտ խորհուրդ");
+end
+@ Ողջույն ըստ ժամի
+`Greeting` կոմպոնենտ՝ `new Date().getHours()`-ով ցույց տուր «Բարի լույս» (մինչև 12), «Բարի օր» (մինչև 18) կամ «Բարի երեկո»։
+sol:
+function Greeting() {
+  const h = new Date().getHours();
+  let text = "Բարի երեկո";
+  if (h < 12) text = "Բարի լույս";
+  else if (h < 18) text = "Բարի օր";
+  return <h1>{text}</h1>;
+}
+
+export default function App() {
+  return <Greeting />;
+}
+end
+test:
+ok(["Բարի լույս", "Բարի օր", "Բարի երեկո"].includes(text("h1")), "սխալ ողջույն");
+end
+@ Լրացրու կոմպոնենտը [kind:Լրացրու բացերը]
+Լրացրու բացերը, որ էկրանին երևա «🐱 Մյաու» 2 անգամ։
+code:
+function ___() {
+  ___ <p>🐱 Մյաու</p>;
+}
+
+export default function App() {
+  return (
+    <>
+      <Cat ___
+      <Cat />
+    </>
+  );
+}
+end
+sol:
+function Cat() {
+  return <p>🐱 Մյաու</p>;
+}
+
+export default function App() {
+  return (
+    <>
+      <Cat />
+      <Cat />
+    </>
+  );
+}
+end
+test:
+eq($$("p").length, 2);
+end
+# medium
+@ Բաժանիր մասերի [kind:Բաժանիր կոմպոնենտների]
+Այս մեծ `App`-ը բաժանիր 3 կոմպոնենտի՝ `Profile`, `Skills`, `Contact`։ Էջի տեսքը չպետք է փոխվի։
+code:
+export default function App() {
+  return (
+    <div>
+      <img src="/avatar-a.svg" width="80" />
+      <h2>Մարի</h2>
+      <h3>Ինչ գիտեմ</h3>
+      <ul>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JS</li>
+      </ul>
+      <p>📧 mari@mail.am</p>
+    </div>
+  );
+}
+end
+sol:
+function Profile() {
+  return (
+    <>
+      <img src="@/avatar-a.svg" width="80" alt="Մարի" />
+      <h2>Մարի</h2>
+    </>
+  );
+}
+
+function Skills() {
+  return (
+    <>
+      <h3>Ինչ գիտեմ</h3>
+      <ul>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JS</li>
+      </ul>
+    </>
+  );
+}
+
+function Contact() {
+  return <p>📧 mari@mail.am</p>;
+}
+
+export default function App() {
+  return (
+    <div>
+      <Profile />
+      <Skills />
+      <Contact />
+    </div>
+  );
+}
+end
+test:
+eq($$("li").length, 3);
+eq(text("p"), "📧 mari@mail.am");
+end
+@ Խանութի էջ
+`ProductCard` կոմպոնենտ (նկար, անուն, գին, «Գնել» կոճակ) և `Shop`, որը 3 քարտ է ցույց տալիս շարքով։ `App`-ում՝ `Header` և `Shop`։
+css:
+.shop { display: flex; gap: 12px; }
+.product { width: 160px; padding: 12px; border: 1px solid #ddd; border-radius: 12px; text-align: center; }
+.product button { background: #ff9933; border: none; padding: 6px 14px; border-radius: 8px; }
+end
+sol:
+import "./App.css";
+
+function Header() {
+  return <h1>🛒 Մրգերի խանութ</h1>;
+}
+
+function ProductCard() {
+  return (
+    <div className="product">
+      <img src="@/apple.svg" width="80" alt="Խնձոր" />
+      <h3>Խնձոր</h3>
+      <p>300 դրամ</p>
+      <button>Գնել</button>
+    </div>
+  );
+}
+
+function Shop() {
+  return (
+    <div className="shop">
+      <ProductCard />
+      <ProductCard />
+      <ProductCard />
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <div>
+      <Header />
+      <Shop />
+    </div>
+  );
+}
+end
+test:
+eq($$(".product").length, 3);
+end
+@ Զառ
+`Dice` կոմպոնենտ, որն ամեն բացելիս ցույց է տալիս պատահական զառ (⚀ ⚁ ⚂ ⚃ ⚄ ⚅) և թիվը։ `App`-ում՝ 2 զառ։
+sol:
+function Dice() {
+  const faces = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
+  const n = Math.floor(Math.random() * 6);
+  return (
+    <div style={{ display: "inline-block", textAlign: "center", margin: "10px" }}>
+      <div style={{ fontSize: "80px" }}>{faces[n]}</div>
+      <b>{n + 1}</b>
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <div>
+      <Dice />
+      <Dice />
+    </div>
+  );
+}
+end
+test:
+eq($$("b").length, 2);
+ok($$("b").every((b) => Number(b.textContent) >= 1 && Number(b.textContent) <= 6), "սխալ թիվ");
+end
+@ Դասացուցակ
+`Schedule` կոմպոնենտ՝ աղյուսակ 3 տողով (օր, դաս)։ `Title` կոմպոնենտը վերևում։
+sol:
+function Title() {
+  return <h2>📅 Իմ դասացուցակը</h2>;
+}
+
+function Schedule() {
+  return (
+    <table border="1" cellPadding="8">
+      <tbody>
+        <tr><th>Օր</th><th>Դաս</th></tr>
+        <tr><td>Երկուշաբթի</td><td>HTML</td></tr>
+        <tr><td>Չորեքշաբթի</td><td>CSS</td></tr>
+        <tr><td>Ուրբաթ</td><td>React</td></tr>
+      </tbody>
+    </table>
+  );
+}
+
+export default function App() {
+  return (
+    <div>
+      <Title />
+      <Schedule />
+    </div>
+  );
+}
+end
+test:
+eq($$("tr").length, 4);
+end
+@ Ավելացրու Footer [kind:Ավելացրու ֆունկցիա]
+Այս էջին ավելացրու `Footer` կոմպոնենտ, որը ցույց է տալիս ընթացիկ տարին (`new Date().getFullYear()`) և «Պատրաստված է ❤️-ով»։
+code:
+function Header() {
+  return <h1>Իմ բլոգը</h1>;
+}
+
+export default function App() {
+  return (
+    <div>
+      <Header />
+      <p>Այսօր սովորեցի կոմպոնենտներ։</p>
+    </div>
+  );
+}
+end
+sol:
+function Header() {
+  return <h1>Իմ բլոգը</h1>;
+}
+
+function Footer() {
+  return <footer>© {new Date().getFullYear()} · Պատրաստված է ❤️-ով</footer>;
+}
+
+export default function App() {
+  return (
+    <div>
+      <Header />
+      <p>Այսօր սովորեցի կոմպոնենտներ։</p>
+      <Footer />
+    </div>
+  );
+}
+end
+test:
+ok(text("footer").includes(String(new Date().getFullYear())), "տարին չկա");
+end
+# extra
+@ Ինչո՞ւ չի երևում [kind:Գտիր սխալը]
+Էջում ոչինչ չի երևում։ Գտիր 3 սխալը։
+code:
+function welcome() {
+  <h1>Բարև</h1>;
+}
+
+export default function App() {
+  return (
+    <div>
+      <welcome />
+    </div>
+  )
+}
+end
+sol:
+function Welcome() {
+  return <h1>Բարև</h1>;
+}
+
+export default function App() {
+  return (
+    <div>
+      <Welcome />
+    </div>
+  );
+}
+end
+test:
+eq(text("h1"), "Բարև");
+end
+@ Քանի՞ հատ [kind:Գուշակիր արդյունքը]
+Քանի՞ 🍕 կերևա էջում։
+code:
+function Slice() {
+  return <span>🍕</span>;
+}
+
+function Pizza() {
+  return (
+    <div>
+      <Slice />
+      <Slice />
+      <Slice />
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <>
+      <Pizza />
+      <Pizza />
+      <Slice />
+    </>
+  );
+}
+end
+test:
+eq($$("span").length, 7);
+end
+@ Էմոջի դեմք [kind:Մինի խաղ]
+Ստեղծիր `Face` կոմպոնենտ, որը հավաքում է դեմք պատահական մասերից՝ աչքեր (👀 😑 🤩), քիթ (👃 🐽) և բերան (👄 😬 🫦)։ Ամեն թարմացնելիս՝ նոր ծիծաղելի դեմք։
+sol:
+const pickOne = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+function Face() {
+  return (
+    <div style={{ fontSize: "60px", textAlign: "center", lineHeight: 1.1 }}>
+      <div>{pickOne(["👀", "😑", "🤩"])}</div>
+      <div>{pickOne(["👃", "🐽"])}</div>
+      <div>{pickOne(["👄", "😬", "🫦"])}</div>
+    </div>
+  );
+}
+
+export default function App() {
+  return <Face />;
+}
+end
+test:
+eq($$("#root div div").length, 3);
+end
+@ Կոմպոնենտների մրցույթ [kind:Արագության մրցույթ] [min:10]
+Ո՞վ ամենաարագը կհավաքի էջ 5 կոմպոնենտից՝ `Navbar`, `Hero`, `Features`, `Gallery`, `Footer`։ Ամեն մեկը պետք է ունենա իր ոճը։
+sol:
+const Navbar = () => <nav style={{ background: "#222", color: "white", padding: "10px" }}>Գլխավոր · Մեր մասին</nav>;
+const Hero = () => <h1 style={{ textAlign: "center", padding: "30px" }}>Բարի գալուստ 🚀</h1>;
+const Features = () => <p style={{ textAlign: "center" }}>⚡ Արագ · 🎨 Գեղեցիկ · 🔒 Ապահով</p>;
+const Gallery = () => (
+  <div style={{ display: "flex", justifyContent: "center", gap: "10px" }}>
+    <img src="@/sun.svg" width="70" alt="" />
+    <img src="@/moon.svg" width="70" alt="" />
+    <img src="@/star.svg" width="70" alt="" />
+  </div>
+);
+const Footer = () => <footer style={{ textAlign: "center", marginTop: "20px", color: "gray" }}>© CodeBridge</footer>;
+
+export default function App() {
+  return (
+    <div>
+      <Navbar />
+      <Hero />
+      <Features />
+      <Gallery />
+      <Footer />
+    </div>
+  );
+}
+end
+test:
+ok($("nav") && $("h1") && $("footer") && $$("img").length === 3, "էջը լրիվ չէ");
+end
+@ Իմ սենյակը կոմպոնենտներով [kind:Ազատ թեմա]
+Նկարագրիր քո սենյակը կոմպոնենտներով՝ `Bed`, `Desk`, `Window`, `Toy`… Ամեն կոմպոնենտ ունի էմոջի կամ նկար և ոճ։ `App`-ում հավաքիր սենյակը։

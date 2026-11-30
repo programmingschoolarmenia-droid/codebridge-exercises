@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<title>Ո՞վ է այս պոկեմոնը</title>
+<style>body{margin:16px;font-family:-apple-system,"Segoe UI",Arial,"Noto Sans Armenian",sans-serif;font-size:18px}button,input,select,textarea{font-size:inherit}</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="../../../assets/react/vendor.js"></script>
+<script>window.__inputs=[];</script>
+<script src="../../../assets/react/preview.js"></script>
+<script>
+(function(){var module={exports:{}},exports=module.exports;
+function require(n){if(n==="react")return React;if(n==="react-dom/client")return ReactDOMClient;if(n==="react-dom")return ReactDOM;if(n==="react-router-dom"||n==="react-router"){var r={};for(var k in ReactRouterDOM)r[k]=ReactRouterDOM[k];r.BrowserRouter=ReactRouterDOM.MemoryRouter;return r}return {}}
+var __defProp = Object.defineProperty;
+var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+var __getOwnPropNames = Object.getOwnPropertyNames;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __export = (target, all) => {
+  for (var name in all)
+    __defProp(target, name, { get: all[name], enumerable: true });
+};
+var __copyProps = (to, from, except, desc) => {
+  if (from && typeof from === "object" || typeof from === "function") {
+    for (let key of __getOwnPropNames(from))
+      if (!__hasOwnProp.call(to, key) && key !== except)
+        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+  }
+  return to;
+};
+var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+var stdin_exports = {};
+__export(stdin_exports, {
+  default: () => App
+});
+module.exports = __toCommonJS(stdin_exports);
+var import_react = require("react");
+function App() {
+  const [poke, setPoke] = (0, import_react.useState)(null);
+  const [guess, setGuess] = (0, import_react.useState)("");
+  const [shown, setShown] = (0, import_react.useState)(false);
+  const [score, setScore] = (0, import_react.useState)(0);
+  const [round, setRound] = (0, import_react.useState)(0);
+  (0, import_react.useEffect)(() => {
+    const id = round === 0 ? 25 : Math.floor(Math.random() * 150) + 1;
+    fetch(`https://pokeapi.co/api/v2/pokemon/${id}`).then((r) => r.json()).then(setPoke);
+  }, [round]);
+  const check = (e) => {
+    e.preventDefault();
+    if (guess === poke.name) setScore(score + 1);
+    setShown(true);
+  };
+  const next = () => {
+    setShown(false);
+    setGuess("");
+    setRound(round + 1);
+  };
+  if (!poke) return /* @__PURE__ */ React.createElement("p", null, "\u23F3");
+  return /* @__PURE__ */ React.createElement("form", { onSubmit: check }, /* @__PURE__ */ React.createElement("h3", null, "\u{1F3C6} ", score), /* @__PURE__ */ React.createElement("img", { src: poke.sprites.front_default, width: "160", alt: "?", style: { filter: shown ? "none" : "brightness(0)" } }), shown && /* @__PURE__ */ React.createElement("h2", null, poke.name), /* @__PURE__ */ React.createElement("input", { value: guess, onChange: (e) => setGuess(e.target.value) }), /* @__PURE__ */ React.createElement("button", null, "\u054D\u057F\u0578\u0582\u0563\u0565\u056C"), /* @__PURE__ */ React.createElement("button", { type: "button", onClick: next }, "\u0540\u0561\u057B\u0578\u0580\u0564\u0568"));
+}
+
+var App=module.exports.default||module.exports.App;
+ReactDOMClient.createRoot(document.getElementById("root")).render(React.createElement(App));})();
+</script>
+</body>
+</html>

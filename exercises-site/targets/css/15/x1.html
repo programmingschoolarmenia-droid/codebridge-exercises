@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<title>Արևածագ</title>
+<style>
+.sky { position: relative; width: 900px; height: 380px; border-radius: 12px; animation: light 5s infinite alternate; }
+.sun { position: absolute; left: 300px; top: 240px; width: 120px; height: 120px; background-color: #ff9933; border-radius: 60px; animation: rise 5s infinite alternate; }
+.hill { position: absolute; bottom: 0; left: 0; width: 900px; height: 110px; background-color: #2e7d32; }
+@keyframes light {
+  from { background-color: #1c2340; }
+  to { background-color: #8cc8ff; }
+}
+@keyframes rise {
+  from { transform: translate(0, 0); }
+  to { transform: translate(0, -210px); }
+}
+</style>
+</head>
+<body>
+<div class="sky">
+  <div class="sun"></div>
+  <div class="hill"></div>
+</div>
+</body>
+</html>

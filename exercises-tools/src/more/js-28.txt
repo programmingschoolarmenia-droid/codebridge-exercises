@@ -1,0 +1,468 @@
+# easy
+@ Զույգերի քանակը զանգվածում
+`countEven(arr)` վերադարձնում է զույգ թվերի քանակը։ Տպիր `countEven([1, 4, 6, 7, 10])`։
+> => 3
+sol:
+function countEven(arr) {
+  let c = 0;
+  arr.forEach((x) => {
+    if (x % 2 === 0) c++;
+  });
+  return c;
+}
+console.log(countEven([1, 4, 6, 7, 10]));
+end
+@ Ամենափոքրը և ամենամեծը միասին
+`minMax(arr)` վերադարձնում է `[min, max]`։ Տպիր `minMax([7, 2, 9, 4])`։
+> => [2, 9]
+sol:
+function minMax(arr) {
+  let min = arr[0];
+  let max = arr[0];
+  arr.forEach((x) => {
+    if (x < min) min = x;
+    if (x > max) max = x;
+  });
+  return [min, max];
+}
+console.log(minMax([7, 2, 9, 4]));
+end
+@ Տարրի առաջին դիրքը
+`position(arr, x)` վերադարձնում է x-ի առաջին ինդեքսը կամ -1։ Տպիր 2 կանչ։
+> => 2 | -1
+sol:
+function position(arr, x) {
+  for (let i = 0; i < arr.length; i++) {
+    if (arr[i] === x) return i;
+  }
+  return -1;
+}
+console.log(position(["ա", "բ", "գ"], "գ"));
+console.log(position(["ա", "բ", "գ"], "դ"));
+end
+@ Վերջին դիրքը
+`lastIndex(arr, x)` վերադարձնում է x-ի վերջին ինդեքսը։ Տպիր `lastIndex([1, 3, 1, 5, 1], 1)`։
+> => 4
+sol:
+function lastIndex(arr, x) {
+  for (let i = arr.length - 1; i >= 0; i--) {
+    if (arr[i] === x) return i;
+  }
+  return -1;
+}
+console.log(lastIndex([1, 3, 1, 5, 1], 1));
+end
+@ Բոլորը դրական են՞
+`allPositive(arr)` վերադարձնում է `true`, եթե բոլորը 0-ից մեծ են։
+> => true | false
+sol:
+function allPositive(arr) {
+  for (let i = 0; i < arr.length; i++) {
+    if (arr[i] <= 0) return false;
+  }
+  return true;
+}
+console.log(allPositive([3, 8, 1]));
+console.log(allPositive([3, -2, 1]));
+end
+@ Զանգվածի պատճեն և կրկնապատկում
+`doubled(arr)` վերադարձնում է նոր զանգված կրկնապատկված տարրերով։
+> => [4, 10, 2]
+sol:
+function doubled(arr) {
+  const out = [];
+  arr.forEach((x) => out.push(x * 2));
+  return out;
+}
+console.log(doubled([2, 5, 1]));
+end
+@ Մեծից փոքր հերթականություն ստուգիր
+`isDescending(arr)` ստուգում է՝ զանգվածը նվազող է։
+> => true | false
+sol:
+function isDescending(arr) {
+  for (let i = 1; i < arr.length; i++) {
+    if (arr[i] > arr[i - 1]) return false;
+  }
+  return true;
+}
+console.log(isDescending([9, 5, 5, 1]));
+console.log(isDescending([9, 5, 7]));
+end
+@ Թվանշանների քանակը
+`digits(n)` վերադարձնում է թվի թվանշանների քանակը (`while`)։
+> => 5 | 1
+sol:
+function digits(n) {
+  let c = 0;
+  do {
+    c++;
+    n = Math.floor(n / 10);
+  } while (n > 0);
+  return c;
+}
+console.log(digits(12345));
+console.log(digits(0));
+end
+@ Գումար մինչև n
+`sumTo(n)` վերադարձնում է 1+...+n՝ բանաձևով `n * (n + 1) / 2`։ Ստուգիր ցիկլով նույնպես։
+> => 5050 | 5050
+sol:
+function sumTo(n) {
+  return n * (n + 1) / 2;
+}
+let s = 0;
+for (let i = 1; i <= 100; i++) s += i;
+console.log(sumTo(100));
+console.log(s);
+end
+@ Զույգ թվերի աստիճաններ
+`powersOf2(n)` վերադարձնում է 2-ի առաջին n աստիճանները (1, 2, 4...)։
+> => [1, 2, 4, 8, 16]
+sol:
+function powersOf2(n) {
+  const out = [];
+  let x = 1;
+  for (let i = 0; i < n; i++) {
+    out.push(x);
+    x *= 2;
+  }
+  return out;
+}
+console.log(powersOf2(5));
+end
+@ Բառի տառերը հակառակ
+`reverseWord(w)` վերադարձնում է բառը հակառակ (ցիկլով և `split("")`)։
+> => քրիգ
+sol:
+function reverseWord(w) {
+  const letters = w.split("");
+  let r = "";
+  for (let i = letters.length - 1; i >= 0; i--) r += letters[i];
+  return r;
+}
+console.log(reverseWord("գիրք"));
+end
+@ Ամենահաճախ տառը
+`mostCommon(word)` վերադարձնում է ամենաշատ կրկնվող տառը (օբյեկտ-հաշվիչով)։
+> => ա
+sol:
+function mostCommon(word) {
+  const count = {};
+  let best = "";
+  word.split("").forEach((ch) => {
+    count[ch] = (count[ch] || 0) + 1;
+    if (best === "" || count[ch] > count[best]) best = ch;
+  });
+  return best;
+}
+console.log(mostCommon("արարատ"));
+end
+@ Զանգվածների միավորում առանց կրկնության
+`union(a, b)` վերադարձնում է a և b տարրերը առանց կրկնության։
+> => [1, 2, 3, 4]
+sol:
+function union(a, b) {
+  const out = [];
+  a.forEach((x) => {
+    if (!out.includes(x)) out.push(x);
+  });
+  b.forEach((x) => {
+    if (!out.includes(x)) out.push(x);
+  });
+  return out;
+}
+console.log(union([1, 2, 3], [2, 3, 4]));
+end
+@ Տարբերությունը
+`difference(a, b)` վերադարձնում է a-ի այն տարրերը, որոնք b-ում չկան։
+> => [1, 5]
+sol:
+function difference(a, b) {
+  const out = [];
+  a.forEach((x) => {
+    if (!b.includes(x)) out.push(x);
+  });
+  return out;
+}
+console.log(difference([1, 2, 5, 7], [2, 7]));
+end
+@ Կտորների բաժանում
+`chunk(arr, size)` վերադարձնում է զանգվածը կտորներով։ Տպիր `chunk([1, 2, 3, 4, 5], 2)`։
+> => [[1, 2], [3, 4], [5]]
+sol:
+function chunk(arr, size) {
+  const out = [];
+  for (let i = 0; i < arr.length; i += size) {
+    out.push(arr.slice(i, i + size));
+  }
+  return out;
+}
+console.log(chunk([1, 2, 3, 4, 5], 2));
+end
+@ Ամենամեծ երկու գումարը
+`topTwoSum(arr)` վերադարձնում է 2 ամենամեծ թվերի գումարը (առանց դասավորելու)։
+> => 17
+sol:
+function topTwoSum(arr) {
+  let a = -Infinity;
+  let b = -Infinity;
+  arr.forEach((x) => {
+    if (x > a) {
+      b = a;
+      a = x;
+    } else if (x > b) {
+      b = x;
+    }
+  });
+  return a + b;
+}
+console.log(topTwoSum([3, 9, 1, 8, 2]));
+end
+@ Լրացրու որոնումը [kind:Լրացրու բացերը]
+Լրացրու, որ ֆունկցիան վերադարձնի `true`, եթե թիվը կա զանգվածում։
+code:
+function has(arr, x) {
+  for (let i = 0; i ___ arr.length; i++) {
+    if (arr[i] ___ x) ___ true;
+  }
+  return ___;
+}
+console.log(has([4, 8, 15], 8));
+end
+> => true
+sol:
+function has(arr, x) {
+  for (let i = 0; i < arr.length; i++) {
+    if (arr[i] === x) return true;
+  }
+  return false;
+}
+console.log(has([4, 8, 15], 8));
+end
+# medium
+@ Ներդրման դասավորություն
+Գրիր insertion sort ֆունկցիա և դասավորիր `[5, 2, 9, 1, 6]` աճման կարգով։
+> => [1, 2, 5, 6, 9]
+sol:
+function insertionSort(arr) {
+  const a = arr.slice();
+  for (let i = 1; i < a.length; i++) {
+    const cur = a[i];
+    let j = i - 1;
+    while (j >= 0 && a[j] > cur) {
+      a[j + 1] = a[j];
+      j--;
+    }
+    a[j + 1] = cur;
+  }
+  return a;
+}
+console.log(insertionSort([5, 2, 9, 1, 6]));
+end
+@ Բառերը այբբենական կարգով
+Պղպջակային դասավորությամբ դասավորիր `["կատու", "արջ", "գայլ", "բու"]` (`<`-ով տողերը համեմատվում են)։
+> => ["արջ", "բու", "գայլ", "կատու"]
+sol:
+const a = ["կատու", "արջ", "գայլ", "բու"];
+for (let i = 0; i < a.length; i++) {
+  for (let j = 0; j < a.length - 1 - i; j++) {
+    if (a[j] > a[j + 1]) {
+      const t = a[j];
+      a[j] = a[j + 1];
+      a[j + 1] = t;
+    }
+  }
+}
+console.log(a);
+end
+@ Երկու դասավորված զանգվածի միացում
+`merge(a, b)` միացնում է 2 դասավորված զանգված մեկ դասավորվածում։
+> => [1, 2, 3, 5, 8, 9]
+sol:
+function merge(a, b) {
+  const out = [];
+  let i = 0;
+  let j = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] < b[j]) {
+      out.push(a[i]);
+      i++;
+    } else {
+      out.push(b[j]);
+      j++;
+    }
+  }
+  while (i < a.length) out.push(a[i++]);
+  while (j < b.length) out.push(b[j++]);
+  return out;
+}
+console.log(merge([1, 3, 8], [2, 5, 9]));
+end
+@ Երկուականից տասական
+`toDecimal("1011")` վերադարձնում է 11 (ցիկլով, `split("")`)։
+> => 11 | 255
+sol:
+function toDecimal(bits) {
+  let n = 0;
+  bits.split("").forEach((b) => {
+    n = n * 2 + Number(b);
+  });
+  return n;
+}
+console.log(toDecimal("1011"));
+console.log(toDecimal("11111111"));
+end
+@ Ռոմեական թվեր
+`toRoman(n)` 1-ից 3999 թվերը դարձնում է ռոմեական (արժեքների զանգվածով)։
+> => XIV | MMXXVI
+sol:
+function toRoman(n) {
+  const vals = [1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1];
+  const syms = ["M", "CM", "D", "CD", "C", "XC", "L", "XL", "X", "IX", "V", "IV", "I"];
+  let r = "";
+  for (let i = 0; i < vals.length; i++) {
+    while (n >= vals[i]) {
+      r += syms[i];
+      n -= vals[i];
+    }
+  }
+  return r;
+}
+console.log(toRoman(14));
+console.log(toRoman(2026));
+end
+@ Ամենամեծ անընդմեջ գումարը
+`maxRun(arr)` գտնում է ամենամեծ գումարը անընդմեջ տարրերից (Կադանի ալգորիթմ)։
+> => 7
+sol:
+function maxRun(arr) {
+  let best = arr[0];
+  let cur = 0;
+  arr.forEach((x) => {
+    cur = Math.max(x, cur + x);
+    best = Math.max(best, cur);
+  });
+  return best;
+}
+console.log(maxRun([-2, 3, 4, -1, 1, -5, 2]));
+end
+@ Փակագծերի ստուգում
+`balanced(s)` ստուգում է՝ «(» և «)» փակագծերը ճիշտ են փակված (հաշվիչով)։
+> => true | false | false
+sol:
+function balanced(s) {
+  let open = 0;
+  const ch = s.split("");
+  for (let i = 0; i < ch.length; i++) {
+    if (ch[i] === "(") open++;
+    if (ch[i] === ")") open--;
+    if (open < 0) return false;
+  }
+  return open === 0;
+}
+console.log(balanced("(()())"));
+console.log(balanced("(()"));
+console.log(balanced(")("));
+end
+@ Մանրի նվազագույն մետաղադրամներ
+Մետաղադրամներ `[500, 200, 100, 50, 10]`։ `change(n)` վերադարձնում է նվազագույն մետաղադրամների զանգվածը։
+> => [500, 200, 50, 10, 10]
+sol:
+function change(n) {
+  const coins = [500, 200, 100, 50, 10];
+  const out = [];
+  coins.forEach((c) => {
+    while (n >= c) {
+      out.push(c);
+      n -= c;
+    }
+  });
+  return out;
+}
+console.log(change(770));
+end
+# extra
+@ Ի՞նչ է անում [kind:Գուշակիր արդյունքը]
+Ի՞նչ կտպի և ինչ է անում այս ալգորիթմը։
+code:
+function f(arr) {
+  let r = 0;
+  for (let i = 0; i < arr.length; i++) {
+    if (arr[i] > r) r = arr[i];
+  }
+  let c = 0;
+  arr.forEach((x) => {
+    if (x === r) c++;
+  });
+  return c;
+}
+console.log(f([3, 7, 2, 7, 7, 1]));
+end
+@ Անվերջ բինար որոնում [kind:Գտիր սխալը]
+Բինար որոնումը պետք է գտնի 7-ի ինդեքսը։ Գտիր 3 սխալը։
+code:
+function find(arr, x) {
+  let lo = 0;
+  let hi = arr.length;
+  while (lo < hi) {
+    const mid = (lo + hi) / 2;
+    if (arr[mid] === x) return mid;
+    if (arr[mid] < x) lo = mid;
+    else hi = mid - 1;
+  }
+  return -1;
+}
+console.log(find([1, 3, 5, 7, 9, 11], 7));
+end
+sol:
+function find(arr, x) {
+  let lo = 0;
+  let hi = arr.length - 1;
+  while (lo <= hi) {
+    const mid = Math.floor((lo + hi) / 2);
+    if (arr[mid] === x) return mid;
+    if (arr[mid] < x) lo = mid + 1;
+    else hi = mid - 1;
+  }
+  return -1;
+}
+console.log(find([1, 3, 5, 7, 9, 11], 7));
+end
+> => 3
+@ Ճիշտ թե սխալ արագ [kind:Մինի խաղ]
+Ընկերդ ասում է 10 թիվ։ Գրիր ֆունկցիա `isPrime(n)` և ստուգեք՝ ով է ավելի արագ ու ճիշտ որոշում՝ մարդը թե ծրագիրը։ Տպիր 1-ից 30 պարզ թվերը։
+> => 2 | 3 | 5 | 7 | 11 | 13 | 17 | 19 | 23 | 29
+sol:
+function isPrime(n) {
+  if (n < 2) return false;
+  for (let d = 2; d * d <= n; d++) {
+    if (n % d === 0) return false;
+  }
+  return true;
+}
+for (let i = 1; i <= 30; i++) {
+  if (isPrime(i)) console.log(i);
+}
+end
+@ Ալգորիթմների մրցույթ [kind:Արագության մրցույթ] [min:10]
+Ո՞վ ամենաարագը կգրի։ `secondSmallest(arr)` վերադարձնում է երկրորդ ամենափոքր տարբեր թիվը։ Տպիր `secondSmallest([5, 1, 3, 1, 2])`։
+> => 2
+sol:
+function secondSmallest(arr) {
+  let a = Infinity;
+  let b = Infinity;
+  arr.forEach((x) => {
+    if (x < a) {
+      b = a;
+      a = x;
+    } else if (x > a && x < b) {
+      b = x;
+    }
+  });
+  return b;
+}
+console.log(secondSmallest([5, 1, 3, 1, 2]));
+end
+@ Իմ սեփական ալգորիթմը [kind:Ազատ թեմա]
+Հորինիր քո ալգորիթմը (օր.՝ գաղտնագիր, խաղի հաղթողի որոշում, ամենակարճ ճանապարհ քարտեզում) և բացատրիր այն ընկերներիդ։

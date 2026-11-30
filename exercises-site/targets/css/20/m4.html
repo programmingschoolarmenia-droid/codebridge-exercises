@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<title>Ուղղիր կայքը</title>
+<style>
+.header { padding: 12px; background-color: #eeeeee; display: flex; justify-content: space-between; }
+.logo { animation: spin 2s infinite linear; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.card { padding: 12px; background-color: #ffe0b2; transition: transform 0.3s; }
+.card:hover { transform: scale(1.1); }
+.btn { padding: 10px; box-sizing: border-box; }
+@media (max-width: 600px) { .header { flex-direction: column; } }
+</style>
+</head>
+<body>
+<div class="header"><div class="logo">🌀</div><div class="btn">Մուտք</div></div>
+<div class="card">Քարտ</div>
+</body>
+</html>

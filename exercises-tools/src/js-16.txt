@@ -1,0 +1,503 @@
+# easy
+@ Առաջին օբյեկտը
+Ստեղծիր `cat` օբյեկտ՝ `name` և `age` հատկություններով։ Տպիր ամբողջ օբյեկտը։
+> => {name: "Փիսո", age: 3}
+sol:
+let cat = { name: "Փիսո", age: 3 };
+console.log(cat);
+end
+@ Կետով կարդա
+Ստեղծիր `student`՝ `name`, `grade`։ Տպիր անունը `student.name`-ով։
+> => Անի
+sol:
+let student = { name: "Անի", grade: 5 };
+console.log(student.name);
+end
+@ Բոլոր հատկությունները
+Ստեղծիր `car`՝ `brand`, `color`, `year`։ Տպիր ամեն մեկը առանձին։
+> => BMW | կապույտ | 2020
+sol:
+let car = { brand: "BMW", color: "կապույտ", year: 2020 };
+console.log(car.brand);
+console.log(car.color);
+console.log(car.year);
+end
+@ Փակագծերով կարդա
+Ստեղծիր `book`՝ `title`, `author`։ Տպիր `book["title"]`։
+> => Փոքրիկ իշխանը
+sol:
+let book = { title: "Փոքրիկ իշխանը", author: "Սենտ-Էքզյուպերի" };
+console.log(book["title"]);
+end
+@ Նախադասություն
+Ստեղծիր `dog`՝ `name`, `breed`։ Տպիր `Ռեքսը գերմանական հովիվ է`։
+> => Ռեքսը գերմանական հովիվ է
+sol:
+let dog = { name: "Ռեքս", breed: "գերմանական հովիվ" };
+console.log(`${dog.name}ը ${dog.breed} է`);
+end
+@ Փոխիր արժեքը
+Ստեղծիր `player`՝ `name`, `score: 0`։ `score`-ը դարձրու 10։ Տպիր։
+> => 10
+sol:
+let player = { name: "Լևոն", score: 0 };
+player.score = 10;
+console.log(player.score);
+end
+@ Ավելացրու միավոր
+`player.score += 5` երկու անգամ։ Տպիր։
+> => 10
+sol:
+let player = { name: "Անի", score: 0 };
+player.score += 5;
+player.score += 5;
+console.log(player.score);
+end
+@ Բուլյան հատկություն
+Ստեղծիր `phone`՝ `brand`, `isNew: true`։ Եթե `isNew`, տպիր «Նոր հեռախոս»։
+> => Նոր հեռախոս
+sol:
+let phone = { brand: "Samsung", isNew: true };
+if (phone.isNew) {
+  console.log("Նոր հեռախոս");
+}
+end
+@ Հաշվիր օբյեկտով
+Ստեղծիր `rect`՝ `width: 5`, `height: 3`։ Տպիր մակերեսը։
+> => 15
+sol:
+let rect = { width: 5, height: 3 };
+console.log(rect.width * rect.height);
+end
+@ Գին և քանակ
+`item`՝ `name: "գրիչ"`, `price: 200`, `count: 3`։ Տպիր `գրիչ — 600 դրամ`։
+> => գրիչ — 600 դրամ
+sol:
+let item = { name: "գրիչ", price: 200, count: 3 };
+console.log(`${item.name} — ${item.price * item.count} դրամ`);
+end
+@ Prompt-ից օբյեկտ
+Հարցրու անուն և տարիք։ Ստեղծիր `user` օբյեկտ։ Տպիր `user.name`-ը։
+> Անի | 10 => Անի
+sol:
+let user = { name: prompt("?"), age: Number(prompt("?")) };
+console.log(user.name);
+end
+@ Փոփոխականով կարդա
+`hero = { power: 90, speed: 70 }`։ Հարցրու հատկության անունը և տպիր արժեքը՝ `hero[key]`։
+> speed => 70
+sol:
+let hero = { power: 90, speed: 70 };
+let key = prompt("?");
+console.log(hero[key]);
+end
+@ Չկա այդպիսին
+Տպիր `cat.color`, եթե `cat`-ը չունի `color`։ Ի՞նչ ստացվեց։
+> => undefined
+sol:
+let cat = { name: "Փիսո" };
+console.log(cat.color);
+end
+@ Զանգված օբյեկտում
+`student`՝ `name`, `grades: [9, 10, 8]`։ Տպիր երկրորդ գնահատականը։
+> => 10
+sol:
+let student = { name: "Անի", grades: [9, 10, 8] };
+console.log(student.grades[1]);
+end
+@ Գնահատականների գումար
+Նույն `student`-ի գնահատականների գումարը հաշվիր `forEach`-ով։
+> => 27
+sol:
+let student = { name: "Անի", grades: [9, 10, 8] };
+let s = 0;
+student.grades.forEach(function (g) {
+  s += g;
+});
+console.log(s);
+end
+@ Ավելացրու գնահատական
+`student.grades.push(7)`։ Տպիր գնահատականների քանակը։
+> => 4
+sol:
+let student = { name: "Անի", grades: [9, 10, 8] };
+student.grades.push(7);
+console.log(student.grades.length);
+end
+@ Օբյեկտ օբյեկտի մեջ
+`user`՝ `name`, `address: { city, street }`։ Տպիր քաղաքը։
+> => Երևան
+sol:
+let user = { name: "Լևոն", address: { city: "Երևան", street: "Աբովյան" } };
+console.log(user.address.city);
+end
+@ Խորը փոփոխություն
+Նույն `user`-ի փողոցը փոխիր «Թումանյան» և տպիր։
+> => Թումանյան
+sol:
+let user = { name: "Լևոն", address: { city: "Երևան", street: "Աբովյան" } };
+user.address.street = "Թումանյան";
+console.log(user.address.street);
+end
+@ Օբյեկտների զանգված
+`pets = [{name: "Փիսո"}, {name: "Ռեքս"}]`։ Տպիր երկրորդի անունը։
+> => Ռեքս
+sol:
+let pets = [{ name: "Փիսո" }, { name: "Ռեքս" }];
+console.log(pets[1].name);
+end
+@ Բոլոր անունները
+Նույն `pets`-ի բոլոր անունները տպիր `forEach`-ով։
+> => Փիսո | Ռեքս
+sol:
+let pets = [{ name: "Փիսո" }, { name: "Ռեքս" }];
+pets.forEach(function (p) {
+  console.log(p.name);
+});
+end
+@ Ապրանքների ցուցակ
+`products`՝ 3 օբյեկտ `name` և `price`։ Տպիր `հաց — 300`։
+> => հաց — 300 | կաթ — 500 | պանիր — 1200
+sol:
+let products = [
+  { name: "հաց", price: 300 },
+  { name: "կաթ", price: 500 },
+  { name: "պանիր", price: 1200 }
+];
+products.forEach(function (p) {
+  console.log(`${p.name} — ${p.price}`);
+});
+end
+@ Ընդհանուր գին
+Նույն `products`-ի գների գումարը։
+> => 2000
+sol:
+let products = [
+  { name: "հաց", price: 300 },
+  { name: "կաթ", price: 500 },
+  { name: "պանիր", price: 1200 }
+];
+let s = 0;
+products.forEach(function (p) {
+  s += p.price;
+});
+console.log(s);
+end
+@ Թանկ ապրանքներ
+Տպիր միայն 400-ից թանկ ապրանքների անունները։
+> => կաթ | պանիր
+sol:
+let products = [
+  { name: "հաց", price: 300 },
+  { name: "կաթ", price: 500 },
+  { name: "պանիր", price: 1200 }
+];
+products.forEach(function (p) {
+  if (p.price > 400) {
+    console.log(p.name);
+  }
+});
+end
+@ Ֆունկցիա օբյեկտով
+`describe(animal)`-ը վերադարձնում է `Փիսոն 3 տարեկան է`։ Կանչիր օբյեկտով։
+> => Փիսոն 3 տարեկան է
+sol:
+function describe(animal) {
+  return `${animal.name}ն ${animal.age} տարեկան է`;
+}
+console.log(describe({ name: "Փիսո", age: 3 }));
+end
+@ Ֆունկցիան օբյեկտ է վերադարձնում
+`makeUser(name, age)`-ը վերադարձնում է օբյեկտ։ Տպիր `makeUser("Անի", 10).age`։
+> => 10
+sol:
+function makeUser(name, age) {
+  return { name: name, age: age };
+}
+console.log(makeUser("Անի", 10).age);
+end
+@ Ո՞վ է մեծ
+`a = {name: "Անի", age: 10}`, `b = {name: "Լևոն", age: 12}`։ Տպիր մեծի անունը։
+> => Լևոն
+sol:
+let a = { name: "Անի", age: 10 };
+let b = { name: "Լևոն", age: 12 };
+if (a.age > b.age) {
+  console.log(a.name);
+} else {
+  console.log(b.name);
+}
+end
+@ Քարտ էջում
+`card = {title, text}`։ Էջում գրիր `h2`-ով վերնագիրը և `p`-ով տեքստը։
+> => <h2>Կատու</h2> | <p>Սիրում է կաթ</p>
+sol:
+let card = { title: "Կատու", text: "Սիրում է կաթ" };
+document.write(`<h2>${card.title}</h2>`);
+document.write(`<p>${card.text}</p>`);
+end
+@ Խաղացողի մակարդակ
+`player = {name, xp: 250}`։ Եթե `xp`-ը 200 և ավել է, `player.level = 3`, այլապես 1։ (`level` հատկությունը արդեն կա՝ 1)։ Տպիր։
+> => 3
+sol:
+let player = { name: "Ռոբի", xp: 250, level: 1 };
+if (player.xp >= 200) {
+  player.level = 3;
+}
+console.log(player.level);
+end
+@ Օբյեկտ ցիկլում փոխիր
+`kids = [{name: "Անի", age: 9}, {name: "Լևոն", age: 10}]`։ Ամեն մեկի տարիքը ավելացրու 1 և տպիր։
+> => 10 | 11
+sol:
+let kids = [{ name: "Անի", age: 9 }, { name: "Լևոն", age: 10 }];
+kids.forEach(function (k) {
+  k.age++;
+  console.log(k.age);
+});
+end
+@ Եղանակ
+`weather = {city, temp, sunny}`։ Տպիր `Երևան՝ 25°, արևոտ` կամ `ամպոտ`՝ ըստ `sunny`։
+> => Երևան՝ 25°, արևոտ
+sol:
+let weather = { city: "Երևան", temp: 25, sunny: true };
+let sky = "ամպոտ";
+if (weather.sunny) {
+  sky = "արևոտ";
+}
+console.log(`${weather.city}՝ ${weather.temp}°, ${sky}`);
+end
+# medium
+@ Գնահատականների ռեպորտ
+`students`՝ 3 օբյեկտ `name` և `grades` զանգվածով։ Տպիր ամեն աշակերտի միջինը։
+> => Անի՝ 9 | Լևոն՝ 7 | Սոնա՝ 10
+sol:
+let students = [
+  { name: "Անի", grades: [8, 9, 10] },
+  { name: "Լևոն", grades: [6, 7, 8] },
+  { name: "Սոնա", grades: [10, 10, 10] }
+];
+students.forEach(function (s) {
+  let t = 0;
+  s.grades.forEach(function (g) {
+    t += g;
+  });
+  console.log(`${s.name}՝ ${t / s.grades.length}`);
+});
+end
+@ Լավագույն խաղացողը
+`players`՝ `name` և `score`։ Գտիր ամենաշատ միավորով խաղացողին։
+> => Սոնա 95
+sol:
+let players = [
+  { name: "Անի", score: 80 },
+  { name: "Սոնա", score: 95 },
+  { name: "Լևոն", score: 70 }
+];
+let best = players[0];
+players.forEach(function (p) {
+  if (p.score > best.score) {
+    best = p;
+  }
+});
+console.log(best.name, best.score);
+end
+@ Քվիզ օբյեկտներով
+`questions`՝ օբյեկտներ `q` և `a`։ Տուր հարցերը `prompt`-ով։ Ցույց տուր միավորը։
+> 4 | Երևան | 7 => 2
+sol:
+let questions = [
+  { q: "2 + 2", a: "4" },
+  { q: "Հայաստանի մայրաքաղաքը", a: "Երևան" },
+  { q: "3 × 3", a: "9" }
+];
+let s = 0;
+questions.forEach(function (x) {
+  if (prompt(x.q) === x.a) {
+    s++;
+  }
+});
+alert(s);
+end
+@ Գրադարան
+`books`՝ `title`, `author`, `available`։ Հարցրու գրքի անունը։ Ասա՝ կա և հասանելի է, կա, բայց տարած է, թե չկա։
+> Վարդան => Հասանելի է
+> Կիկոս => Տարած է
+> Շրեկ => Չկա
+sol:
+let books = [
+  { title: "Վարդան", author: "Րաֆֆի", available: true },
+  { title: "Կիկոս", author: "Թումանյան", available: false }
+];
+let w = prompt("?");
+let res = "Չկա";
+books.forEach(function (b) {
+  if (b.title === w) {
+    if (b.available) {
+      res = "Հասանելի է";
+    } else {
+      res = "Տարած է";
+    }
+  }
+});
+console.log(res);
+end
+@ Զամբյուղ օբյեկտներով
+`cart`՝ `name`, `price`, `count`։ Տպիր ամեն տողը և վերջում ընդհանուրը։
+> => հաց × 2 = 600 | կաթ × 1 = 500 | Ընդամենը՝ 1100
+sol:
+let cart = [
+  { name: "հաց", price: 300, count: 2 },
+  { name: "կաթ", price: 500, count: 1 }
+];
+let t = 0;
+cart.forEach(function (c) {
+  let s = c.price * c.count;
+  t += s;
+  console.log(`${c.name} × ${c.count} = ${s}`);
+});
+console.log(`Ընդամենը՝ ${t}`);
+end
+@ Դասարանի վիճակագրություն
+`kids`՝ `name`, `age`, `city`։ Հաշվիր՝ քանիսն են Երևանից և միջին տարիքը։
+> => Երևանից՝ 2 | Միջին տարիք՝ 10
+sol:
+let kids = [
+  { name: "Անի", age: 9, city: "Երևան" },
+  { name: "Լևոն", age: 11, city: "Գյումրի" },
+  { name: "Սոնա", age: 10, city: "Երևան" }
+];
+let c = 0;
+let s = 0;
+kids.forEach(function (k) {
+  if (k.city === "Երևան") {
+    c++;
+  }
+  s += k.age;
+});
+console.log(`Երևանից՝ ${c}`);
+console.log(`Միջին տարիք՝ ${s / kids.length}`);
+end
+@ Հերոսի մարտ
+`hero = {name, hp: 100, attack: 15}`, `monster = {hp: 40, attack: 10}`։ Ցիկլով հերթով հարվածում են։ Տպիր՝ ով հաղթեց և հերոսի կյանքը։
+> => Ռոբին հաղթեց | 80
+sol:
+let hero = { name: "Ռոբի", hp: 100, attack: 15 };
+let monster = { hp: 40, attack: 10 };
+while (hero.hp > 0 && monster.hp > 0) {
+  monster.hp -= hero.attack;
+  if (monster.hp > 0) {
+    hero.hp -= monster.attack;
+  }
+}
+if (hero.hp > 0) {
+  console.log(`${hero.name}ն հաղթեց`);
+} else {
+  console.log("Հրեշը հաղթեց");
+}
+console.log(hero.hp);
+end
+@ Հեռախոսագիրք
+`contacts`՝ `name`, `phone`։ Հարցրու անուն։ Տպիր հեռախոսը կամ «Չգտնվեց»։ Գրիր ֆունկցիա `find(name)`։
+> Անի => 091 111 111
+> Արամ => Չգտնվեց
+sol:
+let contacts = [
+  { name: "Անի", phone: "091 111 111" },
+  { name: "Լևոն", phone: "093 222 222" }
+];
+function find(name) {
+  let r = "Չգտնվեց";
+  contacts.forEach(function (c) {
+    if (c.name === name) {
+      r = c.phone;
+    }
+  });
+  return r;
+}
+console.log(find(prompt("?")));
+end
+@ Էջի ապրանքներ
+`products`՝ `name`, `price`, `sale` (true/false)։ Էջում գրիր ապրանքները։ Զեղչվածներին ավելացրու `<strong>Զեղչ</strong>`։
+> => <p>Գնդակ — 3000</p> | <p>Ռոբոտ — 9000 <strong>Զեղչ</strong></p>
+sol:
+let products = [
+  { name: "Գնդակ", price: 3000, sale: false },
+  { name: "Ռոբոտ", price: 9000, sale: true }
+];
+products.forEach(function (p) {
+  let t = `${p.name} — ${p.price}`;
+  if (p.sale) {
+    t += " <strong>Զեղչ</strong>";
+  }
+  document.write(`<p>${t}</p>`);
+});
+end
+@ Ուսանողի քարտ ֆունկցիայով
+`makeStudent(name, grades)`-ը վերադարձնում է օբյեկտ՝ `name`, `grades`, `average`։ Տպիր `average`-ը։
+> => 9
+sol:
+function makeStudent(name, grades) {
+  let s = 0;
+  grades.forEach(function (g) {
+    s += g;
+  });
+  return { name: name, grades: grades, average: s / grades.length };
+}
+console.log(makeStudent("Անի", [8, 9, 10]).average);
+end
+# extra
+@ Օբյեկտի հանելուկ [kind:Գուշակիր արդյունքը]
+Առանց աշխատեցնելու գրիր արդյունքները։ Հետո ստուգիր։
+code:
+let box = { size: 2, items: ["գնդակ"], inner: { color: "կարմիր" } };
+box.size *= 3;
+box.items.push("գիրք");
+box.inner.color = "կապույտ";
+console.log(box.size);
+console.log(box.items.length);
+console.log(box.inner.color);
+console.log(box.weight);
+end
+@ Ջարդված օբյեկտ [kind:Գտիր սխալը]
+Կոդը պետք է տպի «Փիսոն 3 տարեկան է»։ Գտիր 4 սխալը։
+code:
+let cat = { name = "Փիսո", age: 3 }
+console.log(cat.Name + "ն " + cat[age] + " տարեկան է");
+end
+sol:
+let cat = { name: "Փիսո", age: 3 };
+console.log(cat.name + "ն " + cat["age"] + " տարեկան է");
+end
+>> => Փիսոն 3 տարեկան է
+@ Pokémon քարտեր [kind:Մինի խաղ]
+Ստեղծիր 3 հերոս՝ `name`, `power`։ Հարցրու 2 հերոսի համարը։ Ավելի ուժեղը հաղթում է։
+> 1 | 3 => Կրակ հաղթեց
+> 2 | 1 => Ջուր հաղթեց
+sol:
+let heroes = [
+  { name: "Կրակ", power: 80 },
+  { name: "Ջուր", power: 90 },
+  { name: "Քար", power: 60 }
+];
+let a = heroes[Number(prompt("?")) - 1];
+let b = heroes[Number(prompt("?")) - 1];
+if (a.power > b.power) {
+  console.log(`${a.name} հաղթեց`);
+} else if (b.power > a.power) {
+  console.log(`${b.name} հաղթեց`);
+} else {
+  console.log("Ոչ-ոքի");
+}
+end
+@ Արագ օբյեկտ [kind:Արագության մրցույթ] [min:4]
+Ո՞վ կգրի ամենաարագը։ Ստեղծիր `movie`՝ `title`, `year`, `actors` (2 անուն)։ Տպիր վերնագիրը, տարին և առաջին դերասանին։
+> => Կոկո | 2017 | Միգել
+sol:
+let movie = { title: "Կոկո", year: 2017, actors: ["Միգել", "Հեկտոր"] };
+console.log(movie.title);
+console.log(movie.year);
+console.log(movie.actors[0]);
+end
+@ Իմ հավաքածուն [kind:Ազատ թեմա]
+Ստեղծիր օբյեկտների զանգված քո հավաքածուի մասին (մեքենաներ, խաղեր, կենդանիներ)։ Ամեն մեկն ունի առնվազն 3 հատկություն։ Գրիր դրանք էջում և գտիր «լավագույնը»։

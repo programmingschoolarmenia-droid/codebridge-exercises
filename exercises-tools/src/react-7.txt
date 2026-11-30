@@ -1,0 +1,796 @@
+# easy
+@ Առաջին ցուցակը map-ով
+`const fruits = ["Խնձոր", "Տանձ", "Ծիրան"]`։ `map`-ով ցույց տուր `ul`-ում։ Մի մոռացիր `key`։
+sol:
+export default function App() {
+  const fruits = ["Խնձոր", "Տանձ", "Ծիրան"];
+  return (
+    <ul>
+      {fruits.map((f) => (
+        <li key={f}>{f}</li>
+      ))}
+    </ul>
+  );
+}
+end
+test:
+eq($$("li").map((l) => l.textContent).join(","), "Խնձոր,Տանձ,Ծիրան");
+end
+@ Համարակալված
+`["HTML", "CSS", "JS", "React"]`։ Ցույց տուր «1. HTML»… ինդեքսով։
+sol:
+export default function App() {
+  const langs = ["HTML", "CSS", "JS", "React"];
+  return (
+    <div>
+      {langs.map((l, i) => (
+        <p key={l}>{i + 1}. {l}</p>
+      ))}
+    </div>
+  );
+}
+end
+test:
+eq($$("p")[3].textContent, "4. React");
+end
+@ Էմոջի կոճակներ
+`["🍕", "🍔", "🌭", "🍟"]`։ Ամեն մեկից ստեղծիր կոճակ։
+sol:
+export default function App() {
+  const food = ["🍕", "🍔", "🌭", "🍟"];
+  return (
+    <div>
+      {food.map((f) => (
+        <button key={f} style={{ fontSize: "30px", margin: "4px" }}>{f}</button>
+      ))}
+    </div>
+  );
+}
+end
+test:
+eq($$("button").length, 4);
+end
+@ Օբյեկտների ցուցակ
+`users = [{ id: 1, name: "Արամ", age: 11 }, { id: 2, name: "Լիլիթ", age: 10 }, { id: 3, name: "Դավիթ", age: 12 }]`։ Ցույց տուր «Արամ — 11»։ `key={u.id}`։
+sol:
+export default function App() {
+  const users = [
+    { id: 1, name: "Արամ", age: 11 },
+    { id: 2, name: "Լիլիթ", age: 10 },
+    { id: 3, name: "Դավիթ", age: 12 },
+  ];
+  return (
+    <ul>
+      {users.map((u) => (
+        <li key={u.id}>{u.name} — {u.age}</li>
+      ))}
+    </ul>
+  );
+}
+end
+test:
+eq($$("li")[1].textContent, "Լիլիթ — 10");
+end
+@ Գույնի քառակուսիներ
+`["tomato", "gold", "skyblue", "violet"]`։ Ամեն գույնից 60×60 քառակուսի մեկ շարքով։
+sol:
+export default function App() {
+  const colors = ["tomato", "gold", "skyblue", "violet"];
+  return (
+    <div style={{ display: "flex", gap: "8px" }}>
+      {colors.map((c) => (
+        <div key={c} style={{ width: "60px", height: "60px", background: c, borderRadius: "8px" }}></div>
+      ))}
+    </div>
+  );
+}
+end
+test:
+eq($$("#root > div > div")[2].style.backgroundColor, "skyblue");
+end
+@ Նկարների պատկերասրահ
+`["cat.svg", "dog.svg", "fish.svg", "bird.svg"]`։ `map`-ով ցույց տուր բոլոր նկարները։
+sol:
+export default function App() {
+  const pics = ["@/cat.svg", "@/dog.svg", "@/fish.svg", "@/bird.svg"];
+  return (
+    <div>
+      {pics.map((p) => (
+        <img key={p} src={p} width="100" alt="" style={{ margin: "6px" }} />
+      ))}
+    </div>
+  );
+}
+end
+test:
+eq($$("img").length, 4);
+end
+@ Կոմպոնենտների ցուցակ
+`Card({ name, emoji })` կոմպոնենտ։ `animals` զանգվածից `map`-ով ստեղծիր քարտեր։
+sol:
+function Card({ name, emoji }) {
+  return (
+    <div style={{ display: "inline-block", padding: "10px", margin: "4px", border: "1px solid #ccc", borderRadius: "10px", textAlign: "center" }}>
+      <div style={{ fontSize: "40px" }}>{emoji}</div>
+      {name}
+    </div>
+  );
+}
+
+export default function App() {
+  const animals = [
+    { id: 1, name: "Առյուծ", emoji: "🦁" },
+    { id: 2, name: "Պինգվին", emoji: "🐧" },
+    { id: 3, name: "Կոալա", emoji: "🐨" },
+  ];
+  return (
+    <div>
+      {animals.map((a) => (
+        <Card key={a.id} name={a.name} emoji={a.emoji} />
+      ))}
+    </div>
+  );
+}
+end
+test:
+eq($$("#root > div > div").length, 3);
+end
+@ Միայն զույգերը
+`[1, 2, 3, 4, 5, 6, 7, 8]`։ `filter` և `map`-ով ցույց տուր միայն զույգերը։
+sol:
+export default function App() {
+  const nums = [1, 2, 3, 4, 5, 6, 7, 8];
+  return (
+    <p>
+      {nums
+        .filter((n) => n % 2 === 0)
+        .map((n) => (
+          <span key={n} style={{ margin: "6px" }}>{n}</span>
+        ))}
+    </p>
+  );
+}
+end
+test:
+eq($$("span").map((s) => s.textContent).join(","), "2,4,6,8");
+end
+@ Էժան ապրանքներ
+`products` (անուն, գին)։ Ցույց տուր միայն 1000-ից էժանները։
+sol:
+export default function App() {
+  const products = [
+    { id: 1, name: "Գրիչ", price: 200 },
+    { id: 2, name: "Պայուսակ", price: 9000 },
+    { id: 3, name: "Ռետին", price: 100 },
+    { id: 4, name: "Գնդակ", price: 3000 },
+  ];
+  return (
+    <ul>
+      {products
+        .filter((p) => p.price < 1000)
+        .map((p) => (
+          <li key={p.id}>{p.name} — {p.price}</li>
+        ))}
+    </ul>
+  );
+}
+end
+test:
+eq($$("li").length, 2);
+end
+@ Կատարված գործեր
+`todos = [{ id, text, done }]`։ Կատարվածները ցույց տուր ✅-ով և գծված (`textDecoration: "line-through"`), մյուսները՝ ⬜-ով։
+sol:
+export default function App() {
+  const todos = [
+    { id: 1, text: "Դասեր", done: true },
+    { id: 2, text: "Սպորտ", done: false },
+    { id: 3, text: "Ընթերցանություն", done: true },
+  ];
+  return (
+    <ul style={{ listStyle: "none" }}>
+      {todos.map((t) => (
+        <li key={t.id} style={{ textDecoration: t.done ? "line-through" : "none" }}>
+          {t.done ? "✅" : "⬜"} {t.text}
+        </li>
+      ))}
+    </ul>
+  );
+}
+end
+test:
+eq($$("li")[1].style.textDecoration, "none");
+ok($$("li")[0].textContent.startsWith("✅"), "✅ չկա");
+end
+@ Դատարկ ցուցակ
+`const messages = []`։ Եթե դատարկ է՝ «📭 Նամակներ չկան», հակառակ դեպքում՝ ցուցակը։
+sol:
+export default function App() {
+  const messages = [];
+  if (messages.length === 0) return <p>📭 Նամակներ չկան</p>;
+  return (
+    <ul>
+      {messages.map((m) => (
+        <li key={m}>{m}</li>
+      ))}
+    </ul>
+  );
+}
+end
+test:
+eq(text("p"), "📭 Նամակներ չկան");
+end
+@ Մուտք գործած ես
+`const isLoggedIn = true` և `user = "Անի"`։ Եթե մուտք է գործել՝ «Բարև, Անի 👋» և «Ելք» կոճակ, հակառակ դեպքում՝ «Մուտք» կոճակ։
+sol:
+export default function App() {
+  const isLoggedIn = true;
+  const user = "Անի";
+  return isLoggedIn ? (
+    <div>
+      <p>Բարև, {user} 👋</p>
+      <button>Ելք</button>
+    </div>
+  ) : (
+    <button>Մուտք</button>
+  );
+}
+end
+test:
+eq(text("button"), "Ելք");
+end
+@ Թաքցնել կոճակով
+`showList` state։ Կոճակը ցույց է տալիս / թաքցնում քաղաքների ցուցակը։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [showList, setShowList] = useState(true);
+  const cities = ["Երևան", "Գյումրի", "Վանաձոր"];
+  return (
+    <div>
+      <button onClick={() => setShowList(!showList)}>{showList ? "Թաքցնել" : "Ցույց տալ"}</button>
+      {showList && (
+        <ul>
+          {cities.map((c) => (
+            <li key={c}>{c}</li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+end
+test:
+eq($$("li").length, 3);
+await click("button");
+eq($$("li").length, 0);
+end
+@ Ավելացրու «Բարև»
+Զանգված state։ Ամեն սեղմելիս ավելանում է «Բարև» (`[...list, "Բարև"]`)։ Ցույց տուր ցուցակը։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [list, setList] = useState([]);
+  return (
+    <div>
+      <button onClick={() => setList([...list, "Բարև"])}>Ավելացնել</button>
+      <ul>
+        {list.map((x, i) => (
+          <li key={i}>{x}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+end
+test:
+await click("button");
+await click("button");
+eq($$("li").length, 2);
+end
+@ Ջնջիր վերջինը
+`["🍎", "🍌", "🍇", "🍓"]` state։ Կոճակը հեռացնում է վերջին տարրը (`slice(0, -1)`)։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [fruits, setFruits] = useState(["🍎", "🍌", "🍇", "🍓"]);
+  return (
+    <div>
+      <p style={{ fontSize: "40px" }}>{fruits.join(" ")}</p>
+      <button onClick={() => setFruits(fruits.slice(0, -1))}>Ջնջել վերջինը</button>
+    </div>
+  );
+}
+end
+test:
+await click("button");
+eq(text("p"), "🍎 🍌 🍇");
+end
+@ Մաքրիր բոլորը
+Թվերի զանգված state և կոճակ «Մաքրել», որը դատարկում է այն։ Դատարկ լինելու դեպքում՝ «Ոչինչ չկա»։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [nums, setNums] = useState([5, 10, 15]);
+  return (
+    <div>
+      {nums.length === 0 ? <p>Ոչինչ չկա</p> : <p>{nums.join(", ")}</p>}
+      <button onClick={() => setNums([])}>Մաքրել</button>
+    </div>
+  );
+}
+end
+test:
+await click("button");
+eq(text("p"), "Ոչինչ չկա");
+end
+@ Պատահական թվեր
+Կոճակը զանգվածին ավելացնում է պատահական թիվ 1-ից 10։ Ցույց տուր բոլորը կլոր գնդիկներով։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [nums, setNums] = useState([]);
+  return (
+    <div>
+      <button onClick={() => setNums([...nums, Math.floor(Math.random() * 10) + 1])}>🎲</button>
+      <div>
+        {nums.map((n, i) => (
+          <span key={i} style={{ display: "inline-block", width: "36px", height: "36px", lineHeight: "36px", textAlign: "center", borderRadius: "50%", background: "#3399ff", color: "white", margin: "3px" }}>{n}</span>
+        ))}
+      </div>
+    </div>
+  );
+}
+end
+test:
+await click("button");
+await click("button");
+eq($$("span").length, 2);
+end
+@ Ջնջիր առաջինը
+Հաղորդագրությունների զանգված։ Կոճակը հեռացնում է առաջինը (`slice(1)`)։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [msgs, setMsgs] = useState(["Բարև", "Ինչպե՞ս ես", "Վաղը կհանդիպենք"]);
+  return (
+    <div>
+      {msgs.map((m) => (
+        <p key={m}>💬 {m}</p>
+      ))}
+      <button onClick={() => setMsgs(msgs.slice(1))}>Կարդացի առաջինը</button>
+    </div>
+  );
+}
+end
+test:
+await click("button");
+eq(text("p"), "💬 Ինչպե՞ս ես");
+end
+@ 1-ից 10
+Ամեն սեղմելիս զանգվածին ավելանում է հաջորդ թիվը (1, 2, 3...), բայց 10-ից հետո կանգ է առնում։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [nums, setNums] = useState([]);
+  const add = () => {
+    if (nums.length < 10) setNums([...nums, nums.length + 1]);
+  };
+  return (
+    <div>
+      <button onClick={add}>Հաջորդը</button>
+      <p>{nums.join(" ")}</p>
+    </div>
+  );
+}
+end
+test:
+for (let i = 0; i < 12; i++) await click("button");
+eq(text("p"), "1 2 3 4 5 6 7 8 9 10");
+end
+@ Ջնջիր կոնկրետը
+Անունների ցուցակ, ամեն անվան կողքին ❌ կոճակ, որը `filter`-ով հեռացնում է հենց այդ անունը։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [names, setNames] = useState(["Արամ", "Լիլիթ", "Դավիթ", "Մարի"]);
+  return (
+    <ul>
+      {names.map((n) => (
+        <li key={n}>
+          {n} <button onClick={() => setNames(names.filter((x) => x !== n))}>❌</button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+end
+test:
+await click($$("button")[1]);
+eq($$("li").map((l) => l.firstChild.textContent.trim()).join(","), "Արամ,Դավիթ,Մարի");
+end
+@ Սեղմված է / չէ
+`items` state՝ `[{ id, name, clicked: false }]`։ Ամեն կոճակ փոխում է իր `clicked`-ը (`map` և spread)։ Սեղմվածները կանաչ են։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [items, setItems] = useState([
+    { id: 1, name: "Ա", clicked: false },
+    { id: 2, name: "Բ", clicked: false },
+    { id: 3, name: "Գ", clicked: false },
+  ]);
+  const toggle = (id) => setItems(items.map((it) => (it.id === id ? { ...it, clicked: !it.clicked } : it)));
+  return (
+    <div>
+      {items.map((it) => (
+        <button key={it.id} onClick={() => toggle(it.id)} style={{ background: it.clicked ? "lightgreen" : "#eee", margin: "4px", padding: "10px 16px" }}>
+          {it.name} — {it.clicked ? "Սեղմված է" : "Սեղմված չէ"}
+        </button>
+      ))}
+    </div>
+  );
+}
+end
+test:
+await click($$("button")[1]);
+eq($$("button")[1].textContent, "Բ — Սեղմված է");
+eq($$("button")[0].textContent, "Ա — Սեղմված չէ");
+end
+@ Key-ն ինչի՞ համար է [kind:Հարց]
+Ինչո՞ւ է React-ը խնդրում `key`։ Ինչո՞ւ `id`-ն ավելի լավ `key` է, քան ինդեքսը, երբ ցուցակից ջնջում ենք տարրեր։
+@ Լրացրու ցուցակը [kind:Լրացրու բացերը]
+Լրացրու, որ ամեն խաղ երևա իր գնահատականով։
+code:
+export default function App() {
+  const games = [
+    { id: 1, title: "Minecraft", score: 9 },
+    { id: 2, title: "Roblox", score: 8 },
+  ];
+  return (
+    <ul>
+      {games.___((g) => (
+        <li ___={g.___}>{g.title} — ⭐ {___}</li>
+      ))}
+    </ul>
+  );
+}
+end
+sol:
+export default function App() {
+  const games = [
+    { id: 1, title: "Minecraft", score: 9 },
+    { id: 2, title: "Roblox", score: 8 },
+  ];
+  return (
+    <ul>
+      {games.map((g) => (
+        <li key={g.id}>{g.title} — ⭐ {g.score}</li>
+      ))}
+    </ul>
+  );
+}
+end
+test:
+eq($$("li")[1].textContent, "Roblox — ⭐ 8");
+end
+# medium
+@ Ֆիլտրի կոճակներ
+Կենդանիների ցուցակ (`type`՝ «ընտանի» կամ «վայրի»)։ Կոճակներ «Բոլորը», «Ընտանի», «Վայրի»՝ `filter` state-ով։
+sol:
+import { useState } from "react";
+
+const animals = [
+  { id: 1, name: "🐱 Կատու", type: "ընտանի" },
+  { id: 2, name: "🦁 Առյուծ", type: "վայրի" },
+  { id: 3, name: "🐶 Շուն", type: "ընտանի" },
+  { id: 4, name: "🐺 Գայլ", type: "վայրի" },
+];
+
+export default function App() {
+  const [filter, setFilter] = useState("բոլորը");
+  const shown = filter === "բոլորը" ? animals : animals.filter((a) => a.type === filter);
+  return (
+    <div>
+      <button onClick={() => setFilter("բոլորը")}>Բոլորը</button>
+      <button onClick={() => setFilter("ընտանի")}>Ընտանի</button>
+      <button onClick={() => setFilter("վայրի")}>Վայրի</button>
+      <ul>
+        {shown.map((a) => (
+          <li key={a.id}>{a.name}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+end
+test:
+await click($$("button")[2]);
+eq($$("li").map((l) => l.textContent).join(","), "🦁 Առյուծ,🐺 Գայլ");
+await click($$("button")[0]);
+eq($$("li").length, 4);
+end
+@ Զամբյուղ
+Ապրանքների ցուցակ «Ավելացնել» կոճակներով։ Սեղմելիս ապրանքը ավելանում է `cart` զանգվածին։ Տակը ցույց տուր զամբյուղը և `reduce`-ով ընդհանուր գինը։
+sol:
+import { useState } from "react";
+
+const products = [
+  { id: 1, name: "🍎 Խնձոր", price: 300 },
+  { id: 2, name: "🥛 Կաթ", price: 500 },
+  { id: 3, name: "🍫 Շոկոլադ", price: 700 },
+];
+
+export default function App() {
+  const [cart, setCart] = useState([]);
+  return (
+    <div>
+      {products.map((p) => (
+        <div key={p.id}>
+          {p.name} — {p.price} <button onClick={() => setCart([...cart, p])}>Ավելացնել</button>
+        </div>
+      ))}
+      <h3>🛒 {cart.length} ապրանք</h3>
+      <p>{cart.map((c) => c.name).join(", ")}</p>
+      <h2>Ընդամենը՝ {cart.reduce((s, c) => s + c.price, 0)}</h2>
+    </div>
+  );
+}
+end
+test:
+await click($$("button")[0]);
+await click($$("button")[2]);
+eq(text("h2"), "Ընդամենը՝ 1000");
+eq(text("h3"), "🛒 2 ապրանք");
+end
+@ Գնահատականի կոճակներ
+5 աստղ-կոճակ (`[1, 2, 3, 4, 5].map`)։ Սեղմածից մինչև այդ աստղը դառնում են ⭐, մնացածը ☆։ Տակը՝ «Քո գնահատականը՝ 3»։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [rating, setRating] = useState(0);
+  return (
+    <div>
+      {[1, 2, 3, 4, 5].map((n) => (
+        <button key={n} onClick={() => setRating(n)} style={{ fontSize: "30px", background: "none", border: "none", cursor: "pointer" }}>
+          {n <= rating ? "⭐" : "☆"}
+        </button>
+      ))}
+      <p>Քո գնահատականը՝ {rating}</p>
+    </div>
+  );
+}
+end
+test:
+await click($$("button")[2]);
+eq($$("button").map((b) => b.textContent).join(""), "⭐⭐⭐☆☆");
+eq(text("p"), "Քո գնահատականը՝ 3");
+end
+@ Աղյուսակ map-ով
+`students` (անուն, գնահատական)։ Ցույց տուր աղյուսակով։ 90-ից բարձրերի տողը կանաչ ֆոնով, 50-ից ցածրերինը՝ կարմիր։
+sol:
+export default function App() {
+  const students = [
+    { id: 1, name: "Արամ", score: 95 },
+    { id: 2, name: "Լիլիթ", score: 70 },
+    { id: 3, name: "Գոռ", score: 40 },
+  ];
+  const bg = (s) => (s > 90 ? "lightgreen" : s < 50 ? "salmon" : "white");
+  return (
+    <table border="1" cellPadding="8">
+      <tbody>
+        <tr>
+          <th>Անուն</th>
+          <th>Միավոր</th>
+        </tr>
+        {students.map((s) => (
+          <tr key={s.id} style={{ background: bg(s.score) }}>
+            <td>{s.name}</td>
+            <td>{s.score}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+end
+test:
+eq($$("tr")[3].style.backgroundColor, "salmon");
+end
+@ Լուսանկարների ընտրություն
+Փոքր նկարների շարք (`map`)։ Սեղմելիս այդ նկարը երևում է մեծ վերևում, իսկ ընտրված փոքրը ստանում է կապույտ շրջանակ։
+sol:
+import { useState } from "react";
+
+const pics = ["@/mountain.svg", "@/sea.svg", "@/forest.svg", "@/city.svg"];
+
+export default function App() {
+  const [active, setActive] = useState(pics[0]);
+  return (
+    <div>
+      <img src={active} width="300" alt="" />
+      <div>
+        {pics.map((p) => (
+          <img key={p} src={p} width="70" alt="" onClick={() => setActive(p)} style={{ margin: "4px", cursor: "pointer", border: p === active ? "3px solid #3399ff" : "3px solid transparent" }} />
+        ))}
+      </div>
+    </div>
+  );
+}
+end
+test:
+await click($$("img")[2]);
+ok($$("img")[0].src.endsWith("sea.svg"), "մեծ նկարը չփոխվեց");
+end
+@ Գործերի ցուցակ [kind:Ավելացրու ֆունկցիա]
+Այս ցուցակին ավելացրու՝ սեղմելիս գործը նշվի որպես կատարված (գծված), և վերևում «Կատարված է՝ 1 / 3»։
+code:
+import { useState } from "react";
+
+export default function App() {
+  const [todos, setTodos] = useState([
+    { id: 1, text: "Դասեր", done: false },
+    { id: 2, text: "Մաքրություն", done: false },
+    { id: 3, text: "Սպորտ", done: false },
+  ]);
+  return (
+    <ul>
+      {todos.map((t) => (
+        <li key={t.id}>{t.text}</li>
+      ))}
+    </ul>
+  );
+}
+end
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [todos, setTodos] = useState([
+    { id: 1, text: "Դասեր", done: false },
+    { id: 2, text: "Մաքրություն", done: false },
+    { id: 3, text: "Սպորտ", done: false },
+  ]);
+  const toggle = (id) => setTodos(todos.map((t) => (t.id === id ? { ...t, done: !t.done } : t)));
+  return (
+    <div>
+      <h3>Կատարված է՝ {todos.filter((t) => t.done).length} / {todos.length}</h3>
+      <ul>
+        {todos.map((t) => (
+          <li key={t.id} onClick={() => toggle(t.id)} style={{ cursor: "pointer", textDecoration: t.done ? "line-through" : "none" }}>
+            {t.text}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+end
+test:
+await click($$("li")[1]);
+eq(text("h3"), "Կատարված է՝ 1 / 3");
+eq($$("li")[1].style.textDecoration, "line-through");
+end
+# extra
+@ Key-ի նախազգուշացում [kind:Գտիր սխալը]
+Ցուցակը չի երևում, իսկ կոնսոլում key-ի նախազգուշացում է։ Գտիր 3 սխալը։
+code:
+export default function App() {
+  const planets = [
+    { id: 1, name: "Մերկուրի" },
+    { id: 2, name: "Վեներա" },
+  ];
+  return (
+    <ul>
+      {planets.map((p) => {
+        <li>{p}</li>;
+      })}
+    </ul>
+  );
+}
+end
+sol:
+export default function App() {
+  const planets = [
+    { id: 1, name: "Մերկուրի" },
+    { id: 2, name: "Վեներա" },
+  ];
+  return (
+    <ul>
+      {planets.map((p) => (
+        <li key={p.id}>{p.name}</li>
+      ))}
+    </ul>
+  );
+}
+end
+test:
+eq($$("li").length, 2);
+eq(text("li"), "Մերկուրի");
+end
+@ Ի՞նչ կերևա ցուցակում [kind:Գուշակիր արդյունքը]
+Ասա՝ քանի `li` կլինի և ինչ կգրվի դրանց մեջ։
+code:
+export default function App() {
+  const nums = [3, 0, 7, 0, 12];
+  return (
+    <ul>
+      {nums.map((n, i) => n > 0 && <li key={i}>{n * i}</li>)}
+    </ul>
+  );
+}
+end
+test:
+eq($$("li").map((l) => l.textContent).join(","), "0,14,48");
+end
+@ Հիշողության խաղ [kind:Մինի խաղ]
+6 փակ քարտ (🍎🍎🐶🐶⭐⭐)։ Սեղմելիս քարտը բացվում է։ Ցույց տուր բացված քարտերի քանակը և «Նորից» կոճակ, որը փակում է բոլորը։
+sol:
+import { useState } from "react";
+
+const cards = ["🍎", "🐶", "⭐", "🐶", "🍎", "⭐"];
+
+export default function App() {
+  const [open, setOpen] = useState([]);
+  return (
+    <div>
+      <div style={{ display: "flex", gap: "8px" }}>
+        {cards.map((c, i) => (
+          <button key={i} onClick={() => setOpen(open.includes(i) ? open : [...open, i])} style={{ width: "70px", height: "90px", fontSize: "36px" }}>
+            {open.includes(i) ? c : "❓"}
+          </button>
+        ))}
+      </div>
+      <p>Բացված է՝ {open.length}</p>
+      <button onClick={() => setOpen([])}>Նորից</button>
+    </div>
+  );
+}
+end
+test:
+await click($$("button")[0]);
+await click($$("button")[4]);
+await click($$("button")[4]);
+eq(text("p"), "Բացված է՝ 2");
+eq($$("button")[4].textContent, "🍎");
+await click($$("button")[6]);
+eq(text("p"), "Բացված է՝ 0");
+end
+@ Արագ մենյու [kind:Արագության մրցույթ] [min:10]
+Ո՞վ ամենաարագը կստեղծի սրճարանի մենյու՝ կատեգորիաներով (ըմպելիք, աղանդեր)։ Ամեն կատեգորիա՝ վերնագիր և `map`-ով ապրանքներ գներով։
+sol:
+const menu = [
+  { id: 1, title: "🥤 Ըմպելիք", items: [{ id: 11, name: "Թեյ", price: 400 }, { id: 12, name: "Կակաո", price: 700 }] },
+  { id: 2, title: "🍰 Աղանդեր", items: [{ id: 21, name: "Գաթա", price: 600 }, { id: 22, name: "Պաղպաղակ", price: 500 }] },
+];
+
+export default function App() {
+  return (
+    <div>
+      {menu.map((cat) => (
+        <section key={cat.id}>
+          <h2>{cat.title}</h2>
+          {cat.items.map((it) => (
+            <p key={it.id}>{it.name} ......... {it.price} դրամ</p>
+          ))}
+        </section>
+      ))}
+    </div>
+  );
+}
+end
+test:
+eq($$("section").length, 2);
+eq($$("p").length, 4);
+end
+@ Իմ հավաքածուն [kind:Ազատ թեմա]
+Ստեղծիր հավաքածուի էջ (քարտեր, ստիկերներ, խաղեր…)՝ օբյեկտների զանգվածով, `map`-ով քարտեր, ֆիլտրի կոճակներ և «Սիրված ❤️» նշան։

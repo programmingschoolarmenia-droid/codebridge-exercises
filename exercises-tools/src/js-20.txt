@@ -1,0 +1,827 @@
+# easy
+@ Պահիր տեքստ
+`localStorage.setItem`-ով պահիր «name» բանալին «Անի» արժեքով։ Բացիր DevTools → Application և գտիր այն։
+html:
+<p>Բացիր DevTools</p>
+end
+sol:
+localStorage.setItem("name", "Անի");
+end
+test:
+eq(localStorage.getItem("name"), "Անի");
+end
+@ Կարդա պահվածը
+Պահիր «city» = «Երևան», հետո կարդա `getItem`-ով և գրիր `p`-ում։
+html:
+<p></p>
+end
+sol:
+localStorage.setItem("city", "Երևան");
+document.querySelector("p").innerHTML = localStorage.getItem("city");
+end
+test:
+eq($("p").innerHTML, "Երևան");
+end
+@ Ջնջիր
+Պահիր «temp» բանալին, հետո ջնջիր `removeItem`-ով։ Կարդա նորից և տպիր կոնսոլում։
+html:
+<p></p>
+end
+sol:
+localStorage.setItem("temp", "123");
+localStorage.removeItem("temp");
+console.log(localStorage.getItem("temp"));
+end
+test:
+eq(logs[0], "null");
+end
+@ Հիշիր անունը
+Էջը բացելիս, եթե անուն չկա պահված, հարցրու և պահիր։ Եթե կա, `h1`-ում գրիր `Բարև, Անի`։ Թարմացրու էջը և ստուգիր։
+html:
+<h1></h1>
+end
+inputs: Անի
+sol:
+let n = localStorage.getItem("name");
+if (n === null) {
+  n = prompt("Անունդ?");
+  localStorage.setItem("name", n);
+}
+document.querySelector("h1").innerHTML = `Բարև, ${n}`;
+end
+test:
+eq($("h1").innerHTML, "Բարև, Անի");
+---
+eq($("h1").innerHTML, "Բարև, Անի");
+end
+@ Պահիր կոճակով
+Ինփութ և «Պահել» կոճակ։ Սեղմելիս ինփութի տեքստը պահիր «note» բանալիով։
+html:
+<input>
+<button>Պահել</button>
+end
+sol:
+document.querySelector("button").onclick = function () {
+  localStorage.setItem("note", document.querySelector("input").value);
+};
+end
+test:
+type("input", "Դաս 5-ին");
+click("button");
+eq(localStorage.getItem("note"), "Դաս 5-ին");
+end
+@ Վերականգնիր ինփութը
+Նախորդ վարժությանը ավելացրու․ էջը բացելիս, եթե «note»-ը կա, դիր ինփութի մեջ։ Թարմացրու և տես։
+html:
+<input>
+<button>Պահել</button>
+end
+sol:
+let i = document.querySelector("input");
+let saved = localStorage.getItem("note");
+if (saved !== null) {
+  i.value = saved;
+}
+document.querySelector("button").onclick = function () {
+  localStorage.setItem("note", i.value);
+};
+end
+test:
+type("input", "Գնել հաց");
+click("button");
+---
+eq($("input").value, "Գնել հաց");
+end
+@ Հիշող հաշվիչ
+Հաշվիչ «+1» կոճակով։ Ամեն սեղմելիս պահիր արժեքը։ Էջը բացելիս սկսիր պահված թվից։
+html:
+<h1 id="n">0</h1>
+<button>+1</button>
+end
+sol:
+let n = Number(localStorage.getItem("count"));
+document.querySelector("#n").innerHTML = n;
+document.querySelector("button").onclick = function () {
+  n++;
+  localStorage.setItem("count", n);
+  document.querySelector("#n").innerHTML = n;
+};
+end
+test:
+click("button");
+click("button");
+---
+eq($("#n").innerHTML, "2");
+click("button");
+eq($("#n").innerHTML, "3");
+end
+@ Զրոյացրու հաշվիչը
+Հիշող հաշվիչին ավելացրու «Զրո» կոճակ, որը `removeItem`-ով ջնջում է պահվածը և ցույց տալիս 0։
+html:
+<h1 id="n">0</h1>
+<button id="plus">+1</button>
+<button id="reset">Զրո</button>
+end
+sol:
+let n = Number(localStorage.getItem("count"));
+let h = document.querySelector("#n");
+h.innerHTML = n;
+document.querySelector("#plus").onclick = function () {
+  n++;
+  localStorage.setItem("count", n);
+  h.innerHTML = n;
+};
+document.querySelector("#reset").onclick = function () {
+  n = 0;
+  localStorage.removeItem("count");
+  h.innerHTML = n;
+};
+end
+test:
+click("#plus");
+click("#reset");
+eq(localStorage.getItem("count"), "null");
+---
+eq($("#n").innerHTML, "0");
+end
+@ Թիվը դարձիր թիվ
+Պահիր «age» = 10։ Կարդա և տպիր `typeof`-ը։ Հետո `Number`-ով դարձրու թիվ և տպիր `+ 1`-ը։
+html:
+<p></p>
+end
+sol:
+localStorage.setItem("age", 10);
+let a = localStorage.getItem("age");
+console.log(typeof a);
+console.log(Number(a) + 1);
+end
+test:
+eq(logs[0], "string");
+eq(logs[1], "11");
+end
+@ Հիշիր գույնը
+3 գույնի կոճակ։ Սեղմածը դառնում է էջի ֆոն և պահվում։ Էջը բացելիս վերականգնիր։
+html:
+<button id="pink">Վարդագույն</button>
+<button id="lightblue">Կապույտ</button>
+<button id="khaki">Դեղին</button>
+end
+sol:
+let body = document.querySelector("body");
+let c = localStorage.getItem("bg");
+if (c !== null) {
+  body.style.backgroundColor = c;
+}
+function pick(color) {
+  body.style.backgroundColor = color;
+  localStorage.setItem("bg", color);
+}
+document.querySelector("#pink").onclick = function () {
+  pick("pink");
+};
+document.querySelector("#lightblue").onclick = function () {
+  pick("lightblue");
+};
+document.querySelector("#khaki").onclick = function () {
+  pick("khaki");
+};
+end
+test:
+click("#khaki");
+---
+eq(document.body.style.backgroundColor, "khaki");
+end
+@ Հիշող մութ ռեժիմ
+Մութ ռեժիմի կոճակ։ Պահիր «theme» = «dark» կամ «light»։ Էջը բացելիս, եթե «dark» է, ավելացրու `.dark` class-ը։
+html:
+<style>.dark { background-color: black; color: white; }</style>
+<h1>Իմ էջը</h1>
+<button>Մութ / Լույս</button>
+end
+sol:
+let body = document.querySelector("body");
+if (localStorage.getItem("theme") === "dark") {
+  body.classList.add("dark");
+}
+document.querySelector("button").onclick = function () {
+  body.classList.toggle("dark");
+  if (body.classList.contains("dark")) {
+    localStorage.setItem("theme", "dark");
+  } else {
+    localStorage.setItem("theme", "light");
+  }
+};
+end
+test:
+click("button");
+---
+ok(document.body.classList.contains("dark"), "մութ չէ թարմացնելուց հետո");
+click("button");
+---
+ok(!document.body.classList.contains("dark"), "դեռ մութ է");
+end
+@ Այցելությունների հաշիվ
+Ամեն անգամ էջը բացելիս ավելացրու «visits»-ը։ `p`-ում գրիր՝ `Դու այստեղ ես 3-րդ անգամ`։
+html:
+<p></p>
+end
+sol:
+let v = Number(localStorage.getItem("visits")) + 1;
+localStorage.setItem("visits", v);
+document.querySelector("p").innerHTML = `Դու այստեղ ես ${v}-րդ անգամ`;
+end
+test:
+eq($("p").innerHTML, "Դու այստեղ ես 1-րդ անգամ");
+---
+---
+eq($("p").innerHTML, "Դու այստեղ ես 3-րդ անգամ");
+end
+@ JSON.stringify
+Ունես `fruits = ["խնձոր", "տանձ"]`։ `JSON.stringify`-ով դարձրու տեքստ և տպիր։
+html:
+<p></p>
+end
+sol:
+let fruits = ["խնձոր", "տանձ"];
+console.log(JSON.stringify(fruits));
+end
+test:
+eq(logs[0], '["խնձոր","տանձ"]');
+end
+@ JSON.parse
+Ունես տեքստ `'[1, 2, 3]'`։ `JSON.parse`-ով դարձրու զանգված և տպիր երկրորդ տարրը։
+html:
+<p></p>
+end
+sol:
+let t = "[1, 2, 3]";
+let a = JSON.parse(t);
+console.log(a[1]);
+end
+test:
+eq(logs[0], "2");
+end
+@ Պահիր զանգված
+Պահիր `["Անի", "Լևոն"]` զանգվածը «friends» բանալիով (`JSON.stringify`)։ Կարդա (`JSON.parse`) և տպիր քանակը։
+html:
+<p></p>
+end
+sol:
+localStorage.setItem("friends", JSON.stringify(["Անի", "Լևոն"]));
+let f = JSON.parse(localStorage.getItem("friends"));
+console.log(f.length);
+end
+test:
+eq(logs[0], "2");
+end
+@ Պահիր օբյեկտ
+Պահիր `{name: "Անի", age: 10}` օբյեկտը «user» բանալիով։ Կարդա և `p`-ում գրիր անունը։
+html:
+<p></p>
+end
+sol:
+localStorage.setItem("user", JSON.stringify({ name: "Անի", age: 10 }));
+let u = JSON.parse(localStorage.getItem("user"));
+document.querySelector("p").innerHTML = u.name;
+end
+test:
+eq($("p").innerHTML, "Անի");
+end
+@ Թարմացրու օբյեկտը
+Կարդա «user»-ը, ավելացրու տարիքը 1-ով, պահիր նորից։ Տպիր նոր տարիքը։
+html:
+<p></p>
+end
+sol:
+localStorage.setItem("user", JSON.stringify({ name: "Անի", age: 10 }));
+let u = JSON.parse(localStorage.getItem("user"));
+u.age++;
+localStorage.setItem("user", JSON.stringify(u));
+console.log(JSON.parse(localStorage.getItem("user")).age);
+end
+test:
+eq(logs[0], "11");
+end
+@ Առանց JSON-ի
+Պահիր զանգված առանց `JSON.stringify`-ի։ Կարդա և տպիր։ Տես՝ ինչ է պատահում։ Հետո ուղղիր JSON-ով։
+html:
+<p></p>
+end
+sol:
+localStorage.setItem("a", JSON.stringify([1, 2]));
+let a = JSON.parse(localStorage.getItem("a"));
+console.log(a.length);
+end
+test:
+eq(logs[0], "2");
+end
+@ Ավելացրու պահված զանգվածին
+Էջը բացելիս կարդա «list»-ը (կամ `[]`, եթե չկա)։ Կոճակը ավելացնում է ինփութի տեքստը զանգվածին և պահում։ `p`-ում ցույց տուր քանակը։
+html:
+<input>
+<button>Ավելացնել</button>
+<p>0</p>
+end
+sol:
+let list = [];
+let saved = localStorage.getItem("list");
+if (saved !== null) {
+  list = JSON.parse(saved);
+}
+document.querySelector("p").innerHTML = list.length;
+document.querySelector("button").onclick = function () {
+  list.push(document.querySelector("input").value);
+  localStorage.setItem("list", JSON.stringify(list));
+  document.querySelector("p").innerHTML = list.length;
+};
+end
+test:
+type("input", "ա");
+click("button");
+type("input", "բ");
+click("button");
+---
+eq($("p").innerHTML, "2");
+end
+@ Լավագույն արդյունք
+`score` հարցրու prompt-ով։ Եթե այն մեծ է պահված «best»-ից, պահիր և գրիր «Նոր ռեկորդ»։ `h2`-ում միշտ ցույց տուր ռեկորդը։
+html:
+<h2></h2>
+<p id="msg"></p>
+end
+inputs: 50
+sol:
+let best = Number(localStorage.getItem("best"));
+let s = Number(prompt("?"));
+if (s > best) {
+  best = s;
+  localStorage.setItem("best", best);
+  document.querySelector("#msg").innerHTML = "Նոր ռեկորդ";
+}
+document.querySelector("h2").innerHTML = `Ռեկորդ՝ ${best}`;
+end
+test:
+eq($("h2").innerHTML, "Ռեկորդ՝ 50");
+eq($("#msg").innerHTML, "Նոր ռեկորդ");
+end
+@ Հիշիր checkbox-ը
+`input type="checkbox"`։ Փոխելիս (`click`) պահիր նրա `checked`-ը որպես «yes»/«no»։ Էջը բացելիս վերականգնիր։
+html:
+<label><input type="checkbox"> Ուղարկել նորություններ</label>
+end
+sol:
+let c = document.querySelector("input");
+if (localStorage.getItem("news") === "yes") {
+  c.checked = true;
+}
+c.addEventListener("click", function () {
+  if (c.checked) {
+    localStorage.setItem("news", "yes");
+  } else {
+    localStorage.setItem("news", "no");
+  }
+});
+end
+test:
+click("input");
+---
+ok($("input").checked, "չվերականգնվեց");
+end
+@ Լեզվի ընտրություն
+2 կոճակ՝ «Հայերեն» և «English»։ Սեղմելիս վերնագիրը փոխվում է («Բարև»/«Hello») և լեզուն պահվում է։
+html:
+<h1>Բարև</h1>
+<button id="hy">Հայերեն</button>
+<button id="en">English</button>
+end
+sol:
+function setLang(l) {
+  if (l === "en") {
+    document.querySelector("h1").innerHTML = "Hello";
+  } else {
+    document.querySelector("h1").innerHTML = "Բարև";
+  }
+  localStorage.setItem("lang", l);
+}
+if (localStorage.getItem("lang") !== null) {
+  setLang(localStorage.getItem("lang"));
+}
+document.querySelector("#hy").onclick = function () {
+  setLang("hy");
+};
+document.querySelector("#en").onclick = function () {
+  setLang("en");
+};
+end
+test:
+click("#en");
+---
+eq($("h1").innerHTML, "Hello");
+end
+@ Մաքրիր ամեն ինչ
+Երեք բանալի պահիր։ «Մաքրել» կոճակը ջնջում է երեքը `removeItem`-ով։
+html:
+<button>Մաքրել</button>
+end
+sol:
+localStorage.setItem("a", "1");
+localStorage.setItem("b", "2");
+localStorage.setItem("c", "3");
+document.querySelector("button").onclick = function () {
+  localStorage.removeItem("a");
+  localStorage.removeItem("b");
+  localStorage.removeItem("c");
+};
+end
+test:
+click("button");
+eq(localStorage.getItem("a"), "null");
+eq(localStorage.getItem("c"), "null");
+end
+@ Հիշիր տառաչափը
+«A+» և «A−» կոճակներ։ Տառաչափը պահվում է և վերականգնվում (սկզբում 18)։
+html:
+<p id="text">Կարդալու տեքստ</p>
+<button id="up">A+</button>
+<button id="down">A−</button>
+end
+sol:
+let size = 18;
+if (localStorage.getItem("size") !== null) {
+  size = Number(localStorage.getItem("size"));
+}
+let t = document.querySelector("#text");
+t.style.fontSize = size + "px";
+function save() {
+  t.style.fontSize = size + "px";
+  localStorage.setItem("size", size);
+}
+document.querySelector("#up").onclick = function () {
+  size += 2;
+  save();
+};
+document.querySelector("#down").onclick = function () {
+  size -= 2;
+  save();
+};
+end
+test:
+click("#up");
+click("#up");
+---
+eq($("#text").style.fontSize, "22px");
+end
+# medium
+@ Անելիքների ցուցակ պահվող
+Ինփութ և կոճակ։ Անելիքները պահիր զանգվածում և `localStorage`-ում։ Էջը բացելիս ցույց տուր բոլորը `ul`-ում։
+html:
+<input>
+<button>Ավելացնել</button>
+<ul></ul>
+end
+sol:
+let todos = [];
+if (localStorage.getItem("todos") !== null) {
+  todos = JSON.parse(localStorage.getItem("todos"));
+}
+function render() {
+  let h = "";
+  todos.forEach(function (t) {
+    h += `<li>${t}</li>`;
+  });
+  document.querySelector("ul").innerHTML = h;
+}
+render();
+document.querySelector("button").onclick = function () {
+  let i = document.querySelector("input");
+  if (i.value.length > 0) {
+    todos.push(i.value);
+    localStorage.setItem("todos", JSON.stringify(todos));
+    i.value = "";
+    render();
+  }
+};
+end
+test:
+type("input", "Դաս");
+click("button");
+type("input", "Խաղ");
+click("button");
+---
+eq($$("li").length, 2);
+eq($$("li")[1].innerHTML, "Խաղ");
+end
+@ Ջնջել վերջինը և ամբողջը
+Նախորդ ցուցակին ավելացրու «Ջնջել վերջինը» (`pop`) և «Ջնջել բոլորը» (`removeItem`) կոճակներ։
+html:
+<input>
+<button id="add">Ավելացնել</button>
+<button id="pop">Ջնջել վերջինը</button>
+<button id="clear">Ջնջել բոլորը</button>
+<ul></ul>
+end
+sol:
+let todos = [];
+if (localStorage.getItem("todos") !== null) {
+  todos = JSON.parse(localStorage.getItem("todos"));
+}
+function save() {
+  localStorage.setItem("todos", JSON.stringify(todos));
+  let h = "";
+  todos.forEach(function (t) {
+    h += `<li>${t}</li>`;
+  });
+  document.querySelector("ul").innerHTML = h;
+}
+save();
+document.querySelector("#add").onclick = function () {
+  todos.push(document.querySelector("input").value);
+  save();
+};
+document.querySelector("#pop").onclick = function () {
+  todos.pop();
+  save();
+};
+document.querySelector("#clear").onclick = function () {
+  todos = [];
+  localStorage.removeItem("todos");
+  document.querySelector("ul").innerHTML = "";
+};
+end
+test:
+type("input", "ա");
+click("#add");
+type("input", "բ");
+click("#add");
+click("#pop");
+---
+eq($$("li").length, 1);
+click("#clear");
+---
+eq($$("li").length, 0);
+end
+@ Պրոֆիլի կարգավորումներ
+Ինփութներ՝ անուն, տարիք, գույն։ «Պահել» կոճակը պահում է մեկ օբյեկտ «profile»։ Էջը բացելիս լցրու ինփութները և ցույց տուր քարտ։
+html:
+<input id="name" placeholder="Անուն">
+<input id="age" placeholder="Տարիք">
+<input id="color" placeholder="Գույն">
+<button>Պահել</button>
+<div class="card"></div>
+end
+sol:
+function show(p) {
+  let c = document.querySelector(".card");
+  c.innerHTML = `${p.name}, ${p.age}`;
+  c.style.backgroundColor = p.color;
+}
+let saved = localStorage.getItem("profile");
+if (saved !== null) {
+  let p = JSON.parse(saved);
+  document.querySelector("#name").value = p.name;
+  document.querySelector("#age").value = p.age;
+  document.querySelector("#color").value = p.color;
+  show(p);
+}
+document.querySelector("button").onclick = function () {
+  let p = {
+    name: document.querySelector("#name").value,
+    age: Number(document.querySelector("#age").value),
+    color: document.querySelector("#color").value
+  };
+  localStorage.setItem("profile", JSON.stringify(p));
+  show(p);
+};
+end
+test:
+type("#name", "Անի");
+type("#age", "10");
+type("#color", "pink");
+click("button");
+---
+eq($("#name").value, "Անի");
+eq($(".card").innerHTML, "Անի, 10");
+eq($(".card").style.backgroundColor, "pink");
+end
+@ Խաղի պահպանում
+Խաղ․ «Մետաղադրամ» կոճակը ավելացնում է 1 մետաղադրամ, «Գնել սուր» կոճակը 5 մետաղադրամով տալիս է սուր։ Պահիր ամբողջ վիճակը մեկ օբյեկտում։
+html:
+<p>Մետաղադրամ՝ <span id="coins">0</span>, սուր՝ <span id="swords">0</span></p>
+<button id="coin">Մետաղադրամ</button>
+<button id="buy">Գնել սուր</button>
+end
+sol:
+let game = { coins: 0, swords: 0 };
+if (localStorage.getItem("game") !== null) {
+  game = JSON.parse(localStorage.getItem("game"));
+}
+function update() {
+  document.querySelector("#coins").innerHTML = game.coins;
+  document.querySelector("#swords").innerHTML = game.swords;
+  localStorage.setItem("game", JSON.stringify(game));
+}
+update();
+document.querySelector("#coin").onclick = function () {
+  game.coins++;
+  update();
+};
+document.querySelector("#buy").onclick = function () {
+  if (game.coins >= 5) {
+    game.coins -= 5;
+    game.swords++;
+    update();
+  }
+};
+end
+test:
+for (let i = 0; i < 7; i++) {
+  click("#coin");
+}
+click("#buy");
+click("#buy");
+---
+eq($("#coins").innerHTML, "2");
+eq($("#swords").innerHTML, "1");
+end
+@ Գնահատականների մատյան
+Ինփութ գնահատականի համար և կոճակ։ Գնահատականները պահվում են։ Ցույց տուր բոլորը և միջինը։
+html:
+<input>
+<button>Ավելացնել</button>
+<p id="list"></p>
+<p id="avg"></p>
+end
+sol:
+let grades = [];
+if (localStorage.getItem("grades") !== null) {
+  grades = JSON.parse(localStorage.getItem("grades"));
+}
+function show() {
+  let s = 0;
+  let t = "";
+  grades.forEach(function (g) {
+    s += g;
+    t += g + " ";
+  });
+  document.querySelector("#list").innerHTML = t;
+  if (grades.length > 0) {
+    document.querySelector("#avg").innerHTML = `Միջին՝ ${s / grades.length}`;
+  }
+}
+show();
+document.querySelector("button").onclick = function () {
+  grades.push(Number(document.querySelector("input").value));
+  localStorage.setItem("grades", JSON.stringify(grades));
+  show();
+};
+end
+test:
+type("input", "8");
+click("button");
+type("input", "10");
+click("button");
+---
+eq($("#avg").innerHTML, "Միջին՝ 9");
+end
+@ Ընտրյալ ֆիլմեր
+3 ֆիլմ՝ ամեն մեկը «⭐» կոճակով։ Սեղմելիս ֆիլմը ավելանում է «favorites» զանգվածին (եթե արդեն չկա)։ Ցույց տուր ընտրյալների քանակը։
+html:
+<p>Նեմո <button id="f1">⭐</button></p>
+<p>Շրեկ <button id="f2">⭐</button></p>
+<p>Կոկո <button id="f3">⭐</button></p>
+<h3>Ընտրյալ՝ <span id="count">0</span></h3>
+end
+sol:
+let fav = [];
+if (localStorage.getItem("favorites") !== null) {
+  fav = JSON.parse(localStorage.getItem("favorites"));
+}
+document.querySelector("#count").innerHTML = fav.length;
+function add(name) {
+  let found = false;
+  fav.forEach(function (f) {
+    if (f === name) {
+      found = true;
+    }
+  });
+  if (!found) {
+    fav.push(name);
+    localStorage.setItem("favorites", JSON.stringify(fav));
+  }
+  document.querySelector("#count").innerHTML = fav.length;
+}
+document.querySelector("#f1").onclick = function () {
+  add("Նեմո");
+};
+document.querySelector("#f2").onclick = function () {
+  add("Շրեկ");
+};
+document.querySelector("#f3").onclick = function () {
+  add("Կոկո");
+};
+end
+test:
+click("#f1");
+click("#f1");
+click("#f3");
+---
+eq($("#count").innerHTML, "2");
+end
+# extra
+@ Ի՞նչ կլինի թարմացնելուց հետո [kind:Գուշակիր արդյունքը]
+Էջը բացում են 3 անգամ։ Առանց աշխատեցնելու ասա՝ ինչ կերևա `p`-ում երրորդ անգամ։
+code:
+let x = localStorage.getItem("x");
+if (x === null) {
+  x = "Ա";
+} else {
+  x = x + "Բ";
+}
+localStorage.setItem("x", x);
+document.querySelector("p").innerHTML = x;
+console.log(x);
+end
+html:
+<p></p>
+end
+test:
+eq($("p").innerHTML, "Ա");
+---
+---
+eq($("p").innerHTML, "ԱԲԲ");
+end
+@ Կորած տվյալներ [kind:Գտիր սխալը]
+Զանգվածը պետք է պահվի և վերականգնվի։ Գտիր 4 սխալը։
+code:
+let list = localStorage.getitem("list");
+list.push("նոր");
+localStorage.setItem(list, list);
+console.log(list.length);
+end
+html:
+<p></p>
+end
+sol:
+let list = [];
+if (localStorage.getItem("list") !== null) {
+  list = JSON.parse(localStorage.getItem("list"));
+}
+list.push("նոր");
+localStorage.setItem("list", JSON.stringify(list));
+console.log(list.length);
+end
+test:
+eq(logs[0], "1");
+---
+eq(logs[0], "2");
+end
+@ Ամենօրյա բոնուս [kind:Մինի խաղ]
+«Վերցնել բոնուս» կոճակը տալիս է 10 մետաղադրամ և պահում։ Կոճակը աշխատում է միայն 3 անգամ, նույնիսկ թարմացնելուց հետո (պահիր «claims»)։
+html:
+<h2>Մետաղադրամ՝ <span id="coins">0</span></h2>
+<button>Վերցնել բոնուս</button>
+end
+sol:
+let coins = Number(localStorage.getItem("coins"));
+let claims = Number(localStorage.getItem("claims"));
+document.querySelector("#coins").innerHTML = coins;
+document.querySelector("button").onclick = function () {
+  if (claims < 3) {
+    claims++;
+    coins += 10;
+    localStorage.setItem("coins", coins);
+    localStorage.setItem("claims", claims);
+    document.querySelector("#coins").innerHTML = coins;
+  }
+};
+end
+test:
+click("button");
+click("button");
+---
+click("button");
+click("button");
+eq($("#coins").innerHTML, "30");
+end
+@ Արագ պահպանում [kind:Արագության մրցույթ] [min:5]
+Ո՞վ կգրի ամենաարագը։ `textarea` օրագրի համար։ Ամեն `keyup`-ին տեքստը պահիր։ Էջը բացելիս վերականգնիր։
+html:
+<textarea></textarea>
+end
+sol:
+let t = document.querySelector("textarea");
+if (localStorage.getItem("diary") !== null) {
+  t.value = localStorage.getItem("diary");
+}
+t.addEventListener("keyup", function () {
+  localStorage.setItem("diary", t.value);
+});
+end
+test:
+type("textarea", "Այսօր լավ օր էր");
+key("ր", "keyup", $("textarea"));
+---
+eq($("textarea").value, "Այսօր լավ օր էր");
+end
+@ Իմ հիշող հավելվածը [kind:Ազատ թեմա]
+Ստեղծիր փոքր հավելված, որը հիշում է ամեն ինչ թարմացնելուց հետո՝ օրինակ խաղի միավորներ, ընթերցված գրքեր կամ ընտանի կենդանու վիճակ։

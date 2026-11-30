@@ -1,0 +1,701 @@
+# easy
+@ Առաջին fetch-ը
+`fetch`-ով ստացիր `https://jsonplaceholder.typicode.com/todos/1`։ `.then`-ով դարձրու JSON և կոնսոլում տպիր `title`-ը։
+html:
+<p>Բաց կոնսոլը</p>
+end
+api: https://jsonplaceholder.typicode.com/todos/1 => {"userId":1,"id":1,"title":"delectus aut autem","completed":false}
+sol:
+fetch("https://jsonplaceholder.typicode.com/todos/1")
+  .then((response) => response.json())
+  .then((data) => {
+    console.log(data.title);
+  });
+end
+test:
+await flush();
+eq(logs[0], "delectus aut autem");
+end
+@ Ամբողջ պատասխանը
+Նույն հասցեից ստացիր տվյալները և տպիր ամբողջ օբյեկտը։ Կոնսոլում նայիր, թե ինչ հատկություններ կան։
+html:
+<p>Բաց կոնսոլը</p>
+end
+api: https://jsonplaceholder.typicode.com/todos/1 => {"userId":1,"id":1,"title":"delectus aut autem","completed":false}
+sol:
+fetch("https://jsonplaceholder.typicode.com/todos/1")
+  .then((r) => r.json())
+  .then((data) => console.log(data));
+end
+test:
+await flush();
+ok(logs[0].includes("delectus"), "օբյեկտը չտպվեց");
+end
+@ Շան նկար
+`https://dog.ceo/api/breeds/image/random`-ից ստացիր պատահական շան նկարը (`message`) և դիր `img`-ի `src`-ում։
+html:
+<img alt="Շուն" width="300">
+end
+api: https://dog.ceo/api/breeds/image/random => {"message":"https://images.dog.ceo/breeds/pug/n02110958_1.jpg","status":"success"}
+sol:
+fetch("https://dog.ceo/api/breeds/image/random")
+  .then((r) => r.json())
+  .then((data) => {
+    document.querySelector("img").src = data.message;
+  });
+end
+test:
+await flush();
+ok($("img").src.includes("dog.ceo"), "նկարը չդրվեց");
+end
+@ Կատվի փաստ
+`https://catfact.ninja/fact`-ից ստացիր փաստը (`fact`) և գրիր `p`-ում։
+html:
+<p>...</p>
+end
+api: https://catfact.ninja/fact => {"fact":"Cats sleep 16 hours a day.","length":26}
+sol:
+fetch("https://catfact.ninja/fact")
+  .then((r) => r.json())
+  .then((data) => {
+    document.querySelector("p").innerHTML = data.fact;
+  });
+end
+test:
+await flush();
+eq($("p").innerHTML, "Cats sleep 16 hours a day.");
+end
+@ Պիկաչու
+`https://pokeapi.co/api/v2/pokemon/pikachu`-ից տպիր անունը, հասակը և քաշը։
+html:
+<p>Բաց կոնսոլը</p>
+end
+api: https://pokeapi.co/api/v2/pokemon/pikachu => {"name":"pikachu","height":4,"weight":60,"sprites":{"front_default":"https://img/pikachu.png"},"types":[{"type":{"name":"electric"}}]}
+sol:
+fetch("https://pokeapi.co/api/v2/pokemon/pikachu")
+  .then((r) => r.json())
+  .then((data) => {
+    console.log(data.name);
+    console.log(data.height);
+    console.log(data.weight);
+  });
+end
+test:
+await flush();
+eq(logs.join(" "), "pikachu 4 60");
+end
+@ Պոկեմոնի նկարը
+Նույն պատասխանից ներդրված `sprites.front_default`-ը դիր `img`-ում։
+html:
+<img alt="Պոկեմոն">
+end
+api: https://pokeapi.co/api/v2/pokemon/pikachu => {"name":"pikachu","height":4,"weight":60,"sprites":{"front_default":"https://img/pikachu.png"},"types":[{"type":{"name":"electric"}}]}
+sol:
+fetch("https://pokeapi.co/api/v2/pokemon/pikachu")
+  .then((r) => r.json())
+  .then((data) => {
+    document.querySelector("img").src = data.sprites.front_default;
+  });
+end
+test:
+await flush();
+ok($("img").src.endsWith("pikachu.png"), "նկարը չդրվեց");
+end
+@ Պոկեմոնի տիպը
+`types` զանգվածից տպիր առաջին տիպի անունը՝ `data.types[0].type.name`։
+html:
+<p></p>
+end
+api: https://pokeapi.co/api/v2/pokemon/pikachu => {"name":"pikachu","types":[{"type":{"name":"electric"}}]}
+sol:
+fetch("https://pokeapi.co/api/v2/pokemon/pikachu")
+  .then((r) => r.json())
+  .then((data) => {
+    document.querySelector("p").innerHTML = data.types[0].type.name;
+  });
+end
+test:
+await flush();
+eq($("p").innerHTML, "electric");
+end
+@ async և await
+Առաջին վարժությունը գրիր `async function load()`-ով և `await`-ով։ Կանչիր `load()`։
+html:
+<p>Բաց կոնսոլը</p>
+end
+api: https://jsonplaceholder.typicode.com/todos/1 => {"userId":1,"id":1,"title":"delectus aut autem","completed":false}
+sol:
+async function load() {
+  let response = await fetch("https://jsonplaceholder.typicode.com/todos/1");
+  let data = await response.json();
+  console.log(data.title);
+}
+load();
+end
+test:
+await flush();
+eq(logs[0], "delectus aut autem");
+end
+@ Կատարվա՞ծ է
+Նույն `todo`-ի `completed`-ից կախված `p`-ում գրիր «Արված է» կամ «Դեռ արված չէ»։
+html:
+<p></p>
+end
+api: https://jsonplaceholder.typicode.com/todos/1 => {"userId":1,"id":1,"title":"delectus aut autem","completed":false}
+sol:
+async function load() {
+  let r = await fetch("https://jsonplaceholder.typicode.com/todos/1");
+  let data = await r.json();
+  document.querySelector("p").innerHTML = data.completed ? "Արված է" : "Դեռ արված չէ";
+}
+load();
+end
+test:
+await flush();
+eq($("p").innerHTML, "Դեռ արված չէ");
+end
+@ Օգտատերերի քանակ
+`https://jsonplaceholder.typicode.com/users`-ը վերադարձնում է զանգված։ Տպիր օգտատերերի քանակը։
+html:
+<p></p>
+end
+api: https://jsonplaceholder.typicode.com/users => [{"name":"Leanne Graham","email":"a@a.a","address":{"city":"Gwenborough"}},{"name":"Ervin Howell","email":"b@b.b","address":{"city":"Wisokyburgh"}},{"name":"Clementine Bauch","email":"c@c.c","address":{"city":"McKenziehaven"}}]
+sol:
+async function load() {
+  let r = await fetch("https://jsonplaceholder.typicode.com/users");
+  let users = await r.json();
+  document.querySelector("p").innerHTML = users.length;
+}
+load();
+end
+test:
+await flush();
+eq($("p").innerHTML, "3");
+end
+@ Օգտատերերի ցուցակ
+Նույն զանգվածից `forEach`-ով լցրու `ul`-ը անուններով։
+html:
+<ul></ul>
+end
+api: https://jsonplaceholder.typicode.com/users => [{"name":"Leanne Graham","address":{"city":"Gwenborough"}},{"name":"Ervin Howell","address":{"city":"Wisokyburgh"}}]
+sol:
+async function load() {
+  let r = await fetch("https://jsonplaceholder.typicode.com/users");
+  let users = await r.json();
+  users.forEach((u) => {
+    let li = document.createElement("li");
+    li.innerHTML = u.name;
+    document.querySelector("ul").appendChild(li);
+  });
+}
+load();
+end
+test:
+await flush();
+eq($$("li").length, 2);
+eq($$("li")[1].innerHTML, "Ervin Howell");
+end
+@ Քաղաքները
+Նույն օգտատերերի համար տպիր `Անուն — քաղաք` (`address.city`)։
+html:
+<ul></ul>
+end
+api: https://jsonplaceholder.typicode.com/users => [{"name":"Leanne Graham","address":{"city":"Gwenborough"}},{"name":"Ervin Howell","address":{"city":"Wisokyburgh"}}]
+sol:
+async function load() {
+  let r = await fetch("https://jsonplaceholder.typicode.com/users");
+  let users = await r.json();
+  users.forEach((u) => {
+    let li = document.createElement("li");
+    li.innerHTML = `${u.name} — ${u.address.city}`;
+    document.querySelector("ul").appendChild(li);
+  });
+}
+load();
+end
+test:
+await flush();
+eq($$("li")[0].innerHTML, "Leanne Graham — Gwenborough");
+end
+@ Երևանի եղանակը
+`https://api.open-meteo.com/v1/forecast?latitude=40.18&longitude=44.51&current_weather=true`-ից ցույց տուր ջերմաստիճանը (`current_weather.temperature`)։
+html:
+<h1></h1>
+end
+api: https://api.open-meteo.com/v1/forecast?latitude=40.18&longitude=44.51&current_weather=true => {"current_weather":{"temperature":18.4,"windspeed":7.2}}
+sol:
+async function load() {
+  let r = await fetch("https://api.open-meteo.com/v1/forecast?latitude=40.18&longitude=44.51&current_weather=true");
+  let data = await r.json();
+  document.querySelector("h1").innerHTML = `${data.current_weather.temperature}°`;
+}
+load();
+end
+test:
+await flush();
+eq($("h1").innerHTML, "18.4°");
+end
+@ Քամին
+Նույն պատասխանից գրիր նաև քամու արագությունը (`windspeed`) առանձին `p`-ում։
+html:
+<h1></h1>
+<p></p>
+end
+api: https://api.open-meteo.com/v1/forecast?latitude=40.18&longitude=44.51&current_weather=true => {"current_weather":{"temperature":18.4,"windspeed":7.2}}
+sol:
+async function load() {
+  let r = await fetch("https://api.open-meteo.com/v1/forecast?latitude=40.18&longitude=44.51&current_weather=true");
+  let w = (await r.json()).current_weather;
+  document.querySelector("h1").innerHTML = `${w.temperature}°`;
+  document.querySelector("p").innerHTML = `Քամի՝ ${w.windspeed} կմ/ժ`;
+}
+load();
+end
+test:
+await flush();
+eq($("p").innerHTML, "Քամի՝ 7.2 կմ/ժ");
+end
+@ Ռիկ
+`https://rickandmortyapi.com/api/character/1`-ից ցույց տուր անունը, կարգավիճակը (`status`) և նկարը։
+html:
+<h2></h2>
+<p></p>
+<img alt="Հերոս" width="150">
+end
+api: https://rickandmortyapi.com/api/character/1 => {"name":"Rick Sanchez","status":"Alive","species":"Human","image":"https://rick/1.jpeg"}
+sol:
+async function load() {
+  let r = await fetch("https://rickandmortyapi.com/api/character/1");
+  let c = await r.json();
+  document.querySelector("h2").innerHTML = c.name;
+  document.querySelector("p").innerHTML = c.status;
+  document.querySelector("img").src = c.image;
+}
+load();
+end
+test:
+await flush();
+eq($("h2").innerHTML, "Rick Sanchez");
+eq($("p").innerHTML, "Alive");
+end
+@ Պատահական մարդ
+`https://randomuser.me/api/`-ի `results[0]`-ից ցույց տուր անուն-ազգանունը (`name.first`, `name.last`)։
+html:
+<h2></h2>
+end
+api: https://randomuser.me/api/ => {"results":[{"name":{"first":"Anna","last":"Petrova"},"picture":{"large":"https://ru/1.jpg"}}]}
+sol:
+async function load() {
+  let r = await fetch("https://randomuser.me/api/");
+  let p = (await r.json()).results[0];
+  document.querySelector("h2").innerHTML = `${p.name.first} ${p.name.last}`;
+}
+load();
+end
+test:
+await flush();
+eq($("h2").innerHTML, "Anna Petrova");
+end
+@ Կոճակով նոր շուն
+Կոճակը սեղմելիս բեռնիր նոր շան նկար։
+html:
+<img alt="Շուն" width="300">
+<button>Նոր շուն</button>
+end
+api: https://dog.ceo/api/breeds/image/random => {"message":"https://images.dog.ceo/breeds/pug/1.jpg","status":"success"}
+sol:
+async function newDog() {
+  let r = await fetch("https://dog.ceo/api/breeds/image/random");
+  let data = await r.json();
+  document.querySelector("img").src = data.message;
+}
+document.querySelector("button").onclick = newDog;
+end
+test:
+ok(!$("img").src, "նկարը բեռնվեց առանց սեղմելու");
+click("button");
+await flush();
+ok($("img").src.includes("pug"), "նկարը չբեռնվեց");
+end
+@ Բեռնվում է…
+Մինչև պատասխանը `p`-ում գրիր «Բեռնվում է...», իսկ հետո՝ կատվի փաստը։
+html:
+<p></p>
+end
+api: https://catfact.ninja/fact => {"fact":"Cats have 32 muscles in each ear.","length":33}
+sol:
+async function load() {
+  let p = document.querySelector("p");
+  p.innerHTML = "Բեռնվում է...";
+  let r = await fetch("https://catfact.ninja/fact");
+  let data = await r.json();
+  p.innerHTML = data.fact;
+}
+load();
+end
+test:
+await flush();
+eq($("p").innerHTML, "Cats have 32 muscles in each ear.");
+end
+@ Գրառման քարտ
+`https://jsonplaceholder.typicode.com/posts/1`-ից ստեղծիր քարտ՝ `title`-ը `h3`-ում, `body`-ն `p`-ում։
+html:
+<div class="card"><h3></h3><p></p></div>
+end
+api: https://jsonplaceholder.typicode.com/posts/1 => {"id":1,"title":"sunt aut facere","body":"quia et suscipit"}
+sol:
+async function load() {
+  let r = await fetch("https://jsonplaceholder.typicode.com/posts/1");
+  let post = await r.json();
+  document.querySelector(".card h3").innerHTML = post.title;
+  document.querySelector(".card p").innerHTML = post.body;
+}
+load();
+end
+test:
+await flush();
+eq($(".card h3").innerHTML, "sunt aut facere");
+end
+@ Արված գործերի քանակ
+`https://jsonplaceholder.typicode.com/todos?userId=1`-ից հաշվիր՝ քանի գործ է `completed`։
+html:
+<p></p>
+end
+api: https://jsonplaceholder.typicode.com/todos?userId=1 => [{"title":"a","completed":true},{"title":"b","completed":false},{"title":"c","completed":true}]
+sol:
+async function load() {
+  let r = await fetch("https://jsonplaceholder.typicode.com/todos?userId=1");
+  let todos = await r.json();
+  let c = 0;
+  todos.forEach((t) => {
+    if (t.completed) {
+      c++;
+    }
+  });
+  document.querySelector("p").innerHTML = `${c} / ${todos.length}`;
+}
+load();
+end
+test:
+await flush();
+eq($("p").innerHTML, "2 / 3");
+end
+@ Պատասխանի տիպը
+Ստացիր `users`-ը։ Տպիր `typeof data`-ն և `data.length`-ը։ Զանգվածն էլ օբյեկտ է։
+html:
+<p>Բաց կոնսոլը</p>
+end
+api: https://jsonplaceholder.typicode.com/users => [{"name":"A"},{"name":"B"}]
+sol:
+async function load() {
+  let r = await fetch("https://jsonplaceholder.typicode.com/users");
+  let data = await r.json();
+  console.log(typeof data);
+  console.log(data.length);
+}
+load();
+end
+test:
+await flush();
+eq(logs.join(" "), "object 2");
+end
+@ Promise ձեռքով
+Ստեղծիր `Promise`, որը 1 վայրկյան հետո `resolve("Պատրաստ է")`։ `.then`-ով գրիր արդյունքը `p`-ում։
+html:
+<p>Սպասիր</p>
+end
+sol:
+let p = new Promise((resolve) => {
+  setTimeout(() => {
+    resolve("Պատրաստ է");
+  }, 1000);
+});
+p.then((text) => {
+  document.querySelector("p").innerHTML = text;
+});
+end
+test:
+eq($("p").innerHTML, "Սպասիր");
+tick(1000);
+await flush();
+eq($("p").innerHTML, "Պատրաստ է");
+end
+@ Await ձեռքով Promise-ով
+Գրիր `wait(ms)` ֆունկցիա, որը վերադարձնում է `Promise` `setTimeout`-ով։ `async`-ում `await wait(2000)` և հետո գրիր «Վերջ»։
+html:
+<p></p>
+end
+sol:
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+async function run() {
+  document.querySelector("p").innerHTML = "Սկսեցինք";
+  await wait(2000);
+  document.querySelector("p").innerHTML = "Վերջ";
+}
+run();
+end
+test:
+eq($("p").innerHTML, "Սկսեցինք");
+tick(2000);
+await flush();
+eq($("p").innerHTML, "Վերջ");
+end
+@ 2 հարցում իրար հետևից
+Նախ ստացիր `users/1` (`name`), հետո `todos/1` (`title`)։ Երկուսը գրիր `p`-ում՝ `Leanne: delectus`։
+html:
+<p></p>
+end
+api: https://jsonplaceholder.typicode.com/users/1 => {"name":"Leanne"}
+api: https://jsonplaceholder.typicode.com/todos/1 => {"title":"delectus"}
+sol:
+async function load() {
+  let u = await (await fetch("https://jsonplaceholder.typicode.com/users/1")).json();
+  let t = await (await fetch("https://jsonplaceholder.typicode.com/todos/1")).json();
+  document.querySelector("p").innerHTML = `${u.name}: ${t.title}`;
+}
+load();
+end
+test:
+await flush();
+eq($("p").innerHTML, "Leanne: delectus");
+end
+@ Համարով գրառում
+Ինփութում գրիր թիվ։ Կոճակը բեռնում է `https://jsonplaceholder.typicode.com/posts/` + թիվը և ցույց տալիս `title`-ը։
+html:
+<input value="3">
+<button>Բեռնել</button>
+<h3></h3>
+end
+api: https://jsonplaceholder.typicode.com/posts/3 => {"id":3,"title":"ea molestias quasi"}
+sol:
+document.querySelector("button").onclick = async () => {
+  let id = document.querySelector("input").value;
+  let r = await fetch(`https://jsonplaceholder.typicode.com/posts/${id}`);
+  let post = await r.json();
+  document.querySelector("h3").innerHTML = post.title;
+};
+end
+test:
+click("button");
+await flush();
+eq($("h3").innerHTML, "ea molestias quasi");
+end
+# medium
+@ Շների պատկերասրահ
+Ցիկլով 3 անգամ բեռնիր պատահական շան նկար և ամեն մեկը ավելացրու `#gallery`-ին նոր `img`-ով։
+html:
+<div id="gallery"></div>
+end
+api: https://dog.ceo/api/breeds/image/random => {"message":"https://images.dog.ceo/breeds/pug/1.jpg","status":"success"}
+sol:
+async function load() {
+  for (let i = 0; i < 3; i++) {
+    let r = await fetch("https://dog.ceo/api/breeds/image/random");
+    let data = await r.json();
+    let img = document.createElement("img");
+    img.src = data.message;
+    img.style.width = "150px";
+    document.querySelector("#gallery").appendChild(img);
+  }
+}
+load();
+end
+test:
+await flush();
+eq($$("#gallery img").length, 3);
+end
+@ Անելիքներ API-ից
+`todos?userId=1`-ից ստեղծիր `li`-ներ։ Կատարվածները գծված են (`.done`), վերևում ցույց տուր `Արված՝ 2 / 3`։
+html:
+<style>.done { text-decoration: line-through; }</style>
+<h3 id="stat"></h3>
+<ul></ul>
+end
+api: https://jsonplaceholder.typicode.com/todos?userId=1 => [{"title":"a","completed":true},{"title":"b","completed":false},{"title":"c","completed":true}]
+sol:
+async function load() {
+  let todos = await (await fetch("https://jsonplaceholder.typicode.com/todos?userId=1")).json();
+  let c = 0;
+  todos.forEach((t) => {
+    let li = document.createElement("li");
+    li.innerHTML = t.title;
+    if (t.completed) {
+      li.classList.add("done");
+      c++;
+    }
+    document.querySelector("ul").appendChild(li);
+  });
+  document.querySelector("#stat").innerHTML = `Արված՝ ${c} / ${todos.length}`;
+}
+load();
+end
+test:
+await flush();
+eq($$(".done").length, 2);
+eq($("#stat").innerHTML, "Արված՝ 2 / 3");
+end
+@ Եղանակի խորհուրդ
+Երևանի եղանակից ցույց տուր ջերմաստիճանը և խորհուրդ՝ 25-ից բարձր «Շորտ հագիր», 10-ից բարձր «Վերցրու բաճկոն», այլապես «Հագիր տաք»։
+html:
+<h1 id="temp"></h1>
+<p id="tip"></p>
+end
+api: https://api.open-meteo.com/v1/forecast?latitude=40.18&longitude=44.51&current_weather=true => {"current_weather":{"temperature":14,"windspeed":7.2}}
+sol:
+async function load() {
+  let r = await fetch("https://api.open-meteo.com/v1/forecast?latitude=40.18&longitude=44.51&current_weather=true");
+  let t = (await r.json()).current_weather.temperature;
+  document.querySelector("#temp").innerHTML = `${t}°`;
+  let tip = "Հագիր տաք";
+  if (t > 25) {
+    tip = "Շորտ հագիր";
+  } else if (t > 10) {
+    tip = "Վերցրու բաճկոն";
+  }
+  document.querySelector("#tip").innerHTML = tip;
+}
+load();
+end
+test:
+await flush();
+eq($("#tip").innerHTML, "Վերցրու բաճկոն");
+end
+@ Օգտատիրոջ քարտ
+Կոճակը բեռնում է պատահական մարդ (`randomuser.me`)։ Քարտում նկար (`picture.large`), անուն և երկիր (`location.country`)։
+html:
+<button>Նոր մարդ</button>
+<div class="card"><img alt="Նկար" width="120"><h3></h3><p></p></div>
+end
+api: https://randomuser.me/api/ => {"results":[{"name":{"first":"Anna","last":"Petrova"},"picture":{"large":"https://ru/1.jpg"},"location":{"country":"Armenia"}}]}
+sol:
+document.querySelector("button").onclick = async () => {
+  let p = (await (await fetch("https://randomuser.me/api/")).json()).results[0];
+  document.querySelector(".card img").src = p.picture.large;
+  document.querySelector(".card h3").innerHTML = `${p.name.first} ${p.name.last}`;
+  document.querySelector(".card p").innerHTML = p.location.country;
+};
+end
+test:
+click("button");
+await flush();
+eq($(".card h3").innerHTML, "Anna Petrova");
+eq($(".card p").innerHTML, "Armenia");
+end
+@ Փաստ ամեն 5 վայրկյան
+Էջը բացելիս և հետո ամեն 5 վայրկյան բեռնիր նոր կատվի փաստ։ Հաշվիր, թե քանի փաստ է ցուցադրվել։
+html:
+<p id="fact"></p>
+<small>Փաստեր՝ <span id="count">0</span></small>
+end
+api: https://catfact.ninja/fact => {"fact":"Cats purr.","length":10}
+sol:
+let count = 0;
+async function load() {
+  let data = await (await fetch("https://catfact.ninja/fact")).json();
+  document.querySelector("#fact").innerHTML = data.fact;
+  count++;
+  document.querySelector("#count").innerHTML = count;
+}
+load();
+setInterval(load, 5000);
+end
+test:
+await flush();
+eq($("#count").innerHTML, "1");
+tick(10000);
+await flush();
+eq($("#count").innerHTML, "3");
+end
+# extra
+@ Ի՞նչ հերթականությամբ [kind:Գուշակիր արդյունքը]
+Առանց աշխատեցնելու ասա՝ ինչ հերթականությամբ կտպվի։
+code:
+console.log("1");
+fetch("https://jsonplaceholder.typicode.com/todos/1")
+  .then((r) => r.json())
+  .then((d) => console.log("3"));
+console.log("2");
+end
+html:
+<p></p>
+end
+api: https://jsonplaceholder.typicode.com/todos/1 => {"title":"x"}
+test:
+await flush();
+eq(logs.join(""), "123");
+end
+@ Դատարկ նկար [kind:Գտիր սխալը]
+Նկարը չի երևում։ Գտիր 4 սխալը։
+code:
+function load() {
+  let r = fetch("https://dog.ceo/api/breeds/image/random");
+  let data = r.json;
+  document.querySelector("img").src = data.massage;
+}
+end
+html:
+<img alt="Շուն" width="300">
+end
+api: https://dog.ceo/api/breeds/image/random => {"message":"https://images.dog.ceo/breeds/pug/1.jpg","status":"success"}
+sol:
+async function load() {
+  let r = await fetch("https://dog.ceo/api/breeds/image/random");
+  let data = await r.json();
+  document.querySelector("img").src = data.message;
+}
+load();
+end
+test:
+await flush();
+ok($("img").src.includes("pug"), "նկարը չբեռնվեց");
+end
+@ Ո՞վ է այս պոկեմոնը [kind:Մինի խաղ]
+Բեռնիր պատահական պոկեմոն (`https://pokeapi.co/api/v2/pokemon/` + պատահական թիվ 1-ից 150)։ Ցույց տուր միայն նկարը։ Ինփութում գուշակիր անունը, կոճակը ասում է «Ճիշտ է» կամ ցույց է տալիս ճիշտ անունը։
+html:
+<img alt="Պոկեմոն" width="150">
+<input>
+<button>Ստուգել</button>
+<p></p>
+end
+api: https://pokeapi.co/api/v2/pokemon/25 => {"name":"pikachu","sprites":{"front_default":"https://img/25.png"}}
+sol:
+let answer = "";
+async function load() {
+  let id = 25;
+  let p = await (await fetch(`https://pokeapi.co/api/v2/pokemon/${id}`)).json();
+  answer = p.name;
+  document.querySelector("img").src = p.sprites.front_default;
+}
+load();
+document.querySelector("button").onclick = () => {
+  let g = document.querySelector("input").value;
+  document.querySelector("p").innerHTML = g === answer ? "Ճիշտ է" : `Սա ${answer}-ն է`;
+};
+end
+test:
+await flush();
+type("input", "pikachu");
+click("button");
+eq($("p").innerHTML, "Ճիշտ է");
+end
+@ Արագ բեռնում [kind:Արագության մրցույթ] [min:5]
+Ո՞վ կգրի ամենաարագը։ `async`/`await`-ով բեռնիր Rick & Morty-ի 2-րդ հերոսին և ցույց տուր անունն ու նկարը։
+html:
+<h2></h2>
+<img alt="Հերոս" width="150">
+end
+api: https://rickandmortyapi.com/api/character/2 => {"name":"Morty Smith","image":"https://rick/2.jpeg"}
+sol:
+async function load() {
+  let c = await (await fetch("https://rickandmortyapi.com/api/character/2")).json();
+  document.querySelector("h2").innerHTML = c.name;
+  document.querySelector("img").src = c.image;
+}
+load();
+end
+test:
+await flush();
+eq($("h2").innerHTML, "Morty Smith");
+end
+@ Իմ API էջը [kind:Ազատ թեմա]
+Ընտրիր անվճար API (շներ, պոկեմոններ, եղանակ, փաստեր) և ստեղծիր էջ, որը ցույց է տալիս տվյալները գեղեցիկ քարտերով և ունի «Թարմացնել» կոճակ։

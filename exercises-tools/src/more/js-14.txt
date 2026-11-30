@@ -1,0 +1,501 @@
+# easy
+@ Ծափահարություն
+Գրիր `clap()` ֆունկցիա, որը տպում է «👏👏👏»։ Կանչիր 2 անգամ։
+> => 👏👏👏 | 👏👏👏
+sol:
+function clap() {
+  console.log("👏👏👏");
+}
+clap();
+clap();
+end
+@ Ողջույն կենդանուն
+`hello(animal)` տպում է «Բարև, կատու»։ Կանչիր «կատու» և «շուն»-ով։
+> => Բարև, կատու | Բարև, շուն
+sol:
+function hello(animal) {
+  console.log(`Բարև, ${animal}`);
+}
+hello("կատու");
+hello("շուն");
+end
+@ Եռապատկիչ return-ով
+`triple(n)` վերադարձնում է `n * 3`։ Տպիր `triple(4)` և `triple(10)`։
+> => 12 | 30
+sol:
+function triple(n) {
+  return n * 3;
+}
+console.log(triple(4));
+console.log(triple(10));
+end
+@ Երկու թվի տարբերություն
+`diff(a, b)` վերադարձնում է `a - b`։ Հարցրու 2 թիվ և տպիր տարբերությունը։
+> 20 | 7 => 13
+sol:
+function diff(a, b) {
+  return a - b;
+}
+console.log(diff(Number(prompt("a")), Number(prompt("b"))));
+end
+@ Պարագիծ
+`perimeter(a, b)` վերադարձնում է ուղղանկյան պարագիծը։ Տպիր `perimeter(5, 3)`։
+> => 16
+sol:
+function perimeter(a, b) {
+  return (a + b) * 2;
+}
+console.log(perimeter(5, 3));
+end
+@ Ժամից վայրկյան
+`toSeconds(h)` վերադարձնում է ժամերը վայրկյաններով։ Տպիր `toSeconds(2)`։
+> => 7200
+sol:
+function toSeconds(h) {
+  return h * 3600;
+}
+console.log(toSeconds(2));
+end
+@ Կենտ է՞
+`isOdd(n)` վերադարձնում է `true`/`false`։ Տպիր `isOdd(7)` և `isOdd(10)`։
+> => true | false
+sol:
+function isOdd(n) {
+  return n % 2 === 1;
+}
+console.log(isOdd(7));
+console.log(isOdd(10));
+end
+@ Ավելի փոքրը
+`smaller(a, b)` վերադարձնում է փոքրը (`if`-ով)։ Տպիր `smaller(8, 3)`։
+> => 3
+sol:
+function smaller(a, b) {
+  if (a < b) {
+    return a;
+  }
+  return b;
+}
+console.log(smaller(8, 3));
+end
+@ Էմոջի ըստ եղանակի
+`weatherEmoji(w)`՝ «արև»՝ ☀️, «անձրև»՝ 🌧️, այլապես՝ ☁️։ Տպիր 3 կանչ։
+> => ☀️ | 🌧️ | ☁️
+sol:
+function weatherEmoji(w) {
+  if (w === "արև") {
+    return "☀️";
+  } else if (w === "անձրև") {
+    return "🌧️";
+  }
+  return "☁️";
+}
+console.log(weatherEmoji("արև"));
+console.log(weatherEmoji("անձրև"));
+console.log(weatherEmoji("ձյուն"));
+end
+@ Տողի կրկնություն
+`repeat(text, n)` վերադարձնում է `text`-ը n անգամ կցված։ Տպիր `repeat("ha", 3)`։
+> => hahaha
+sol:
+function repeat(text, n) {
+  let s = "";
+  for (let i = 0; i < n; i++) {
+    s += text;
+  }
+  return s;
+}
+console.log(repeat("ha", 3));
+end
+@ Զանգվածի միջին
+`average(arr)` վերադարձնում է միջինը։ Տպիր `average([4, 6, 8])`։
+> => 6
+sol:
+function average(arr) {
+  let s = 0;
+  arr.forEach(function (x) {
+    s += x;
+  });
+  return s / arr.length;
+}
+console.log(average([4, 6, 8]));
+end
+@ Ամենափոքրը զանգվածում
+`minOf(arr)` վերադարձնում է ամենափոքր տարրը։ Տպիր `minOf([9, 2, 7])`։
+> => 2
+sol:
+function minOf(arr) {
+  let m = arr[0];
+  for (let i = 1; i < arr.length; i++) {
+    if (arr[i] < m) {
+      m = arr[i];
+    }
+  }
+  return m;
+}
+console.log(minOf([9, 2, 7]));
+end
+@ Քանի՞ անգամ կա
+`countOf(arr, x)` վերադարձնում է, քանի անգամ կա x-ը։ Տպիր `countOf(["ա", "բ", "ա"], "ա")`։
+> => 2
+sol:
+function countOf(arr, x) {
+  let c = 0;
+  arr.forEach(function (y) {
+    if (y === x) {
+      c++;
+    }
+  });
+  return c;
+}
+console.log(countOf(["ա", "բ", "ա"], "ա"));
+end
+@ Կա՞ զանգվածում
+`has(arr, x)` վերադարձնում է `true`, եթե x-ը կա։ Տպիր `has([1, 2, 3], 2)` և `has([1, 2, 3], 5)`։
+> => true | false
+sol:
+function has(arr, x) {
+  for (let i = 0; i < arr.length; i++) {
+    if (arr[i] === x) {
+      return true;
+    }
+  }
+  return false;
+}
+console.log(has([1, 2, 3], 2));
+console.log(has([1, 2, 3], 5));
+end
+@ Ֆունկցիայի արդյունքը փոփոխականում
+`square(n)` և `const s = square(6)`։ Տպիր `s + 1`։
+> => 37
+sol:
+function square(n) {
+  return n * n;
+}
+const s = square(6);
+console.log(s + 1);
+end
+@ Ֆունկցիա ֆունկցիայի արդյունքով
+`double(n)` և `addOne(n)`։ Տպիր `addOne(double(5))` և `double(addOne(5))`։
+> => 11 | 12
+sol:
+function double(n) {
+  return n * 2;
+}
+function addOne(n) {
+  return n + 1;
+}
+console.log(addOne(double(5)));
+console.log(double(addOne(5)));
+end
+@ Զգացմունքի տեքստ
+`mood(score)`՝ ≥8՝ «😄», ≥5՝ «🙂», այլապես՝ «😟»։ Հարցրու գնահատական և տպիր։
+> 9 => 😄
+> 6 => 🙂
+> 2 => 😟
+sol:
+function mood(score) {
+  if (score >= 8) {
+    return "😄";
+  }
+  if (score >= 5) {
+    return "🙂";
+  }
+  return "😟";
+}
+console.log(mood(Number(prompt("Գնահատական"))));
+end
+@ Կոճակի HTML
+`button(label)` վերադարձնում է `<button>label</button>` տեքստը։ Էջում գրիր 2 կոճակ։
+> => <button>Այո</button> | <button>Ոչ</button>
+sol:
+function button(label) {
+  return `<button>${label}</button>`;
+}
+document.write(button("Այո") + "<br>");
+document.write(button("Ոչ"));
+end
+@ Ցիկլ ֆունկցիայով
+`isDiv3(n)` վերադարձնում է `true`, եթե 3-ի բաժանվում է։ Ցիկլով 1-ից 12 տպիր այն թվերը, որոնց համար `isDiv3`-ը `true` է։
+> => 3 | 6 | 9 | 12
+sol:
+function isDiv3(n) {
+  return n % 3 === 0;
+}
+for (let i = 1; i <= 12; i++) {
+  if (isDiv3(i)) {
+    console.log(i);
+  }
+}
+end
+@ Լրացրու ֆունկցիան [kind:Լրացրու բացերը]
+Լրացրու, որ `cube(3)`-ը տպի 27։
+code:
+___ cube(n) {
+  ___ n * n * n;
+}
+console.log(___(3));
+end
+> => 27
+sol:
+function cube(n) {
+  return n * n * n;
+}
+console.log(cube(3));
+end
+@ Լրացրու պարամետրերը [kind:Լրացրու բացերը]
+Լրացրու, որ տպի «Լիլիթ — 11»։
+code:
+function card(___, ___) {
+  return `${name} — ${age}`;
+}
+console.log(card(___, 11));
+end
+> => Լիլիթ — 11
+sol:
+function card(name, age) {
+  return `${name} — ${age}`;
+}
+console.log(card("Լիլիթ", 11));
+end
+# medium
+@ Տոմսի գին ֆունկցիայով
+`ticketPrice(age)`՝ <6՝ 0, <18՝ 500, ≥65՝ 300, այլապես՝ 1000։ Հարցրու 3 տարիք և տպիր ընդհանուրը։
+> 5 | 12 | 40 => 1500
+sol:
+function ticketPrice(age) {
+  if (age < 6) {
+    return 0;
+  }
+  if (age < 18) {
+    return 500;
+  }
+  if (age >= 65) {
+    return 300;
+  }
+  return 1000;
+}
+let total = 0;
+for (let i = 0; i < 3; i++) {
+  total += ticketPrice(Number(prompt("Տարիք")));
+}
+console.log(total);
+end
+@ Գնահատականների ֆիլտր
+`passed(scores, min)` վերադարձնում է նոր զանգված min-ից ոչ փոքր միավորներով։ Տպիր `passed([40, 70, 55, 90], 60)`։
+> => [70, 90]
+sol:
+function passed(scores, min) {
+  const out = [];
+  scores.forEach(function (s) {
+    if (s >= min) {
+      out.push(s);
+    }
+  });
+  return out;
+}
+console.log(passed([40, 70, 55, 90], 60));
+end
+@ Բառի ձայնավորները
+`vowels(letters)` ստանում է տառերի զանգված և վերադարձնում ձայնավորների («ա», «ե», «ի», «ո», «է») քանակը։ Տպիր `vowels(["կ", "ա", "տ", "ո", "ւ"])`։
+> => 2
+sol:
+function vowels(letters) {
+  let c = 0;
+  letters.forEach(function (l) {
+    if (l === "ա" || l === "ե" || l === "ի" || l === "ո" || l === "է") {
+      c++;
+    }
+  });
+  return c;
+}
+console.log(vowels(["կ", "ա", "տ", "ո", "ւ"]));
+end
+@ Ամենաշատ միավորի խաղացող
+`best(names, scores)` վերադարձնում է ամենաշատ միավոր ունեցողի անունը։ Տպիր `best(["Աննա", "Գոռ", "Մարի"], [7, 12, 9])`։
+> => Գոռ
+sol:
+function best(names, scores) {
+  let b = 0;
+  for (let i = 1; i < scores.length; i++) {
+    if (scores[i] > scores[b]) {
+      b = i;
+    }
+  }
+  return names[b];
+}
+console.log(best(["Աննա", "Գոռ", "Մարի"], [7, 12, 9]));
+end
+@ Թվի աստիճան ցիկլով
+`power(base, exp)` վերադարձնում է `base`-ը `exp` աստիճան՝ ցիկլով (առանց Math)։ Տպիր `power(2, 10)` և `power(5, 3)`։
+> => 1024 | 125
+sol:
+function power(base, exp) {
+  let r = 1;
+  for (let i = 0; i < exp; i++) {
+    r *= base;
+  }
+  return r;
+}
+console.log(power(2, 10));
+console.log(power(5, 3));
+end
+@ Ռոմեական թվեր 1-10
+`roman(n)` վերադարձնում է 1-10 թվերի ռոմեական գրությունը (if-երով)։ Տպիր `roman(4)`, `roman(9)`։
+> => IV | IX
+sol:
+function roman(n) {
+  const r = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
+  return r[n];
+}
+console.log(roman(4));
+console.log(roman(9));
+end
+@ Ժամացույցի տեքստ
+`clock(minutes)` վերադարձնում է «2:05» ձևաչափ (րոպեները՝ 2 նիշով)։ Տպիր `clock(125)`, `clock(61)`, `clock(30)`։
+> => 2:05 | 1:01 | 0:30
+sol:
+function clock(minutes) {
+  const h = (minutes - minutes % 60) / 60;
+  const m = minutes % 60;
+  if (m < 10) {
+    return `${h}:0${m}`;
+  }
+  return `${h}:${m}`;
+}
+console.log(clock(125));
+console.log(clock(61));
+console.log(clock(30));
+end
+@ Բաժանարարների քանակ
+`divisors(n)` վերադարձնում է բաժանարարների քանակը։ Ցիկլով տպիր 1-10 թվերից նրանք, որոնք ունեն ճիշտ 2 բաժանարար (պարզ)։
+> => 2 | 3 | 5 | 7
+sol:
+function divisors(n) {
+  let c = 0;
+  for (let i = 1; i <= n; i++) {
+    if (n % i === 0) {
+      c++;
+    }
+  }
+  return c;
+}
+for (let i = 1; i <= 10; i++) {
+  if (divisors(i) === 2) {
+    console.log(i);
+  }
+}
+end
+@ Զանգվածի շրջում ֆունկցիայով
+`reversed(arr)` վերադարձնում է նոր զանգված հակառակ կարգով։ Տպիր `reversed([1, 2, 3])` և ստուգիր, որ սկզբնականը չի փոխվել։
+> => [3, 2, 1] | [1, 2, 3]
+sol:
+function reversed(arr) {
+  const out = [];
+  for (let i = arr.length - 1; i >= 0; i--) {
+    out.push(arr[i]);
+  }
+  return out;
+}
+const a = [1, 2, 3];
+console.log(reversed(a));
+console.log(a);
+end
+@ Տեքստի շրջանակ
+`frame(text)` տպում է տեքստը «*»-երի շրջանակում (վերև և ներքև տողերը տեքստի երկարությունից 4-ով երկար)։ Կանչիր `frame("Բարև")`։
+> => ******** | * Բարև * | ********
+sol:
+function frame(text) {
+  let line = "";
+  for (let i = 0; i < text.length + 4; i++) {
+    line += "*";
+  }
+  console.log(line);
+  console.log(`* ${text} *`);
+  console.log(line);
+}
+frame("Բարև");
+end
+# extra
+@ Ի՞նչ է վերադարձնում [kind:Գուշակիր արդյունքը]
+Գրիր, ինչ կտպի։
+code:
+function f(x) {
+  if (x > 5) {
+    return "մեծ";
+  }
+  console.log("ստուգում");
+  return x * 2;
+}
+console.log(f(10));
+console.log(f(3));
+console.log(f(f(4)));
+end
+@ Ֆունկցիան ոչինչ չի տալիս [kind:Գտիր սխալը]
+Կոդը պետք է տպի 25։ Գտիր 4 սխալը։
+code:
+function square(n)
+  n * n;
+}
+const r = square;
+console.log(Square(5));
+end
+sol:
+function square(n) {
+  return n * n;
+}
+const r = square(5);
+console.log(r);
+end
+> => 25
+@ Ռոբոտ-խոհարար [kind:Մինի խաղ]
+Գրիր ֆունկցիաներ `cut(food)`, `boil(food)`, `serve(food)`, որոնք վերադարձնում են «կտրատված X», «եփած X», «🍽️ X»։ Ընկերոջդ հետ կազմեք ճաշ ֆունկցիաները իրար մեջ կանչելով։
+> => 🍽️ եփած կտրատված կարտոֆիլ
+sol:
+function cut(food) {
+  return `կտրատված ${food}`;
+}
+function boil(food) {
+  return `եփած ${food}`;
+}
+function serve(food) {
+  return `🍽️ ${food}`;
+}
+console.log(serve(boil(cut("կարտոֆիլ"))));
+end
+@ Ֆունկցիաների մրցույթ [kind:Արագության մրցույթ] [min:6]
+Ո՞վ ամենաարագը կգրի 3 ֆունկցիա՝ `sum(arr)`, `max(arr)`, `countEven(arr)`։ Տպիր դրանք `[3, 8, 5, 10]`-ի համար։
+> => 26 | 10 | 2
+sol:
+function sum(arr) {
+  let s = 0;
+  arr.forEach(function (x) {
+    s += x;
+  });
+  return s;
+}
+function max(arr) {
+  let m = arr[0];
+  arr.forEach(function (x) {
+    if (x > m) {
+      m = x;
+    }
+  });
+  return m;
+}
+function countEven(arr) {
+  let c = 0;
+  arr.forEach(function (x) {
+    if (x % 2 === 0) {
+      c++;
+    }
+  });
+  return c;
+}
+const a = [3, 8, 5, 10];
+console.log(sum(a));
+console.log(max(a));
+console.log(countEven(a));
+end
+@ Իմ ֆունկցիաների գրադարանը [kind:Ազատ թեմա]
+Ստեղծիր 5 օգտակար ֆունկցիա քո խաղի համար (վնաս, բուժում, մակարդակ, մրցանակ, հաշիվ) և ցույց տուր, թե ինչպես են աշխատում միասին։

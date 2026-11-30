@@ -1,0 +1,325 @@
+# easy
+@ Կոնսոլի բարև
+`console.log`-ով տպիր «Բարև կոնսոլ 👋»։
+> => Բարև կոնսոլ 👋
+sol:
+console.log("Բարև կոնսոլ 👋");
+end
+@ Երեք արժեք մեկ տողում
+`console.log`-ով մեկ տողում տպիր «Տարիք», 10 և true (ստորակետներով)։
+> => Տարիք 10 true
+sol:
+console.log("Տարիք", 10, true);
+end
+@ Հաշվարկ կոնսոլում
+Տպիր 36 / 4 և 36 % 5 կոնսոլում։
+> => 9 | 1
+sol:
+console.log(36 / 4);
+console.log(36 % 5);
+end
+@ const պիցցա
+`const slices = 8`։ Տպիր, քանի կտոր կստանա 4 հոգին։
+> => 2
+sol:
+const slices = 8;
+console.log(slices / 4);
+end
+@ const և let միասին
+`const price = 500` և `let count = 2`։ `count`-ը դարձրու 5 և տպիր ընդհանուր գինը։
+> => 2500
+sol:
+const price = 500;
+let count = 2;
+count = 5;
+console.log(price * count);
+end
+@ Template ողջույն
+Հարցրու անուն և template literal-ով տպիր «Բարև, Աննա! Լավ օր» (`${name}` template literal-ի մեջ)։
+> Աննա => Բարև, Աննա! Լավ օր
+sol:
+const name = prompt("Անուն");
+console.log(`Բարև, ${name}! Լավ օր`);
+end
+@ Template հաշվարկ
+`a = 6`, `b = 7`։ Template-ով տպիր «6 × 7 = 42»։
+> => 6 × 7 = 42
+sol:
+const a = 6;
+const b = 7;
+console.log(`${a} × ${b} = ${a * b}`);
+end
+@ Template փակագծերով
+`const price = 700`, `const count = 3`։ Template-ով տպիր «Գինը՝ 2100 ֏ (3 հատ)»։
+> => Գինը՝ 2100 ֏ (3 հատ)
+sol:
+const price = 700;
+const count = 3;
+console.log(`Գինը՝ ${price * count} ֏ (${count} հատ)`);
+end
+@ typeof թիվ
+Տպիր `typeof 3.14`։
+> => number
+sol:
+console.log(typeof 3.14);
+end
+@ typeof բառ
+Տպիր `typeof "true"` և `typeof true`։ Ո՞րն է տարբերությունը։
+> => string | boolean
+sol:
+console.log(typeof "true");
+console.log(typeof true);
+end
+@ typeof Number-ից հետո
+Հարցրու թիվ։ Տպիր `typeof`-ը `Number`-ից առաջ և հետո։
+> 5 => string | number
+sol:
+const t = prompt("Թիվ");
+console.log(typeof t);
+console.log(typeof Number(t));
+end
+@ undefined
+Ստեղծիր `let gift;` (առանց արժեքի) և տպիր այն ու նրա `typeof`-ը։
+> => undefined | undefined
+sol:
+let gift;
+console.log(gift);
+console.log(typeof gift);
+end
+@ Մեկնաբանված կոդ
+Տպիր «Ա», «Բ», «Գ», բայց «Բ»-ի տողը մեկնաբանության մեջ դիր (`//`)։
+> => Ա | Գ
+sol:
+console.log("Ա");
+// console.log("Բ");
+console.log("Գ");
+end
+@ Բազմատող մեկնաբանություն
+3 տողանի `/* */` մեկնաբանությամբ նկարագրիր ծրագիրը, հետո տպիր «Աշխատում եմ»։
+> => Աշխատում եմ
+sol:
+/*
+Սա իմ ծրագիրն է
+Այն տպում է մեկ բառ
+Հեղինակ՝ ես
+*/
+console.log("Աշխատում եմ");
+end
+@ NaN
+Տպիր `Number("կատու")`։ Ի՞նչ է NaN-ը։
+> => NaN
+sol:
+console.log(Number("կատու"));
+end
+@ Ժամանակը template-ով
+`hours = 2`, `minutes = 30`։ Տպիր «Ֆիլմը տևում է 150 րոպե» (հաշվիր `${}`-ի ներսում)։
+> => Ֆիլմը տևում է 150 րոպե
+sol:
+const hours = 2;
+const minutes = 30;
+console.log(`Ֆիլմը տևում է ${hours * 60 + minutes} րոպե`);
+end
+@ Կոնսոլ և ալերտ
+Հարցրու անունը։ Կոնսոլում տպիր «Մուտք՝ Գոռ», իսկ ալերտով ասա «Բարև, Գոռ»։
+> Գոռ => Մուտք՝ Գոռ | Բարև, Գոռ
+sol:
+const name = prompt("Անուն");
+console.log(`Մուտք՝ ${name}`);
+alert(`Բարև, ${name}`);
+end
+@ Համեմատումներ կոնսոլում
+Տպիր `5 > 3`, `5 < 3`, `5 == "5"`։
+> => true | false | true
+sol:
+console.log(5 > 3);
+console.log(5 < 3);
+console.log(5 == "5");
+end
+@ Մակերես template-ով
+Հարցրու քառակուսու կողմը և տպիր «Մակերեսը՝ 49, պարագիծը՝ 28»։
+> 7 => Մակերեսը՝ 49, պարագիծը՝ 28
+sol:
+const a = Number(prompt("Կողմ"));
+console.log(`Մակերեսը՝ ${a * a}, պարագիծը՝ ${a * 4}`);
+end
+@ Տիպերի ցուցակ
+Տպիր `typeof`-ը հետևյալների՝ `10`, `"10"`, `false`, `undefined`։
+> => number | string | boolean | undefined
+sol:
+console.log(typeof 10);
+console.log(typeof "10");
+console.log(typeof false);
+console.log(typeof undefined);
+end
+@ Լրացրու template-ը [kind:Լրացրու բացերը]
+Լրացրու, որ տպվի «Աննան 12 տարեկան է»։
+code:
+const name = "Աննա";
+___ age = 12;
+console.log(___${name}ն ___ տարեկան է___);
+end
+> => Աննան 12 տարեկան է
+sol:
+const name = "Աննա";
+const age = 12;
+console.log(`${name}ն ${age} տարեկան է`);
+end
+@ Լրացրու typeof-ը [kind:Լրացրու բացերը]
+Լրացրու, որ տպվի «string» և «number»։
+code:
+const x = prompt("Թիվ");
+console.log(___ x);
+console.log(typeof ___(x));
+end
+> 3 => string | number
+sol:
+const x = prompt("Թիվ");
+console.log(typeof x);
+console.log(typeof Number(x));
+end
+# medium
+@ Կտրոն template-ով
+Հարցրու ապրանքի անունը, գինը և քանակը։ Template-ով տպիր 2 տող՝ «Ապրանք՝ մատիտ x3» և «Գումար՝ 600 դրամ»։
+> մատիտ | 200 | 3 => Ապրանք՝ մատիտ x3 | Գումար՝ 600 դրամ
+sol:
+const item = prompt("Ապրանք");
+const price = Number(prompt("Գին"));
+const count = Number(prompt("Քանակ"));
+console.log(`Ապրանք՝ ${item} x${count}`);
+console.log(`Գումար՝ ${price * count} դրամ`);
+end
+@ Տարիքը օրերով
+Հարցրու տարիքը։ Template-ով տպիր տարիքը ամիսներով, շաբաթներով և օրերով (365)։
+> 10 => 120 ամիս | 520 շաբաթ | 3650 օր
+sol:
+const age = Number(prompt("Տարիք"));
+console.log(`${age * 12} ամիս`);
+console.log(`${age * 52} շաբաթ`);
+console.log(`${age * 365} օր`);
+end
+@ Գնահատականների միջինը
+Հարցրու 3 գնահատական։ Տպիր միջինը և նրա `typeof`-ը։
+> 8 | 9 | 10 => 9 | number
+sol:
+const a = Number(prompt("1"));
+const b = Number(prompt("2"));
+const c = Number(prompt("3"));
+const avg = (a + b + c) / 3;
+console.log(avg);
+console.log(typeof avg);
+end
+@ Խաղացողի պրոֆիլ
+Հարցրու մականունը և մակարդակը։ Template-ով տպիր 3 տող՝ «👤 Fox», «⭐ Մակարդակ 7», «🎯 Մինչև 10-ը մնաց 3»։
+> Fox | 7 => 👤 Fox | ⭐ Մակարդակ 7 | 🎯 Մինչև 10-ը մնաց 3
+sol:
+const nick = prompt("Մականուն");
+const lvl = Number(prompt("Մակարդակ"));
+console.log(`👤 ${nick}`);
+console.log(`⭐ Մակարդակ ${lvl}`);
+console.log(`🎯 Մինչև 10-ը մնաց ${10 - lvl}`);
+end
+@ Էջում և կոնսոլում
+Հարցրու գույնը։ Էջում գրիր `<h2>`-ով «Իմ գույնը՝ կապույտ», իսկ կոնսոլում՝ գույնի տառերի քանակը չէ, այլ `typeof`-ը։
+> կապույտ => <h2>Իմ գույնը՝ կապույտ</h2> | string
+sol:
+const c = prompt("Գույն");
+document.write(`<h2>Իմ գույնը՝ ${c}</h2><br>`);
+console.log(typeof c);
+end
+@ Ճանապարհի ժամանակը
+Հարցրու հեռավորությունը (կմ) և արագությունը (կմ/ժ)։ Template-ով տպիր «Կհասնես 2 ժամ հետո» և «Դա 120 րոպե է»։
+> 160 | 80 => Կհասնես 2 ժամ հետո | Դա 120 րոպե է
+sol:
+const km = Number(prompt("Կմ"));
+const speed = Number(prompt("Արագություն"));
+const h = km / speed;
+console.log(`Կհասնես ${h} ժամ հետո`);
+console.log(`Դա ${h * 60} րոպե է`);
+end
+@ Ուղղիր տիպերը
+Հարցրու 2 թիվ։ Տպիր սխալ գումարը (առանց Number), հետո ճիշտը (Number-ով)։
+> 4 | 5 => 45 | 9
+sol:
+const a = prompt("a");
+const b = prompt("b");
+console.log(a + b);
+console.log(Number(a) + Number(b));
+end
+@ Ֆուտբոլի հաշվետախտակ
+`const home = "Արարատ"`, `const guest = "Փյունիկ"`։ Հարցրու գոլերը։ Տպիր «Արարատ 2 : 1 Փյունիկ» և «Գոլեր ընդամենը՝ 3»։
+> 2 | 1 => Արարատ 2 : 1 Փյունիկ | Գոլեր ընդամենը՝ 3
+sol:
+const home = "Արարատ";
+const guest = "Փյունիկ";
+const a = Number(prompt("Տանտեր"));
+const b = Number(prompt("Հյուր"));
+console.log(`${home} ${a} : ${b} ${guest}`);
+console.log(`Գոլեր ընդամենը՝ ${a + b}`);
+end
+@ Քայլեր կիլոմետրերով
+Հարցրու, քանի քայլ արեցիր այսօր։ 1 քայլ = 0.7 մ։ Տպիր մետրերը և կիլոմետրերը։
+> 10000 => 7000 մ | 7 կմ
+sol:
+const steps = Number(prompt("Քայլեր"));
+const m = steps * 0.7;
+console.log(`${m} մ`);
+console.log(`${m / 1000} կմ`);
+end
+@ Գաղտնի հաղորդագրություն
+Հարցրու 3 բառ։ Template-ով տպիր դրանք հակառակ հերթականությամբ մեկ տողում։
+> մեկ | երկու | երեք => երեք երկու մեկ
+sol:
+const a = prompt("1");
+const b = prompt("2");
+const c = prompt("3");
+console.log(`${c} ${b} ${a}`);
+end
+# extra
+@ Ի՞նչ կտպի կոնսոլը [kind:Գուշակիր արդյունքը]
+Գրիր, ինչ կտպի ամեն տողը։
+code:
+const a = "2";
+const b = 3;
+console.log(a * b);
+console.log(a + b);
+console.log(`${a}${b}`);
+console.log(typeof (a * b));
+console.log(typeof `${b}`);
+end
+@ Կոնսոլի սխալները [kind:Գտիր սխալը]
+Այս կոդը կոնսոլում կարմիր սխալներ է տալիս։ Գտիր 4 սխալը։
+code:
+const name = "Լևոն";
+name = "Արամ";
+console.log(`Բարև, ${nmae}`);
+console.log("Տարիք՝ ${age}");
+consol.log("Վերջ");
+end
+sol:
+let name = "Լևոն";
+name = "Արամ";
+const age = 11;
+console.log(`Բարև, ${name}`);
+console.log(`Տարիք՝ ${age}`);
+console.log("Վերջ");
+end
+> => Բարև, Արամ | Տարիք՝ 11 | Վերջ
+@ Կոնսոլային հանելուկ [kind:Մինի խաղ]
+Գրիր 5 հանելուկ (`const`-ներով պատասխաններ)։ Կոնսոլում տպիր հանելուկը, իսկ պատասխանը՝ `/* */` մեկնաբանության մեջ։ Ընկերդ գուշակում է, հետո բացում ես մեկնաբանությունը։
+sol:
+const q1 = "Ոտքեր չունի, բայց գնում է";
+console.log(q1);
+/* const a1 = "ժամացույց"; */
+end
+>> => Ոտքեր չունի, բայց գնում է
+@ Template մրցույթ [kind:Արագության մրցույթ] [min:4]
+Ո՞վ ամենաարագը կգրի։ Հարցրու անուն և 2 թիվ։ Մեկ template-ով տպիր «Աննա, 3 + 4 = 7, իսկ 3 × 4 = 12»։
+> Աննա | 3 | 4 => Աննա, 3 + 4 = 7, իսկ 3 × 4 = 12
+sol:
+const n = prompt("Անուն");
+const a = Number(prompt("a"));
+const b = Number(prompt("b"));
+console.log(`${n}, ${a} + ${b} = ${a + b}, իսկ ${a} × ${b} = ${a * b}`);
+end
+@ Իմ կոնսոլային քարտը [kind:Ազատ թեմա]
+Ստեղծիր քո «անձնագիրը» կոնսոլում՝ `const`-ներ, template literal-ներ, էմոջիներ և գոնե մեկ հաշվարկ։

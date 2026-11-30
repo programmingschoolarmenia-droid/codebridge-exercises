@@ -1,0 +1,423 @@
+# easy
+@ Գրառում համարով
+Ինփութ և «Բերել» կոճակ։ Բեր `posts/` + համարը և `h3`-ում ցույց տուր վերնագիրը։
+html:
+<input>
+<button>Բերել</button>
+<h3></h3>
+end
+api: https://jsonplaceholder.typicode.com/posts/7 => {"id":7,"title":"magnam facilis"}
+sol:
+document.querySelector("button").onclick = async () => {
+  const id = document.querySelector("input").value;
+  const p = await (await fetch(`https://jsonplaceholder.typicode.com/posts/${id}`)).json();
+  document.querySelector("h3").innerHTML = p.title;
+};
+end
+test:
+type("input", "7");
+click("button");
+await flush();
+eq($("h3").innerHTML, "magnam facilis");
+end
+@ Ձևով որոնում
+Ձև (`submit`) պոկեմոնի անունով։ Ցույց տուր նրա նկարը։
+html:
+<form><input><button>🔍</button></form>
+<img width="120" alt="">
+end
+api: https://pokeapi.co/api/v2/pokemon/eevee => {"name":"eevee","sprites":{"front_default":"eevee.png"}}
+sol:
+document.querySelector("form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const name = document.querySelector("input").value;
+  const p = await (await fetch(`https://pokeapi.co/api/v2/pokemon/${name}`)).json();
+  document.querySelector("img").src = p.sprites.front_default;
+});
+end
+test:
+type("input", "eevee");
+submit("form");
+await flush();
+ok($("img").src.endsWith("eevee.png"), "նկարը չկա");
+end
+@ Չգտնված պոկեմոն
+Նույն ձևը, բայց եթե `r.ok` չէ, `p`-ում «Չկա այդպիսին 🤷»։
+html:
+<form><input><button>🔍</button></form>
+<p></p>
+end
+api: https://pokeapi.co/api/v2/pokemon/abc => {"__status":404}
+sol:
+document.querySelector("form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const r = await fetch(`https://pokeapi.co/api/v2/pokemon/${document.querySelector("input").value}`);
+  document.querySelector("p").innerHTML = r.ok ? "Գտնվեց" : "Չկա այդպիսին 🤷";
+});
+end
+test:
+type("input", "abc");
+submit("form");
+await flush();
+eq($("p").innerHTML, "Չկա այդպիսին 🤷");
+end
+@ Ցեղատեսակի ընտրություն
+`select` (husky, pug, beagle)։ Ընտրելիս բեր `https://dog.ceo/api/breed/{breed}/images/random`։
+html:
+<select><option>husky</option><option>pug</option><option>beagle</option></select>
+<img width="200" alt="">
+end
+api: https://dog.ceo/api/breed/pug/images/random => {"message":"pug.jpg","status":"success"}
+sol:
+const s = document.querySelector("select");
+s.addEventListener("change", async () => {
+  const d = await (await fetch(`https://dog.ceo/api/breed/${s.value}/images/random`)).json();
+  document.querySelector("img").src = d.message;
+});
+end
+test:
+type("select", "pug");
+await flush();
+ok($("img").src.endsWith("pug.jpg"), "նկարը չփոխվեց");
+end
+@ Հաջորդ օգտատեր
+«→» կոճակը բերում է հաջորդ օգտատիրոջը (`users/1`, `users/2`...) և ցույց տալիս անունը։
+html:
+<h2></h2>
+<button>→</button>
+end
+api: https://jsonplaceholder.typicode.com/users/1 => {"id":1,"name":"Leanne"}
+api: https://jsonplaceholder.typicode.com/users/2 => {"id":2,"name":"Ervin"}
+sol:
+let id = 0;
+document.querySelector("button").onclick = async () => {
+  id++;
+  const u = await (await fetch(`https://jsonplaceholder.typicode.com/users/${id}`)).json();
+  document.querySelector("h2").innerHTML = u.name;
+};
+end
+test:
+click("button");
+await flush();
+eq($("h2").innerHTML, "Leanne");
+click("button");
+await flush();
+eq($("h2").innerHTML, "Ervin");
+end
+@ Անջատվող կոճակ բեռնման ժամանակ
+Կոճակը սեղմելիս դառնում է `disabled` և «⏳», իսկ պատասխանից հետո նորից միանում է։
+html:
+<button>Բեռնել</button>
+<p></p>
+end
+api: https://catfact.ninja/fact => {"fact":"Cats sleep a lot."}
+sol:
+const b = document.querySelector("button");
+b.onclick = async () => {
+  b.disabled = true;
+  b.innerHTML = "⏳";
+  const d = await (await fetch("https://catfact.ninja/fact")).json();
+  document.querySelector("p").innerHTML = d.fact;
+  b.disabled = false;
+  b.innerHTML = "Բեռնել";
+};
+end
+test:
+click("button");
+ok($("button").disabled, "կոճակը չանջատվեց");
+await flush();
+ok(!$("button").disabled, "կոճակը չմիացավ");
+eq($("p").innerHTML, "Cats sleep a lot.");
+end
+@ Արված և չարված
+`todos?userId=2`։ Կատարվածները `li` ✅-ով, մյուսները ⬜-ով։
+html:
+<ul></ul>
+end
+api: https://jsonplaceholder.typicode.com/todos?userId=2 => [{"id":1,"title":"Ա","completed":true},{"id":2,"title":"Բ","completed":false}]
+sol:
+fetch("https://jsonplaceholder.typicode.com/todos?userId=2")
+  .then((r) => r.json())
+  .then((list) => {
+    list.forEach((t) => {
+      const li = document.createElement("li");
+      li.innerHTML = `${t.completed ? "✅" : "⬜"} ${t.title}`;
+      document.querySelector("ul").appendChild(li);
+    });
+  });
+end
+test:
+await flush();
+eq($$("li").map((l) => l.innerHTML).join("|"), "✅ Ա|⬜ Բ");
+end
+@ Լրացրու որոնումը [kind:Լրացրու բացերը]
+Լրացրու, որ Enter-ով որոնի օգտատիրոջը id-ով։
+code:
+const inp = document.querySelector("input");
+inp.addEventListener("keydown", async (e) => {
+  if (e.key !== "___") return;
+  const u = await (await ___(`https://jsonplaceholder.typicode.com/users/${inp.___}`)).json();
+  document.querySelector("p").innerHTML = u.___;
+});
+end
+html:
+<input>
+<p></p>
+end
+api: https://jsonplaceholder.typicode.com/users/3 => {"id":3,"name":"Clementine"}
+sol:
+const inp = document.querySelector("input");
+inp.addEventListener("keydown", async (e) => {
+  if (e.key !== "Enter") return;
+  const u = await (await fetch(`https://jsonplaceholder.typicode.com/users/${inp.value}`)).json();
+  document.querySelector("p").innerHTML = u.name;
+});
+end
+test:
+type("input", "3");
+key("Enter", "keydown", $("input"));
+await flush();
+eq($("p").innerHTML, "Clementine");
+end
+# medium
+@ Ֆիլտր բեռնված տվյալներում
+Բեր `users` և ցույց տուր `li`-երով։ Ինփութում գրելիս ցույց տուր միայն այն անունները, որոնք պարունակում են գրածը։
+html:
+<input>
+<ul></ul>
+end
+api: https://jsonplaceholder.typicode.com/users => [{"id":1,"name":"Leanne"},{"id":2,"name":"Ervin"},{"id":3,"name":"Clementine"}]
+sol:
+let users = [];
+function show() {
+  const q = document.querySelector("input").value;
+  const ul = document.querySelector("ul");
+  ul.innerHTML = "";
+  users.forEach((u) => {
+    if (u.name.includes(q)) {
+      const li = document.createElement("li");
+      li.innerHTML = u.name;
+      ul.appendChild(li);
+    }
+  });
+}
+fetch("https://jsonplaceholder.typicode.com/users")
+  .then((r) => r.json())
+  .then((d) => {
+    users = d;
+    show();
+  });
+document.querySelector("input").addEventListener("input", show);
+end
+test:
+await flush();
+eq($$("li").length, 3);
+type("input", "e");
+eq($$("li").length, 2);
+type("input", "Er");
+eq($$("li").length, 1);
+end
+@ Էջերով հերոսներ
+Rick & Morty `character?page=1` և `page=2`։ «Հաջորդ էջ» կոճակ, `h4`-ում «Էջ 2», և հերոսների անունները։
+html:
+<h4>Էջ 1</h4>
+<ul></ul>
+<button>Հաջորդ էջ</button>
+end
+api: https://rickandmortyapi.com/api/character?page=1 => {"results":[{"id":1,"name":"Rick"}]}
+api: https://rickandmortyapi.com/api/character?page=2 => {"results":[{"id":21,"name":"Aqua Morty"}]}
+sol:
+let page = 1;
+async function load() {
+  const d = await (await fetch(`https://rickandmortyapi.com/api/character?page=${page}`)).json();
+  document.querySelector("h4").innerHTML = `Էջ ${page}`;
+  const ul = document.querySelector("ul");
+  ul.innerHTML = "";
+  d.results.forEach((c) => {
+    const li = document.createElement("li");
+    li.innerHTML = c.name;
+    ul.appendChild(li);
+  });
+}
+load();
+document.querySelector("button").onclick = () => {
+  page++;
+  load();
+};
+end
+test:
+await flush();
+eq($("li").innerHTML, "Rick");
+click("button");
+await flush();
+eq($("h4").innerHTML, "Էջ 2");
+eq($("li").innerHTML, "Aqua Morty");
+end
+@ Երկու պոկեմոնի մարտ
+Բեր 2 պոկեմոն (`pikachu`, `bulbasaur`)՝ `stats[0].base_stat` (HP)։ Ցույց տուր, ով ունի ավելի շատ HP։
+html:
+<h2></h2>
+end
+api: https://pokeapi.co/api/v2/pokemon/pikachu => {"name":"pikachu","stats":[{"base_stat":35}]}
+api: https://pokeapi.co/api/v2/pokemon/bulbasaur => {"name":"bulbasaur","stats":[{"base_stat":45}]}
+sol:
+async function get(name) {
+  return (await fetch(`https://pokeapi.co/api/v2/pokemon/${name}`)).json();
+}
+async function battle() {
+  const a = await get("pikachu");
+  const b = await get("bulbasaur");
+  const w = a.stats[0].base_stat > b.stats[0].base_stat ? a : b;
+  document.querySelector("h2").innerHTML = `🏆 ${w.name}`;
+}
+battle();
+end
+test:
+await flush();
+eq($("h2").innerHTML, "🏆 bulbasaur");
+end
+@ Ընտրյալ գրառումներ պահվող
+Բեր 3 գրառում (`posts?_limit=3`)։ Ամեն մեկի կողքին ⭐ կոճակ, որը id-ն պահում է `localStorage`-ում։ Թարմացնելուց հետո ընտրվածները ⭐-ով են, մյուսները ☆-ով։
+html:
+<ul></ul>
+end
+api: https://jsonplaceholder.typicode.com/posts?_limit=3 => [{"id":1,"title":"Ա"},{"id":2,"title":"Բ"},{"id":3,"title":"Գ"}]
+sol:
+let favs = JSON.parse(localStorage.getItem("favs")) || [];
+fetch("https://jsonplaceholder.typicode.com/posts?_limit=3")
+  .then((r) => r.json())
+  .then((posts) => {
+    posts.forEach((p) => {
+      const li = document.createElement("li");
+      const b = document.createElement("button");
+      b.innerHTML = favs.includes(p.id) ? "⭐" : "☆";
+      b.onclick = () => {
+        if (!favs.includes(p.id)) {
+          favs.push(p.id);
+          localStorage.setItem("favs", JSON.stringify(favs));
+        }
+        b.innerHTML = "⭐";
+      };
+      li.innerHTML = p.title + " ";
+      li.appendChild(b);
+      document.querySelector("ul").appendChild(li);
+    });
+  });
+end
+test:
+await flush();
+click($$("li button")[1]);
+---
+await flush();
+eq($$("li button").map((b) => b.innerHTML).join(""), "☆⭐☆");
+end
+# extra
+@ Ի՞նչ կերևա [kind:Գուշակիր արդյունքը]
+Կոճակին արագ սեղմում ենք 2 անգամ։ Ի՞նչ կլինի `p`-ում վերջում։
+code:
+let n = 0;
+document.querySelector("button").onclick = async () => {
+  n++;
+  const my = n;
+  await fetch("https://jsonplaceholder.typicode.com/todos/1");
+  document.querySelector("p").innerHTML += my;
+};
+end
+html:
+<button>Սեղմիր</button>
+<p></p>
+end
+api: https://jsonplaceholder.typicode.com/todos/1 => {"id":1}
+test:
+click("button");
+click("button");
+await flush();
+eq($("p").innerHTML, "12");
+end
+@ Ձևը թարմացնում է էջը [kind:Գտիր սխալը]
+Ձևը թարմացնում է էջը և URL-ը սխալ է։ Գտիր 3 սխալը։
+code:
+document.querySelector("form").addEventListener("submit", async () => {
+  const name = document.querySelector("input");
+  const p = await fetch("https://pokeapi.co/api/v2/pokemon/" + name).json();
+  document.querySelector("h3").innerHTML = p.name;
+});
+end
+html:
+<form><input><button>🔍</button></form>
+<h3></h3>
+end
+api: https://pokeapi.co/api/v2/pokemon/mew => {"name":"mew"}
+sol:
+document.querySelector("form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const name = document.querySelector("input").value;
+  const p = await (await fetch("https://pokeapi.co/api/v2/pokemon/" + name)).json();
+  document.querySelector("h3").innerHTML = p.name;
+});
+end
+test:
+type("input", "mew");
+submit("form");
+await flush();
+eq($("h3").innerHTML, "mew");
+end
+@ Ո՞վ է ավելի ծանր [kind:Մինի խաղ]
+Բեր 2 պոկեմոն (`charmander`, `squirtle`), ցույց տուր անունները կոճակներով։ Խաղացողը գուշակում է՝ ով է ավելի ծանր (`weight`)։ Ճիշտ դեպքում «✅», այլապես «❌»։
+html:
+<button id="a"></button> <button id="b"></button>
+<p></p>
+end
+api: https://pokeapi.co/api/v2/pokemon/charmander => {"name":"charmander","weight":85}
+api: https://pokeapi.co/api/v2/pokemon/squirtle => {"name":"squirtle","weight":90}
+sol:
+async function start() {
+  const a = await (await fetch("https://pokeapi.co/api/v2/pokemon/charmander")).json();
+  const b = await (await fetch("https://pokeapi.co/api/v2/pokemon/squirtle")).json();
+  const heavy = a.weight > b.weight ? a.name : b.name;
+  [["#a", a], ["#b", b]].forEach((pair) => {
+    const btn = document.querySelector(pair[0]);
+    const p = pair[1];
+    btn.innerHTML = p.name;
+    btn.onclick = () => {
+      document.querySelector("p").innerHTML = p.name === heavy ? "✅" : "❌";
+    };
+  });
+}
+start();
+end
+test:
+await flush();
+click("#a");
+eq($("p").innerHTML, "❌");
+click("#b");
+eq($("p").innerHTML, "✅");
+end
+@ API մրցույթ [kind:Արագության մրցույթ] [min:8]
+Ո՞վ ամենաարագը կգրի։ Ձև՝ օգտատիրոջ id։ Ուղարկելիս ցույց տուր անունը և նրա 1-ին գրառման վերնագիրը (`posts?userId=`)։
+html:
+<form><input><button>OK</button></form>
+<h3></h3>
+<p></p>
+end
+api: https://jsonplaceholder.typicode.com/users/2 => {"id":2,"name":"Ervin"}
+api: https://jsonplaceholder.typicode.com/posts?userId=2 => [{"id":11,"title":"et ea vero"}]
+sol:
+document.querySelector("form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const id = document.querySelector("input").value;
+  const u = await (await fetch(`https://jsonplaceholder.typicode.com/users/${id}`)).json();
+  const posts = await (await fetch(`https://jsonplaceholder.typicode.com/posts?userId=${id}`)).json();
+  document.querySelector("h3").innerHTML = u.name;
+  document.querySelector("p").innerHTML = posts[0].title;
+});
+end
+test:
+type("input", "2");
+submit("form");
+await flush();
+eq($("h3").innerHTML, "Ervin");
+eq($("p").innerHTML, "et ea vero");
+end
+@ Իմ Պոկեդեքսը [kind:Ազատ թեմա]
+Ստեղծիր փոքր Պոկեդեքս՝ որոնում, «հաջորդ/նախորդ» կոճակներ, տիպերի գունավոր պիտակներ և ընտրյալներ, որոնք պահվում են։

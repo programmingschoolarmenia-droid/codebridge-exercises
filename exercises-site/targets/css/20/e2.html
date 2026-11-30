@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<title>Քայլ 12. Վերնագրի անիմացիա</title>
+<style>
+.hero { position: relative; height: 380px; overflow: hidden; font-family: Arial, sans-serif; }
+.hero-pic { position: absolute; top: -150px; left: 0; width: 1200px; }
+.hero-text { position: absolute; top: 40px; left: 60px; color: #12355b; }
+.hero-title { margin: 0; font-size: 54px; }
+.hero-btn { display: inline-block; margin-top: 18px; padding: 14px 32px; color: white; background-color: #ff9933; border-radius: 26px; text-decoration: none; }
+.hero-title { animation: come 1s; }
+@keyframes come {
+  from { opacity: 0; transform: translate(-60px, 0); }
+  to { opacity: 1; transform: translate(0, 0); }
+}
+</style>
+</head>
+<body>
+<div class="hero">
+  <img class="hero-pic" src="../../../assets/mountain.svg" alt="Սարեր">
+  <div class="hero-text">
+    <h1 class="hero-title">Գնանք արկածի</h1>
+    <a class="hero-btn" href="#places">Տեսնել վայրերը</a>
+  </div>
+</div>
+</body>
+</html>

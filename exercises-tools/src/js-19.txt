@@ -1,0 +1,824 @@
+# easy
+@ addEventListener
+Կոճակին ավելացրու `click` իրադարձություն `addEventListener`-ով։ Սեղմելիս `p`-ում գրիր «Աշխատեց»։
+html:
+<button>Սեղմիր</button>
+<p></p>
+end
+sol:
+document.querySelector("button").addEventListener("click", function () {
+  document.querySelector("p").innerHTML = "Աշխատեց";
+});
+end
+test:
+click("button");
+eq($("p").innerHTML, "Աշխատեց");
+end
+@ Մկնիկը վրան է
+Տուփի վրա մկնիկը բերելիս (`mouseover`) այն դառնում է նարնջագույն։
+html:
+<div class="box" style="width: 150px; height: 150px; background-color: #3399ff;"></div>
+end
+sol:
+document.querySelector(".box").addEventListener("mouseover", function () {
+  document.querySelector(".box").style.backgroundColor = "orange";
+});
+end
+test:
+fire(".box", "mouseover");
+eq($(".box").style.backgroundColor, "orange");
+end
+@ Մկնիկը հեռացավ
+Նույն տուփը `mouseout`-ի ժամանակ վերադառնում է կապույտ։
+html:
+<div class="box" style="width: 150px; height: 150px; background-color: blue;"></div>
+end
+sol:
+let b = document.querySelector(".box");
+b.addEventListener("mouseover", function () {
+  b.style.backgroundColor = "orange";
+});
+b.addEventListener("mouseout", function () {
+  b.style.backgroundColor = "blue";
+});
+end
+test:
+fire(".box", "mouseover");
+fire(".box", "mouseout");
+eq($(".box").style.backgroundColor, "blue");
+end
+@ Կրկնակի սեղմում
+Նկարի վրա կրկնակի սեղմելիս (`dblclick`) այն թաքնվում է։
+html:
+<img src="cat.svg" alt="Կատու" width="120">
+end
+sol:
+document.querySelector("img").addEventListener("dblclick", function () {
+  document.querySelector("img").style.display = "none";
+});
+end
+test:
+fire("img", "dblclick");
+eq($("img").style.display, "none");
+end
+@ Ո՞ր ստեղնը
+Էջում ցանկացած ստեղն սեղմելիս (`keydown`) `h1`-ում գրիր `event.key`-ը։
+html:
+<h1>Սեղմիր ստեղն</h1>
+end
+sol:
+document.addEventListener("keydown", function (event) {
+  document.querySelector("h1").innerHTML = event.key;
+});
+end
+test:
+key("a");
+eq($("h1").innerHTML, "a");
+key("Enter");
+eq($("h1").innerHTML, "Enter");
+end
+@ Enter-ով
+Ինփութում Enter սեղմելիս `alert`-ով ցույց տուր տեքստը։
+html:
+<input>
+end
+sol:
+let i = document.querySelector("input");
+i.addEventListener("keydown", function (event) {
+  if (event.key === "Enter") {
+    alert(i.value);
+  }
+});
+end
+test:
+type("input", "բարև");
+key("a", "keydown", $("input"));
+eq(alerts.length, 0);
+key("Enter", "keydown", $("input"));
+eq(alerts[0], "բարև");
+end
+@ Սեղմումների հաշիվ
+Էջի ցանկացած տեղ սեղմելիս `#count`-ը ավելանում է։
+html:
+<h2>Սեղմումներ՝ <span id="count">0</span></h2>
+end
+sol:
+let c = 0;
+document.addEventListener("click", function () {
+  c++;
+  document.querySelector("#count").innerHTML = c;
+});
+end
+test:
+click("h2");
+click("body");
+eq($("#count").innerHTML, "2");
+end
+@ Ստեղների հաշիվ
+Ամեն ստեղն սեղմելիս `#keys`-ը ավելանում է։
+html:
+<h2>Ստեղներ՝ <span id="keys">0</span></h2>
+end
+sol:
+let c = 0;
+document.addEventListener("keydown", function () {
+  c++;
+  document.querySelector("#keys").innerHTML = c;
+});
+end
+test:
+key("a");
+key("b");
+key("c");
+eq($("#keys").innerHTML, "3");
+end
+@ Մեծացող նկար
+Մկնիկի տակ նկարը դառնում է 200px, դուրս գալիս՝ 100px։
+html:
+<img src="star.svg" alt="Աստղ" width="100">
+end
+sol:
+let i = document.querySelector("img");
+i.addEventListener("mouseover", function () {
+  i.style.width = "200px";
+});
+i.addEventListener("mouseout", function () {
+  i.style.width = "100px";
+});
+end
+test:
+fire("img", "mouseover");
+eq($("img").style.width, "200px");
+fire("img", "mouseout");
+eq($("img").style.width, "100px");
+end
+@ Մկնիկի կոորդինատներ
+Մկնիկը շարժելիս (`mousemove`) `p`-ում գրիր `x: 10, y: 20`՝ `event.clientX` և `event.clientY`-ով։
+html:
+<p>Շարժիր մկնիկը</p>
+end
+sol:
+document.addEventListener("mousemove", function (event) {
+  document.querySelector("p").innerHTML = `x: ${event.clientX}, y: ${event.clientY}`;
+});
+end
+test:
+fire(document, "mousemove", { clientX: 10, clientY: 20 });
+eq($("p").innerHTML, "x: 10, y: 20");
+end
+@ Տառ էկրանին
+Ստեղն սեղմելիս `#letters`-ին ավելանում է սեղմված տառը։
+html:
+<h2 id="letters"></h2>
+end
+sol:
+document.addEventListener("keydown", function (event) {
+  document.querySelector("#letters").innerHTML += event.key;
+});
+end
+test:
+key("կ");
+key("ո");
+key("դ");
+eq($("#letters").innerHTML, "կոդ");
+end
+@ Ֆոնը ըստ ստեղնի
+«r» սեղմելիս ֆոնը կարմիր է, «g»՝ կանաչ, «b»՝ կապույտ։
+html:
+<h1>Սեղմիր r, g կամ b</h1>
+end
+sol:
+document.addEventListener("keydown", function (event) {
+  let body = document.querySelector("body");
+  if (event.key === "r") {
+    body.style.backgroundColor = "red";
+  } else if (event.key === "g") {
+    body.style.backgroundColor = "green";
+  } else if (event.key === "b") {
+    body.style.backgroundColor = "blue";
+  }
+});
+end
+test:
+key("g");
+eq(document.body.style.backgroundColor, "green");
+key("b");
+eq(document.body.style.backgroundColor, "blue");
+end
+@ Մեկ ֆունկցիա, երկու կոճակ
+Գրիր `sayHi` ֆունկցիա։ Այն կցիր 2 կոճակի `addEventListener`-ով։ Ամեն սեղմում տպում է «Բարև» կոնսոլում։
+html:
+<button id="a">Ա</button>
+<button id="b">Բ</button>
+end
+sol:
+function sayHi() {
+  console.log("Բարև");
+}
+document.querySelector("#a").addEventListener("click", sayHi);
+document.querySelector("#b").addEventListener("click", sayHi);
+end
+test:
+click("#a");
+click("#b");
+eq(logs.length, 2);
+end
+@ Երկու իրադարձություն
+Կոճակին ավելացրու 2 `click` լսող։ Առաջինը փոխում է գույնը, երկրորդը՝ տեքստը։
+html:
+<button>Սեղմիր</button>
+end
+sol:
+let b = document.querySelector("button");
+b.addEventListener("click", function () {
+  b.style.color = "red";
+});
+b.addEventListener("click", function () {
+  b.innerHTML = "Սեղմված է";
+});
+end
+test:
+click("button");
+eq($("button").style.color, "red");
+eq($("button").innerHTML, "Սեղմված է");
+end
+@ Լույս միայն մկնիկի տակ
+Լամպը `div` է։ `mouseover`-ին ստանում է `.on` class, `mouseout`-ին կորցնում է։
+html:
+<style>.lamp { width: 100px; height: 100px; border-radius: 50px; background-color: gray; } .on { background-color: yellow; }</style>
+<div class="lamp"></div>
+end
+sol:
+let l = document.querySelector(".lamp");
+l.addEventListener("mouseover", function () {
+  l.classList.add("on");
+});
+l.addEventListener("mouseout", function () {
+  l.classList.remove("on");
+});
+end
+test:
+fire(".lamp", "mouseover");
+ok($(".lamp").classList.contains("on"), "չվառվեց");
+fire(".lamp", "mouseout");
+ok(!$(".lamp").classList.contains("on"), "չհանգավ");
+end
+@ Space-ով ցատկ
+Space սեղմելիս `#jumps`-ը ավելանում է։ Մյուս ստեղները ոչինչ չեն անում։ Space-ի `event.key`-ը `" "` է։
+html:
+<h2>Ցատկեր՝ <span id="jumps">0</span></h2>
+end
+sol:
+let j = 0;
+document.addEventListener("keydown", function (event) {
+  if (event.key === " ") {
+    j++;
+    document.querySelector("#jumps").innerHTML = j;
+  }
+});
+end
+test:
+key(" ");
+key("a");
+key(" ");
+eq($("#jumps").innerHTML, "2");
+end
+@ Աջ և ձախ սլաքներ
+`#n` թիվը `ArrowRight`-ով մեծանում է, `ArrowLeft`-ով՝ փոքրանում։
+html:
+<h1 id="n">0</h1>
+end
+sol:
+let n = 0;
+document.addEventListener("keydown", function (event) {
+  if (event.key === "ArrowRight") {
+    n++;
+  } else if (event.key === "ArrowLeft") {
+    n--;
+  }
+  document.querySelector("#n").innerHTML = n;
+});
+end
+test:
+key("ArrowRight");
+key("ArrowRight");
+key("ArrowLeft");
+eq($("#n").innerHTML, "1");
+end
+@ Ինփութի բաց թողնվող ստեղն
+Ինփութում `keyup`-ի ժամանակ `p`-ում գրիր նիշերի քանակը։
+html:
+<input>
+<p>0</p>
+end
+sol:
+let i = document.querySelector("input");
+i.addEventListener("keyup", function () {
+  document.querySelector("p").innerHTML = i.value.length;
+});
+end
+test:
+type("input", "բարև");
+key("և", "keyup", $("input"));
+eq($("p").innerHTML, "4");
+end
+@ Քարտի ստվեր
+Քարտի վրա `mouseover`-ին ավելացրու `.shadow` class, `mouseout`-ին՝ հեռացրու։
+html:
+<style>.card { width: 200px; padding: 20px; background-color: white; } .shadow { box-shadow: 0 8px 20px gray; }</style>
+<div class="card">Քարտ</div>
+end
+sol:
+let c = document.querySelector(".card");
+c.addEventListener("mouseover", function () {
+  c.classList.add("shadow");
+});
+c.addEventListener("mouseout", function () {
+  c.classList.remove("shadow");
+});
+end
+test:
+fire(".card", "mouseover");
+ok($(".card").classList.contains("shadow"), "ստվեր չկա");
+end
+@ Գաղտնի բառ ստեղներով
+Ստեղներով մուտքագրված տառերը պահիր փոփոխականում։ Եթե պարունակությունը դառնում է «կոդ», `h1`-ում գրիր «Բացվեց»։
+html:
+<h1>Գրիր գաղտնի բառը</h1>
+end
+sol:
+let typed = "";
+document.addEventListener("keydown", function (event) {
+  typed += event.key;
+  if (typed === "կոդ") {
+    document.querySelector("h1").innerHTML = "Բացվեց";
+  }
+});
+end
+test:
+key("կ");
+key("ո");
+key("դ");
+eq($("h1").innerHTML, "Բացվեց");
+end
+@ Մկնիկի կոճակ
+`mousedown`-ին կոճակը դառնում է մուգ, `mouseup`-ին՝ նորից բաց։
+html:
+<button style="background-color: lightgray;">Պահիր</button>
+end
+sol:
+let b = document.querySelector("button");
+b.addEventListener("mousedown", function () {
+  b.style.backgroundColor = "gray";
+});
+b.addEventListener("mouseup", function () {
+  b.style.backgroundColor = "lightgray";
+});
+end
+test:
+fire("button", "mousedown");
+eq($("button").style.backgroundColor, "gray");
+fire("button", "mouseup");
+eq($("button").style.backgroundColor, "lightgray");
+end
+@ Անուն երկու տեղում
+Ինփութում գրելիս (`keyup`) նույն տեքստը երևում է `h2`-ում։
+html:
+<input>
+<h2></h2>
+end
+sol:
+let i = document.querySelector("input");
+i.addEventListener("keyup", function () {
+  document.querySelector("h2").innerHTML = i.value;
+});
+end
+test:
+type("input", "Անի");
+key("ի", "keyup", $("input"));
+eq($("h2").innerHTML, "Անի");
+end
+@ Մեծատառ ստեղներ
+Եթե սեղմված ստեղնը «a», «b» կամ «c» է, `#log`-ին ավելացրու այն։ Մյուսները անտեսիր։
+html:
+<p id="log"></p>
+end
+sol:
+document.addEventListener("keydown", function (event) {
+  let k = event.key;
+  if (k === "a" || k === "b" || k === "c") {
+    document.querySelector("#log").innerHTML += k;
+  }
+});
+end
+test:
+key("a");
+key("x");
+key("c");
+eq($("#log").innerHTML, "ac");
+end
+@ Escape-ով փակիր
+`.modal` պատուհանը բաց է։ Escape սեղմելիս թաքնվում է։
+html:
+<div class="modal" style="padding: 20px; background-color: khaki;">Սեղմիր Escape, որ փակես</div>
+end
+sol:
+document.addEventListener("keydown", function (event) {
+  if (event.key === "Escape") {
+    document.querySelector(".modal").style.display = "none";
+  }
+});
+end
+test:
+key("Escape");
+eq($(".modal").style.display, "none");
+end
+@ Լցվող տուփ
+Ամեն սեղմելիս `.bar`-ի լայնությունը մեծանում է 20px-ով։ 200-ից հետո դառնում է կանաչ։
+html:
+<div class="bar" style="width: 0px; height: 20px; background-color: orange;"></div>
+<button>Լցնել</button>
+end
+sol:
+let w = 0;
+let bar = document.querySelector(".bar");
+document.querySelector("button").addEventListener("click", function () {
+  w += 20;
+  bar.style.width = w + "px";
+  if (w >= 200) {
+    bar.style.backgroundColor = "green";
+  }
+});
+end
+test:
+for (let i = 0; i < 10; i++) {
+  click("button");
+}
+eq($(".bar").style.width, "200px");
+eq($(".bar").style.backgroundColor, "green");
+end
+@ Հետևող տուփ
+`.dot`-ը `position: fixed` է։ `mousemove`-ի ժամանակ տեղափոխիր այն մկնիկի դիրքով՝ `left` և `top`։
+html:
+<div class="dot" style="position: fixed; width: 20px; height: 20px; border-radius: 10px; background-color: red;"></div>
+end
+sol:
+let d = document.querySelector(".dot");
+document.addEventListener("mousemove", function (event) {
+  d.style.left = event.clientX + "px";
+  d.style.top = event.clientY + "px";
+});
+end
+test:
+fire(document, "mousemove", { clientX: 50, clientY: 70 });
+eq($(".dot").style.left, "50px");
+eq($(".dot").style.top, "70px");
+end
+@ Աջ կոճակ, ձախ կոճակ
+`click` իրադարձության ժամանակ `p`-ում գրիր `event.clientX`-ը։ Եթե այն 200-ից փոքր է՝ «Ձախ կողմ», այլապես՝ «Աջ կողմ»։
+html:
+<p></p>
+end
+sol:
+document.addEventListener("click", function (event) {
+  if (event.clientX < 200) {
+    document.querySelector("p").innerHTML = "Ձախ կողմ";
+  } else {
+    document.querySelector("p").innerHTML = "Աջ կողմ";
+  }
+});
+end
+test:
+fire(document.body, "click", { clientX: 50 });
+eq($("p").innerHTML, "Ձախ կողմ");
+fire(document.body, "click", { clientX: 500 });
+eq($("p").innerHTML, "Աջ կողմ");
+end
+# medium
+@ Շարժվող հերոս
+`.hero`-ն `position: relative` է։ Սլաքներով շարժիր նրան 10px-ով բոլոր 4 ուղղություններով։
+html:
+<div class="hero" style="position: relative; left: 0px; top: 0px; width: 40px; height: 40px; background-color: #3399ff;"></div>
+end
+sol:
+let x = 0;
+let y = 0;
+let h = document.querySelector(".hero");
+document.addEventListener("keydown", function (event) {
+  if (event.key === "ArrowRight") {
+    x += 10;
+  } else if (event.key === "ArrowLeft") {
+    x -= 10;
+  } else if (event.key === "ArrowDown") {
+    y += 10;
+  } else if (event.key === "ArrowUp") {
+    y -= 10;
+  }
+  h.style.left = x + "px";
+  h.style.top = y + "px";
+});
+end
+test:
+key("ArrowRight");
+key("ArrowRight");
+key("ArrowDown");
+key("ArrowUp");
+key("ArrowUp");
+eq($(".hero").style.left, "20px");
+eq($(".hero").style.top, "-10px");
+end
+@ Տպելու արագություն
+Ցույց տուր բառ «կատու»։ Ինփութում `keyup`-ի ժամանակ, եթե գրածը համընկնում է, `p`-ում գրիր «Ճիշտ է» և ինփութը դատարկիր, միավորը ավելացրու։
+html:
+<h2 id="word">կատու</h2>
+<input>
+<p id="msg"></p>
+<p>Միավոր՝ <span id="score">0</span></p>
+end
+sol:
+let score = 0;
+let i = document.querySelector("input");
+i.addEventListener("keyup", function () {
+  if (i.value === document.querySelector("#word").innerHTML) {
+    score++;
+    document.querySelector("#score").innerHTML = score;
+    document.querySelector("#msg").innerHTML = "Ճիշտ է";
+    i.value = "";
+  }
+});
+end
+test:
+type("input", "կատ");
+key("տ", "keyup", $("input"));
+eq($("#score").innerHTML, "0");
+type("input", "կատու");
+key("ու", "keyup", $("input"));
+eq($("#score").innerHTML, "1");
+eq($("input").value, "");
+end
+@ Նկարչական տախտակ
+`mousemove`-ի ժամանակ, եթե մկնիկը սեղմված է (`mousedown`/`mouseup` փոփոխականով), `#count`-ը ավելանում է՝ «նկարված կետեր»։
+html:
+<h3>Կետեր՝ <span id="count">0</span></h3>
+<div class="board" style="width: 300px; height: 200px; border: 2px solid black;"></div>
+end
+sol:
+let drawing = false;
+let c = 0;
+let b = document.querySelector(".board");
+b.addEventListener("mousedown", function () {
+  drawing = true;
+});
+b.addEventListener("mouseup", function () {
+  drawing = false;
+});
+b.addEventListener("mousemove", function () {
+  if (drawing) {
+    c++;
+    document.querySelector("#count").innerHTML = c;
+  }
+});
+end
+test:
+fire(".board", "mousemove");
+fire(".board", "mousedown");
+fire(".board", "mousemove");
+fire(".board", "mousemove");
+fire(".board", "mouseup");
+fire(".board", "mousemove");
+eq($("#count").innerHTML, "2");
+end
+@ Դաշնամուր
+4 ստեղն (a, s, d, f) համապատասխանում է 4 նոտայի։ Սեղմելիս `#note`-ում գրիր նոտան (Դո, Ռե, Մի, Ֆա) և պահիր մեղեդին `#song`-ում։
+html:
+<h1 id="note">♪</h1>
+<p id="song"></p>
+end
+sol:
+document.addEventListener("keydown", function (event) {
+  let n = "";
+  if (event.key === "a") {
+    n = "Դո";
+  } else if (event.key === "s") {
+    n = "Ռե";
+  } else if (event.key === "d") {
+    n = "Մի";
+  } else if (event.key === "f") {
+    n = "Ֆա";
+  }
+  if (n !== "") {
+    document.querySelector("#note").innerHTML = n;
+    document.querySelector("#song").innerHTML += n + " ";
+  }
+});
+end
+test:
+key("a");
+key("d");
+key("x");
+eq($("#note").innerHTML, "Մի");
+eq($("#song").innerHTML, "Դո Մի ");
+end
+@ Փախչող կոճակ
+Կոճակի վրա `mouseover`-ի ժամանակ այն փախչում է պատահական տեղ (`position: relative`, `left`/`top` 0-ից 300)։ Եթե այնուամենայնիվ սեղմեն, `alert`՝ «Բռնեցիր»։
+html:
+<button style="position: relative;">Բռնիր ինձ</button>
+end
+sol:
+let b = document.querySelector("button");
+b.addEventListener("mouseover", function () {
+  b.style.left = Math.floor(Math.random() * 300) + "px";
+  b.style.top = Math.floor(Math.random() * 300) + "px";
+});
+b.addEventListener("click", function () {
+  alert("Բռնեցիր");
+});
+end
+test:
+fire("button", "mouseover");
+ok($("button").style.left.endsWith("px"), "չփախավ");
+click("button");
+eq(alerts[0], "Բռնեցիր");
+end
+@ Ստեղնաշարի քվիզ
+Հարց՝ «5 + 3 = ?»։ Թվի ստեղն սեղմելիս ստուգիր։ 8-ի դեպքում «Ճիշտ է» կանաչով, այլապես «Սխալ է» կարմիրով։
+html:
+<h2>5 + 3 = ?</h2>
+<p id="msg"></p>
+end
+sol:
+document.addEventListener("keydown", function (event) {
+  let m = document.querySelector("#msg");
+  if (event.key === "8") {
+    m.innerHTML = "Ճիշտ է";
+    m.style.color = "green";
+  } else {
+    m.innerHTML = "Սխալ է";
+    m.style.color = "red";
+  }
+});
+end
+test:
+key("6");
+eq($("#msg").style.color, "red");
+key("8");
+eq($("#msg").innerHTML, "Ճիշտ է");
+end
+@ Hover-ի պատկերասրահ
+3 փոքր տուփ (`#t1`, `#t2`, `#t3`) տարբեր գույներով։ Մկնիկը տուփի վրա բերելիս մեծ `.preview`-ը ստանում է նույն գույնը։
+html:
+<div class="preview" style="width: 200px; height: 120px; background-color: white; border: 1px solid gray;"></div>
+<div id="t1" style="width: 50px; height: 50px; background-color: tomato;"></div>
+<div id="t2" style="width: 50px; height: 50px; background-color: gold;"></div>
+<div id="t3" style="width: 50px; height: 50px; background-color: teal;"></div>
+end
+sol:
+let p = document.querySelector(".preview");
+function watch(id) {
+  let t = document.querySelector(id);
+  t.addEventListener("mouseover", function () {
+    p.style.backgroundColor = t.style.backgroundColor;
+  });
+}
+watch("#t1");
+watch("#t2");
+watch("#t3");
+end
+test:
+fire("#t2", "mouseover");
+eq($(".preview").style.backgroundColor, "gold");
+fire("#t3", "mouseover");
+eq($(".preview").style.backgroundColor, "teal");
+end
+@ Արագ սեղմիչ
+Ով ավելի շատ կսեղմի։ «a» ստեղնը ավելացնում է 1-ին խաղացողի միավորը, «l»-ը՝ 2-րդի։ 10-ին հասնողը հաղթում է՝ `h1`-ում գրիր։ Հաղթելուց հետո միավորները չեն փոխվում։
+html:
+<p>1-ին՝ <span id="p1">0</span> | 2-րդ՝ <span id="p2">0</span></p>
+<h1 id="win"></h1>
+end
+sol:
+let a = 0;
+let b = 0;
+let over = false;
+document.addEventListener("keydown", function (event) {
+  if (over) {
+    return;
+  }
+  if (event.key === "a") {
+    a++;
+  } else if (event.key === "l") {
+    b++;
+  }
+  document.querySelector("#p1").innerHTML = a;
+  document.querySelector("#p2").innerHTML = b;
+  if (a === 10) {
+    document.querySelector("#win").innerHTML = "1-ինը հաղթեց";
+    over = true;
+  } else if (b === 10) {
+    document.querySelector("#win").innerHTML = "2-րդը հաղթեց";
+    over = true;
+  }
+});
+end
+test:
+for (let i = 0; i < 10; i++) {
+  key("a");
+  key("l");
+}
+eq($("#win").innerHTML, "1-ինը հաղթեց");
+key("l");
+eq($("#p2").innerHTML, "9");
+end
+# extra
+@ Քանի՞ անգամ է աշխատում [kind:Գուշակիր արդյունքը]
+Կոճակը սեղմում են 1 անգամ։ Առանց աշխատեցնելու ասա՝ ինչ կտպվի կոնսոլում։
+code:
+let b = document.querySelector("button");
+b.addEventListener("click", function () {
+  console.log("Ա");
+});
+document.addEventListener("click", function () {
+  console.log("Բ");
+});
+b.addEventListener("mouseover", function () {
+  console.log("Գ");
+});
+b.addEventListener("click", function () {
+  console.log("Դ");
+});
+end
+html:
+<button>Սեղմիր</button>
+end
+test:
+click("button");
+eq(logs.join(""), "ԱԴԲ");
+end
+@ Լուռ լսող [kind:Գտիր սխալը]
+Enter սեղմելիս պետք է հայտնվի «Ուղարկված է»։ Գտիր 4 սխալը։
+code:
+document.addEventListener("keydown", function () {
+  if (event.Key == "enter") {
+    document.querySelector("p").innerHTML("Ուղարկված է");
+  }
+});
+end
+html:
+<p></p>
+end
+sol:
+document.addEventListener("keydown", function (event) {
+  if (event.key === "Enter") {
+    document.querySelector("p").innerHTML = "Ուղարկված է";
+  }
+});
+end
+test:
+key("Enter");
+eq($("p").innerHTML, "Ուղարկված է");
+end
+@ Մրջյունների որս [kind:Մինի խաղ]
+Մրջյունը (`.ant`) կանգնած է պատահական տեղում։ Մկնիկը նրա վրա բերելիս (`mouseover`) միավորը ավելանում է, և մրջյունը տեղափոխվում է այլ տեղ։
+html:
+<h2>Միավոր՝ <span id="score">0</span></h2>
+<div class="ant" style="position: relative; width: 30px; height: 30px; background-color: brown; border-radius: 15px;"></div>
+end
+sol:
+let s = 0;
+let a = document.querySelector(".ant");
+a.addEventListener("mouseover", function () {
+  s++;
+  document.querySelector("#score").innerHTML = s;
+  a.style.left = Math.floor(Math.random() * 400) + "px";
+  a.style.top = Math.floor(Math.random() * 200) + "px";
+});
+end
+test:
+fire(".ant", "mouseover");
+fire(".ant", "mouseover");
+eq($("#score").innerHTML, "2");
+end
+@ Արագ ստեղներ [kind:Արագության մրցույթ] [min:5]
+Ո՞վ կգրի ամենաարագը։ «+» ստեղնը մեծացնում է `h1`-ի տառաչափը 5px-ով, «-»-ը՝ փոքրացնում։ Սկսիր 30px-ից։
+html:
+<h1 style="font-size: 30px;">Տեքստ</h1>
+end
+sol:
+let size = 30;
+document.addEventListener("keydown", function (event) {
+  if (event.key === "+") {
+    size += 5;
+  } else if (event.key === "-") {
+    size -= 5;
+  }
+  document.querySelector("h1").style.fontSize = size + "px";
+});
+end
+test:
+key("+");
+key("+");
+key("-");
+eq($("h1").style.fontSize, "35px");
+end
+@ Իմ ինտերակտիվ էջը [kind:Ազատ թեմա]
+Ստեղծիր էջ, որը արձագանքում է մկնիկին և ստեղնաշարին՝ առնվազն 4 տարբեր իրադարձությամբ։ Օրինակ՝ հերոս, որը շարժվում է և փոխում գույնը։

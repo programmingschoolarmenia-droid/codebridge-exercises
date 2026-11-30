@@ -1,0 +1,367 @@
+# easy
+@ Կոնսոլում
+`console.log`-ով տպիր քո անունը։ Բացիր DevTools-ը և գտիր այն։
+> => Անի
+sol:
+console.log("Անի");
+end
+@ Թիվ կոնսոլում
+`console.log`-ով տպիր 25 + 30։
+> => 55
+sol:
+console.log(25 + 30);
+end
+@ Մեկ տողում
+`console.log`-ով մեկ տողում տպիր անունն ու տարիքը՝ ստորակետով բաժանելով։
+> => Անի 10
+sol:
+console.log("Անի", 10);
+end
+@ Առաջին հաստատունը
+Ստեղծիր `const birthYear = 2016` և տպիր այն։
+> => 2016
+sol:
+const birthYear = 2016;
+console.log(birthYear);
+end
+@ Չփոխվող արժեք
+Ստեղծիր `const pi = 3.14`։ Փորձիր փոխել այն։ Կարդա սխալը DevTools-ում, հետո հեռացրու այդ տողը։
+> => 3.14
+sol:
+const pi = 3.14;
+console.log(pi);
+end
+@ Հաստատուն և փոփոխական
+Ստեղծիր `const days = 7` և `let weeks = 3`։ Տպիր՝ քանի օր կա այդ շաբաթներում։
+>set weeks=3 => 21
+sol:
+const days = 7;
+let weeks = 2;
+console.log(days * weeks);
+end
+@ Մեկնաբանություն
+Գրիր կոդի մի տող և նրա վերևում բացատրիր այն `//`-ով։
+> => 5
+sol:
+// Տպում եմ հինգը
+console.log(5);
+end
+@ Անջատիր տողը
+Գրիր 2 `console.log`։ Առաջինը անջատիր մեկնաբանությամբ, որ չաշխատի։
+> => Երկրորդ
+sol:
+// console.log("Առաջին");
+console.log("Երկրորդ");
+end
+@ Մեծ մեկնաբանություն
+Գրիր 3 տող կոդ և վերևում բացատրիր `/* ... */`-ով։
+> => 1 | 2 | 3
+sol:
+/* Այս ծրագիրը
+   տպում է 3 թիվ */
+console.log(1);
+console.log(2);
+console.log(3);
+end
+@ Առանձին ֆայլում
+Ստեղծիր `script.js` ֆայլ։ Գրիր այնտեղ `console.log("Ես ֆայլում եմ")`։ Միացրու HTML-ին `script` թեգի `src`-ով։
+> => Ես ֆայլում եմ
+sol:
+console.log("Ես ֆայլում եմ");
+end
+@ HTML-ի ներսում
+Գրիր նույն կոդը HTML-ի `script` թեգի ներսում՝ առանց առանձին ֆայլի։
+> => Ես HTML-ում եմ
+sol:
+console.log("Ես HTML-ում եմ");
+end
+@ Շաբլոնային տող
+Ստեղծիր `name`։ Տպիր բարև՝ հակադարձ չակերտներով և `${name}`-ով։
+>set name=Անի => Բարև, Անի
+sol:
+let name = "Արամ";
+console.log(`Բարև, ${name}`);
+end
+@ Տարիքը շաբլոնում
+Ստեղծիր `age`։ Տպիր նախադասություն։
+>set age=10 => Ես 10 տարեկան եմ
+sol:
+let age = 12;
+console.log(`Ես ${age} տարեկան եմ`);
+end
+@ Հաշվարկ շաբլոնում
+Ստեղծիր `a` և `b`։ Տպիր հավասարումը՝ `${}`-ի ներսում հաշվելով։
+>set a=2 | b=3 => 2 + 3 = 5
+sol:
+let a = 1;
+let b = 1;
+console.log(`${a} + ${b} = ${a + b}`);
+end
+@ Երկու փոփոխական շաբլոնում
+Ստեղծիր `animal` և `food`։ Կազմիր նախադասություն։
+>set animal=կատուն | food=ձուկ => Իմ կատուն սիրում է ձուկ
+sol:
+let animal = "շունը";
+let food = "միս";
+console.log(`Իմ ${animal} սիրում է ${food}`);
+end
+@ Ի՞նչ տիպ է
+`typeof`-ով տպիր `10`-ի տիպը։
+> => number
+sol:
+console.log(typeof 10);
+end
+@ Տեքստի տիպ
+`typeof`-ով տպիր `"բարև"`-ի տիպը։
+> => string
+sol:
+console.log(typeof "բարև");
+end
+@ Բուլյանի տիպ
+`typeof`-ով տպիր `5 > 2`-ի տիպը։
+> => boolean
+sol:
+console.log(typeof (5 > 2));
+end
+@ Prompt-ի տիպը
+Հարցրու թիվ։ `typeof`-ով տպիր պատասխանի տիպը։ Հետո `Number`-ից հետո տպիր նորից։
+> 5 => string | number
+sol:
+let a = prompt("?");
+console.log(typeof a);
+console.log(typeof Number(a));
+end
+@ Չնշանակված փոփոխական
+Գրիր `let x;` առանց արժեքի։ Տպիր `x`-ը և նրա `typeof`-ը։
+> => undefined | undefined
+sol:
+let x;
+console.log(x);
+console.log(typeof x);
+end
+@ Տեքստային սխալ
+Գրիր `console.log("բարև)`։ Կարդա սխալը (SyntaxError) և ուղղիր։
+> => բարև
+sol:
+console.log("բարև");
+end
+@ Անուն չկա
+Տպիր `score`-ը, առանց այն ստեղծելու։ Կարդա սխալը (ReferenceError)։ Հետո ստեղծիր `score = 5`-ով և ուղղիր։
+> => 5
+sol:
+let score = 5;
+console.log(score);
+end
+@ Սխալ բառ
+Գրիր `consol.log(1)`։ Կարդա սխալը։ Ուղղիր և տպիր 1։
+> => 1
+sol:
+console.log(1);
+end
+@ Տիպի սխալ
+Գրիր `const a = 1; a = 2;`։ Կարդա սխալը (TypeError)։ `const`-ը փոխիր `let` և տպիր 2։
+> => 2
+sol:
+let a = 1;
+a = 2;
+console.log(a);
+end
+@ Prompt կոնսոլում
+Հարցրու անունը և տպիր շաբլոնային տողով կոնսոլում։
+> Դավիթ => Բարև, Դավիթ
+sol:
+let n = prompt("?");
+console.log(`Բարև, ${n}`);
+end
+@ Տարեկան թիվ
+Հարցրու տարիքը։ Տպիր՝ քանի ամսական է։
+> 10 => Դու 120 ամսական ես
+sol:
+let a = Number(prompt("?"));
+console.log(`Դու ${a * 12} ամսական ես`);
+end
+@ Իմ քարտը
+Ստեղծիր `name`, `age`, `hobby` և տպիր քարտ 3 տողով։
+>set name=Անի | age=10 | hobby=նկարել => Անուն՝ Անի | Տարիք՝ 10 | Հոբբի՝ նկարել
+sol:
+let name = "Արամ";
+let age = 12;
+let hobby = "կարդալ";
+console.log(`Անուն՝ ${name}`);
+console.log(`Տարիք՝ ${age}`);
+console.log(`Հոբբի՝ ${hobby}`);
+end
+@ Խանութի կտրոն
+Ստեղծիր `const price = 300` և `let count`։ Տպիր կտրոն։
+>set count=4 => 4 հատ × 300 դրամ = 1200 դրամ
+sol:
+const price = 300;
+let count = 2;
+console.log(`${count} հատ × ${price} դրամ = ${count * price} դրամ`);
+end
+@ Համեմատում կոնսոլում
+Հարցրու 2 թիվ։ Տպիր համեմատությունը շաբլոնում։
+> 5 | 2 => 5 > 2 : true
+sol:
+let a = Number(prompt("?"));
+let b = Number(prompt("?"));
+console.log(`${a} > ${b} : ${a > b}`);
+end
+@ Քայլ առ քայլ
+Ստեղծիր `coins = 10`։ Տպիր ամեն քայլից հետո՝ `+= 5`, `*= 2`, `-= 3`։ Սա օգնում է գտնել սխալները։
+> => 15 | 30 | 27
+sol:
+let coins = 10;
+coins += 5;
+console.log(coins);
+coins *= 2;
+console.log(coins);
+coins -= 3;
+console.log(coins);
+end
+# medium
+@ Կրկնակի ստուգում
+Հարցրու 2 թիվ՝ առանց `Number`-ի։ Տպիր գումարը և `typeof`-ը։ Տես սխալը։ Հետո ուղղիր `Number`-ով և տպիր նորից։
+> 2 | 3 => 23 string | 5 number
+sol:
+let a = prompt("?");
+let b = prompt("?");
+console.log(a + b, typeof (a + b));
+console.log(Number(a) + Number(b), typeof (Number(a) + Number(b)));
+end
+@ Շրջանի մակերես
+Ստեղծիր `const pi = 3` և հարցրու շառավիղը։ Տպիր մակերեսը՝ pi × r × r։
+> 2 => Մակերեսը 12 է
+sol:
+const pi = 3;
+let r = Number(prompt("?"));
+console.log(`Մակերեսը ${pi * r * r} է`);
+end
+@ Էջ և կոնսոլ
+Հարցրու սիրած ֆիլմը։ Էջում գրիր վերնագիր, իսկ կոնսոլում՝ թե քանի հարց է տրվել։
+> Նեմո => <h1>Նեմո</h1> | Հարցեր՝ 1
+sol:
+let count = 0;
+let m = prompt("?");
+count++;
+document.write(`<h1>${m}</h1>`);
+console.log(`Հարցեր՝ ${count}`);
+end
+@ Ժամանակի փոխարկիչ
+Հարցրու րոպեները։ Տպիր ժամերով և րոպեներով։
+> 135 => 2 ժամ 15 րոպե
+sol:
+let m = Number(prompt("?"));
+let rest = m % 60;
+console.log(`${(m - rest) / 60} ժամ ${rest} րոպե`);
+end
+@ Խմբային զբոսանք
+Հաստատուն է ավտոբուսի տեղերի թիվը՝ 30։ Հարցրու աշակերտների թիվը։ Տպիր՝ քանի տեղ մնաց և `true/false`՝ բոլորը տեղավորվո՞ւմ են։
+> 25 => Մնաց 5 տեղ | Տեղավորվում են՝ true
+sol:
+const seats = 30;
+let k = Number(prompt("?"));
+console.log(`Մնաց ${seats - k} տեղ`);
+console.log(`Տեղավորվում են՝ ${k <= seats}`);
+end
+@ Խանութի հաշիվ-ապրանքագիր
+Հարցրու 2 ապրանքի գինը։ Տպիր՝ գումարը, 10% զեղչը և վերջնական գինը։
+> 1000 | 3000 => Գումար՝ 4000 | Զեղչ՝ 400 | Վճարել՝ 3600
+sol:
+let a = Number(prompt("?"));
+let b = Number(prompt("?"));
+let sum = a + b;
+let off = sum * 10 / 100;
+console.log(`Գումար՝ ${sum}`);
+console.log(`Զեղչ՝ ${off}`);
+console.log(`Վճարել՝ ${sum - off}`);
+end
+@ Շաբաթվա աշխատանք
+Հարցրու՝ օրական քանի էջ ես կարդում։ Հաստատուն է՝ շաբաթը 7 օր է։ Տպիր շաբաթական և ամսական (30 օր) էջերը։
+> 10 => Շաբաթում՝ 70 էջ | Ամսում՝ 300 էջ
+sol:
+const week = 7;
+const month = 30;
+let p = Number(prompt("?"));
+console.log(`Շաբաթում՝ ${p * week} էջ`);
+console.log(`Ամսում՝ ${p * month} էջ`);
+end
+@ Խաղացողի տվյալներ
+Հարցրու խաղացողի անունը և միավորները։ Տպիր 3 տող՝ անուն, միավոր, միավորների `typeof`։
+> Անի | 90 => Խաղացող՝ Անի | Միավոր՝ 90 | Տիպ՝ number
+sol:
+let n = prompt("?");
+let s = Number(prompt("?"));
+console.log(`Խաղացող՝ ${n}`);
+console.log(`Միավոր՝ ${s}`);
+console.log(`Տիպ՝ ${typeof s}`);
+end
+@ Բացատրիր կոդը
+Գրիր փոքր հաշվիչ՝ 2 թիվ հարցնող։ Ամեն տողից առաջ գրիր մեկնաբանություն՝ ինչ է անում այդ տողը։
+> 8 | 2 => 8 / 2 = 4
+sol:
+// Հարցնում եմ առաջին թիվը
+let a = Number(prompt("?"));
+// Հարցնում եմ երկրորդ թիվը
+let b = Number(prompt("?"));
+// Տպում եմ քանորդը
+console.log(`${a} / ${b} = ${a / b}`);
+end
+@ Գույնի քարտ
+Հարցրու գույնը։ Էջում գրիր `h1`՝ այդ գույնով։ `style` ատրիբուտը տես օրինակում՝ `<h1 style="color: red">`։
+> blue => <h1 style="color: blue">Իմ գույնը</h1>
+sol:
+let c = prompt("?");
+document.write(`<h1 style="color: ${c}">Իմ գույնը</h1>`);
+end
+# extra
+@ Ի՞նչ կտպի [kind:Գուշակիր արդյունքը]
+Առանց աշխատեցնելու գրիր՝ ինչ կերևա կոնսոլում։ Հետո ստուգիր։
+code:
+const a = 2;
+let b = a * 3;
+console.log(`${a} և ${b}`);
+console.log(typeof `${a}`);
+console.log(typeof b);
+b = "6";
+console.log(b + a);
+console.log(typeof b);
+end
+@ Կարդա սխալները [kind:Գտիր սխալը]
+Այս կոդում կա 4 սխալ։ Աշխատեցրու, կարդա ամեն սխալը DevTools-ում և ուղղիր։
+code:
+const age = 10;
+age = 11;
+console.log(`Տարիք՝ ${age}`;
+consol.log(name);
+let name = "Անի"
+end
+sol:
+let age = 10;
+age = 11;
+console.log(`Տարիք՝ ${age}`);
+let name = "Անի";
+console.log(name);
+end
+>> => Տարիք՝ 11 | Անի
+@ Հանելուկի կոդ [kind:Մինի խաղ]
+Հարցրու ընկերոջդ 3 թիվ։ Հաշվիր (a + b) × c և տպիր շաբլոնով։ Ընկերդ նախ պետք է գուշակի պատասխանը գլխում։
+sol:
+let a = Number(prompt("?"));
+let b = Number(prompt("?"));
+let c = Number(prompt("?"));
+console.log(`(${a} + ${b}) × ${c} = ${(a + b) * c}`);
+end
+>> 1 | 2 | 3 => (1 + 2) × 3 = 9
+@ Տիպերի մրցույթ [kind:Արագության մրցույթ] [min:3]
+Ո՞վ կգրի ամենաարագը։ Տպիր 5 տող՝ `typeof`-ի արդյունքը թվի, տեքստի, `true`-ի, `prompt`-ի պատասխանի և `10 > 5`-ի համար։
+> ա => number | string | boolean | string | boolean
+sol:
+console.log(typeof 1);
+console.log(typeof "ա");
+console.log(typeof true);
+console.log(typeof prompt("?"));
+console.log(typeof (10 > 5));
+end
+@ Իմ DevTools լաբորատորիան [kind:Ազատ թեմա]
+Գրիր փոքր ծրագիր քո թեմայով։ Օգտագործիր `const`, `let`, շաբլոնային տող, մեկնաբանություն և `typeof`։ Բոլոր արդյունքները տպիր կոնսոլում։

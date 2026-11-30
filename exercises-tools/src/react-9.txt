@@ -1,0 +1,713 @@
+# easy
+@ Բարև բեռնվելիս
+`useEffect(() => {...}, [])`-ով console-ում տպիր «Hello» միայն մեկ անգամ՝ կոմպոնենտը բեռնվելիս։
+sol:
+import { useEffect } from "react";
+
+export default function App() {
+  useEffect(() => {
+    console.log("Hello");
+  }, []);
+  return <h1>Նայիր console-ին</h1>;
+}
+end
+test:
+eq(logs.join(","), "Hello");
+end
+@ Էջի վերնագիրը
+Բեռնվելիս էջի վերնագիրը (`document.title`) դարձրու «Welcome»։
+sol:
+import { useEffect } from "react";
+
+export default function App() {
+  useEffect(() => {
+    document.title = "Welcome";
+  }, []);
+  return <h1>Նայիր բրաուզերի ներդիրին</h1>;
+}
+end
+test:
+eq(title(), "Welcome");
+end
+@ Mounted alert
+Առաջին անգամ ցուցադրվելիս `alert("Component mounted")`։
+sol:
+import { useEffect } from "react";
+
+export default function App() {
+  useEffect(() => {
+    alert("Component mounted");
+  }, []);
+  return <p>Բարև</p>;
+}
+end
+test:
+eq(alerts.join(","), "Component mounted");
+end
+@ Loaded հաղորդագրություն
+`message` state սկզբում «Բեռնվում է…»։ `useEffect`-ում դարձրու այն «Loaded ✅»։
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [message, setMessage] = useState("Բեռնվում է…");
+  useEffect(() => {
+    setMessage("Loaded ✅");
+  }, []);
+  return <h2>{message}</h2>;
+}
+end
+test:
+eq(text("h2"), "Loaded ✅");
+end
+@ Էջի ֆոնը
+Բեռնվելիս `document.body.style.background`-ը դարձրու `lightblue`։
+sol:
+import { useEffect } from "react";
+
+export default function App() {
+  useEffect(() => {
+    document.body.style.background = "lightblue";
+  }, []);
+  return <h1>Կապույտ էջ</h1>;
+}
+end
+test:
+eq(document.body.style.backgroundColor, "lightblue");
+end
+@ 1 վայրկյան հետո
+Սկզբում «⏳ Բեռնվում է…», իսկ `setTimeout`-ով 1 վայրկյան հետո «Data fetched! 📦»։
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [text, setText] = useState("⏳ Բեռնվում է…");
+  useEffect(() => {
+    setTimeout(() => setText("Data fetched! 📦"), 1000);
+  }, []);
+  return <h2>{text}</h2>;
+}
+end
+test:
+eq(text("h2"), "⏳ Բեռնվում է…");
+await tick(1000);
+eq(text("h2"), "Data fetched! 📦");
+end
+@ Պատահական սկիզբ
+`useEffect`-ում մեկ անգամ հաշվիչին տուր պատահական թիվ 1-ից 100։
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [count, setCount] = useState(0);
+  useEffect(() => {
+    setCount(Math.floor(Math.random() * 100) + 1);
+  }, []);
+  return <h1>{count}</h1>;
+}
+end
+test:
+const v = Number(text("h1"));
+ok(v >= 1 && v <= 100, "թիվը 1-100 չէ");
+end
+@ Պատուհանի լայնությունը
+Բեռնվելիս տպիր `window.innerWidth`-ը console-ում և ցույց տուր էկրանին։
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [w, setW] = useState(0);
+  useEffect(() => {
+    console.log(window.innerWidth);
+    setW(window.innerWidth);
+  }, []);
+  return <p>Լայնություն՝ {w}px</p>;
+}
+end
+test:
+eq(text("p"), "Լայնություն՝ " + innerWidth + "px");
+end
+@ Հաշվիչը console-ում
+Հաշվիչ կոճակով։ Ամեն անգամ, երբ `count`-ը փոխվում է, console-ում տպիր այն (`[count]`)։
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [count, setCount] = useState(0);
+  useEffect(() => {
+    console.log(count);
+  }, [count]);
+  return <button onClick={() => setCount(count + 1)}>{count}</button>;
+}
+end
+test:
+await click("button");
+await click("button");
+eq(logs.join(","), "0,1,2");
+end
+@ Վերնագրում հաշվիչը
+Հաշվիչ, որի արժեքը երևում է էջի վերնագրում՝ «Սեղմել ես 3 անգամ»։
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [count, setCount] = useState(0);
+  useEffect(() => {
+    document.title = `Սեղմել ես ${count} անգամ`;
+  }, [count]);
+  return <button onClick={() => setCount(count + 1)}>Սեղմիր</button>;
+}
+end
+test:
+await click("button");
+await click("button");
+await click("button");
+eq(title(), "Սեղմել ես 3 անգամ");
+end
+@ Գույնից ֆոն
+Գույնի կոճակներ (`color` state)։ `useEffect`-ով ամբողջ էջի ֆոնը փոխիր այդ գույնով, երբ `color`-ը փոխվում է։
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [color, setColor] = useState("white");
+  useEffect(() => {
+    document.body.style.background = color;
+  }, [color]);
+  return (
+    <div>
+      <button onClick={() => setColor("pink")}>Վարդագույն</button>
+      <button onClick={() => setColor("lightgreen")}>Կանաչ</button>
+    </div>
+  );
+}
+end
+test:
+await click($$("button")[1]);
+eq(document.body.style.backgroundColor, "lightgreen");
+end
+@ Տեսանելիությունը փոխվեց
+`isVisible` state և կոճակ։ Ամեն անգամ, երբ այն փոխվում է, console-ում տպիր «Visibility: true» կամ «Visibility: false»։
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [isVisible, setIsVisible] = useState(true);
+  useEffect(() => {
+    console.log("Visibility: " + isVisible);
+  }, [isVisible]);
+  return (
+    <div>
+      <button onClick={() => setIsVisible(!isVisible)}>Փոխել</button>
+      {isVisible && <p>👀 Ես երևում եմ</p>}
+    </div>
+  );
+}
+end
+test:
+await click("button");
+await click("button");
+eq(logs.join(","), "Visibility: true,Visibility: false,Visibility: true");
+end
+@ Հասավ 10-ի
+Հաշվիչ։ Երբ `count`-ը հասնում է 10-ի, `useEffect`-ը այն վերադարձնում է 0 և տալիս `alert("🎉 10!")`։
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [count, setCount] = useState(0);
+  useEffect(() => {
+    if (count === 10) {
+      alert("🎉 10!");
+      setCount(0);
+    }
+  }, [count]);
+  return <button onClick={() => setCount(count + 1)}>{count}</button>;
+}
+end
+test:
+for (let i = 0; i < 10; i++) await click("button");
+eq(text("button"), "0");
+eq(alerts[0], "🎉 10!");
+end
+@ Հաշվիչ ամեն վայրկյան
+`setInterval`-ով հաշվիչը ամեն վայրկյան մեծանում է 1-ով։ Մի մոռացիր `return () => clearInterval(id)`։
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [sec, setSec] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => setSec((s) => s + 1), 1000);
+    return () => clearInterval(id);
+  }, []);
+  return <h1>{sec} վրկ</h1>;
+}
+end
+test:
+await tick(3000);
+eq(text("h1"), "3 վրկ");
+end
+@ Ժամացույց
+Ցույց տուր ընթացիկ ժամը (`new Date().toLocaleTimeString()`), որը թարմանում է ամեն վայրկյան։
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [time, setTime] = useState(new Date().toLocaleTimeString());
+  useEffect(() => {
+    const id = setInterval(() => setTime(new Date().toLocaleTimeString()), 1000);
+    return () => clearInterval(id);
+  }, []);
+  return <h1 style={{ fontFamily: "monospace", fontSize: "48px" }}>🕒 {time}</h1>;
+}
+end
+test:
+ok(/\d/.test(text("h1")), "ժամը չկա");
+eq(timersLeft(), 1);
+end
+@ ON / OFF
+Ամեն վայրկյան տեքստը փոխվում է «ON» ↔ «OFF» (և գույնը՝ կանաչ ↔ կարմիր)։
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [on, setOn] = useState(true);
+  useEffect(() => {
+    const id = setInterval(() => setOn((v) => !v), 1000);
+    return () => clearInterval(id);
+  }, []);
+  return <h1 style={{ color: on ? "green" : "red" }}>{on ? "ON" : "OFF"}</h1>;
+}
+end
+test:
+await tick(1000);
+eq(text("h1"), "OFF");
+await tick(1000);
+eq(text("h1"), "ON");
+end
+@ Loading 5 վայրկյան
+`loading` state `true`։ 5 վայրկյան հետո այն `false` է դառնում, և «⏳»-ի փոխարեն երևում է «Պատրաստ է 🚀»։
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [loading, setLoading] = useState(true);
+  useEffect(() => {
+    const id = setTimeout(() => setLoading(false), 5000);
+    return () => clearTimeout(id);
+  }, []);
+  return <h1>{loading ? "⏳" : "Պատրաստ է 🚀"}</h1>;
+}
+end
+test:
+await tick(4000);
+eq(text("h1"), "⏳");
+await tick(1000);
+eq(text("h1"), "Պատրաստ է 🚀");
+end
+@ Ստեղնի լսող
+`window.addEventListener("keydown", ...)`-ով պահիր վերջին սեղմված ստեղնը և ցույց տուր մեծ տառերով։ Cleanup-ում հեռացրու լսողը։
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [k, setK] = useState("—");
+  useEffect(() => {
+    const onKey = (e) => setK(e.key);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+  return <h1 style={{ fontSize: "80px" }}>{k}</h1>;
+}
+end
+test:
+await key("q");
+eq(text("h1"), "q");
+end
+@ Սեղմումներ էջում
+`window`-ի `click`-ի լսողով հաշվիր, թե քանի անգամ են սեղմել էջի ցանկացած մասում։
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    const onClick = () => setN((x) => x + 1);
+    window.addEventListener("click", onClick);
+    return () => window.removeEventListener("click", onClick);
+  }, []);
+  return <h2>Սեղմումներ էջում՝ {n}</h2>;
+}
+end
+test:
+await click("h2");
+await click("body");
+eq(text("h2"), "Սեղմումներ էջում՝ 2");
+end
+@ Պատուհանի չափը
+`resize`-ի լսողով ցույց տուր պատուհանի լայնությունը, որը թարմանում է չափը փոխելիս։
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [w, setW] = useState(window.innerWidth);
+  useEffect(() => {
+    const onResize = () => setW(window.innerWidth);
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+  return <h2>📐 {w}px {w < 600 ? "📱" : "💻"}</h2>;
+}
+end
+test:
+window.dispatchEvent(new Event("resize"));
+await flush();
+ok(text("h2").includes(String(innerWidth)), "լայնությունը չկա");
+end
+@ Մաքրում հեռանալիս
+`Child` կոմպոնենտ, որի `useEffect`-ը բեռնվելիս տպում է «Mounted!», իսկ cleanup-ում՝ «Unmounted!»։ `App`-ում կոճակ, որը ցույց է տալիս / թաքցնում `Child`-ը։
+sol:
+import { useState, useEffect } from "react";
+
+function Child() {
+  useEffect(() => {
+    console.log("Mounted!");
+    return () => console.log("Unmounted!");
+  }, []);
+  return <p>👶 Ես Child-ն եմ</p>;
+}
+
+export default function App() {
+  const [show, setShow] = useState(true);
+  return (
+    <div>
+      <button onClick={() => setShow(!show)}>Toggle</button>
+      {show && <Child />}
+    </div>
+  );
+}
+end
+test:
+await click("button");
+eq(logs.join(","), "Mounted!,Unmounted!");
+end
+@ Լրացրու effect-ը [kind:Լրացրու բացերը]
+Լրացրու, որ ամեն 2 վայրկյանը մեկ նոր էմոջի երևա, և ինտերվալը մաքրվի։
+code:
+import { useState, ___ } from "react";
+
+const list = ["🐶", "🐱", "🐭", "🐹"];
+
+export default function App() {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const id = ___(() => setI((x) => (x + 1) % list.length), ___);
+    ___ () => clearInterval(___);
+  }, ___);
+  return <p style={{ fontSize: "80px" }}>{list[i]}</p>;
+}
+end
+sol:
+import { useState, useEffect } from "react";
+
+const list = ["🐶", "🐱", "🐭", "🐹"];
+
+export default function App() {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => setI((x) => (x + 1) % list.length), 2000);
+    return () => clearInterval(id);
+  }, []);
+  return <p style={{ fontSize: "80px" }}>{list[i]}</p>;
+}
+end
+test:
+await tick(4000);
+eq(text("p"), "🐭");
+end
+@ Ինչո՞ւ երկու անգամ [kind:Հարց]
+Քո նախագծում `useEffect`-ի `console.log`-ը կոնսոլում 2 անգամ է երևում։ Բաց `main.jsx`-ը։ Ի՞նչ է `<StrictMode>`-ը և ինչո՞ւ է այն այդպես անում միայն մշակման ժամանակ։
+# medium
+@ Վայրկյանաչափ
+Կոճակներ «▶ Սկսել», «⏸ Կանգնեցնել», «↺ Զրոյացնել»։ `isRunning` state։ Ինտերվալը սկսվում է միայն երբ `isRunning`-ը `true` է և մաքրվում է, երբ `false`։
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [sec, setSec] = useState(0);
+  const [isRunning, setIsRunning] = useState(false);
+  useEffect(() => {
+    if (!isRunning) return;
+    const id = setInterval(() => setSec((s) => s + 1), 1000);
+    return () => clearInterval(id);
+  }, [isRunning]);
+  return (
+    <div>
+      <h1>⏱ {sec}</h1>
+      <button onClick={() => setIsRunning(true)}>▶ Սկսել</button>
+      <button onClick={() => setIsRunning(false)}>⏸ Կանգնեցնել</button>
+      <button onClick={() => { setIsRunning(false); setSec(0); }}>↺ Զրոյացնել</button>
+    </div>
+  );
+}
+end
+test:
+await tick(2000);
+eq(text("h1"), "⏱ 0");
+await click($$("button")[0]);
+await tick(3000);
+await click($$("button")[1]);
+await tick(3000);
+eq(text("h1"), "⏱ 3");
+eq(timersLeft(), 0);
+end
+@ Հետհաշվարկ
+10-ից 0 հետհաշվարկ։ 0-ին հասնելիս ինտերվալը կանգ է առնում և երևում է «🚀 Թռիչք»։
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [n, setN] = useState(10);
+  useEffect(() => {
+    if (n === 0) return;
+    const id = setTimeout(() => setN(n - 1), 1000);
+    return () => clearTimeout(id);
+  }, [n]);
+  return <h1 style={{ fontSize: "60px" }}>{n === 0 ? "🚀 Թռիչք" : n}</h1>;
+}
+end
+test:
+await tick(4000);
+eq(text("h1"), "6");
+await tick(7000);
+eq(text("h1"), "🚀 Թռիչք");
+eq(timersLeft(), 0);
+end
+@ Saved! 1 վայրկյան հետո
+Հաշվիչ։ Ամեն փոփոխությունից 1 վայրկյան հետո երևում է «💾 Saved!»։ Եթե արագ նորից սեղմեն, նախորդ timeout-ը մաքրվում է։
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [count, setCount] = useState(0);
+  const [saved, setSaved] = useState("");
+  useEffect(() => {
+    setSaved("");
+    const id = setTimeout(() => setSaved("💾 Saved!"), 1000);
+    return () => clearTimeout(id);
+  }, [count]);
+  return (
+    <div>
+      <button onClick={() => setCount(count + 1)}>{count}</button>
+      <p>{saved}</p>
+    </div>
+  );
+}
+end
+test:
+await tick(1000);
+await click("button");
+await tick(500);
+eq(text("p"), "");
+await tick(500);
+eq(text("p"), "💾 Saved!");
+end
+@ Ստեղն միայն երբ միացված է
+`enabled` checkbox-ի փոխարեն կոճակ «Լսել: ON/OFF»։ Space ստեղնը փոխում է 🌕 ↔ 🌑, բայց միայն երբ `enabled` է (effect-ը կախված է `[enabled]`-ից)։
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [enabled, setEnabled] = useState(false);
+  const [moon, setMoon] = useState(true);
+  useEffect(() => {
+    if (!enabled) return;
+    const onKey = (e) => {
+      if (e.key === " ") setMoon((m) => !m);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [enabled]);
+  return (
+    <div>
+      <button onClick={() => setEnabled(!enabled)}>Լսել: {enabled ? "ON" : "OFF"}</button>
+      <p style={{ fontSize: "70px" }}>{moon ? "🌕" : "🌑"}</p>
+    </div>
+  );
+}
+end
+test:
+await key(" ");
+eq(text("p"), "🌕");
+await click("button");
+await key(" ");
+eq(text("p"), "🌑");
+await click("button");
+await key(" ");
+eq(text("p"), "🌑");
+end
+@ Scroll պրոգրես [kind:Ավելացրու ֆունկցիա]
+Այս երկար էջին ավելացրու վերևում ամրացված գիծ, որը ցույց է տալիս, թե որքան է իջել օգտատերը (`window.scrollY`)՝ `scroll`-ի լսողով։
+code:
+export default function App() {
+  return (
+    <div>
+      <h1>Երկար պատմություն</h1>
+      <div style={{ height: "2000px", background: "linear-gradient(white, lightblue)" }}></div>
+    </div>
+  );
+}
+end
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [y, setY] = useState(0);
+  useEffect(() => {
+    const onScroll = () => setY(window.scrollY);
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  return (
+    <div>
+      <div className="bar" style={{ position: "fixed", top: 0, left: 0, height: "6px", width: Math.min(100, y / 10) + "%", background: "orange" }}></div>
+      <h1>Երկար պատմություն · {y}px</h1>
+      <div style={{ height: "2000px", background: "linear-gradient(white, lightblue)" }}></div>
+    </div>
+  );
+}
+end
+test:
+scrollTo(0, 300);
+dispatchEvent(new Event("scroll"));
+await flush();
+eq($(".bar").style.width, "30%");
+end
+# extra
+@ Անվերջ ցիկլ [kind:Գտիր սխալը]
+Այս էջը կախվում է, իսկ ժամացույցը արագանում է։ Գտիր 2 սխալը։
+code:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [sec, setSec] = useState(0);
+  useEffect(() => {
+    setInterval(() => setSec(sec + 1), 1000);
+  });
+  return <h1>{sec}</h1>;
+}
+end
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [sec, setSec] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => setSec((s) => s + 1), 1000);
+    return () => clearInterval(id);
+  }, []);
+  return <h1>{sec}</h1>;
+}
+end
+test:
+await tick(5000);
+eq(text("h1"), "5");
+eq(timersLeft(), 1);
+end
+@ Ի՞նչ հերթականությամբ [kind:Գուշակիր արդյունքը]
+Կոճակին սեղմում ենք 1 անգամ։ Գրիր console-ի բոլոր տողերը հերթով։
+code:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [n, setN] = useState(0);
+  console.log("render", n);
+  useEffect(() => {
+    console.log("effect", n);
+    return () => console.log("cleanup", n);
+  }, [n]);
+  return <button onClick={() => setN(n + 1)}>+</button>;
+}
+end
+test:
+await click("button");
+eq(logs.join(","), "render 0,effect 0,render 1,cleanup 0,effect 1");
+end
+@ Whack-a-mole [kind:Մինի խաղ]
+6 անցք (`map`)։ Ամեն վայրկյան 🐹-ը հայտնվում է պատահական անցքում։ Սեղմիր նրան՝ +1։ 20 վայրկյան հետո խաղը վերջանում է և ցույց է տալիս արդյունքը։
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [mole, setMole] = useState(0);
+  const [score, setScore] = useState(0);
+  const [left, setLeft] = useState(20);
+  useEffect(() => {
+    if (left === 0) return;
+    const t = setTimeout(() => setLeft(left - 1), 1000);
+    const m = setTimeout(() => setMole(Math.floor(Math.random() * 6)), 800);
+    return () => {
+      clearTimeout(t);
+      clearTimeout(m);
+    };
+  }, [left]);
+  if (left === 0) return <h1>🏁 Խաղը վերջացավ։ Հաշիվ՝ {score}</h1>;
+  return (
+    <div>
+      <h2>⏳ {left} · 🏆 {score}</h2>
+      <div style={{ display: "flex", flexWrap: "wrap", width: "300px" }}>
+        {[0, 1, 2, 3, 4, 5].map((i) => (
+          <button key={i} className="hole" onClick={() => i === mole && setScore(score + 1)} style={{ width: "90px", height: "90px", margin: "5px", fontSize: "40px", borderRadius: "50%", background: "#8d6e63" }}>
+            {i === mole ? "🐹" : ""}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+end
+test:
+const hit = $$(".hole").find((b) => b.textContent === "🐹");
+await click(hit);
+eq(text("h2"), "⏳ 20 · 🏆 1");
+await tick(20000);
+eq(text("h1"), "🏁 Խաղը վերջացավ։ Հաշիվ՝ 1");
+eq(timersLeft(), 0);
+end
+@ Pomodoro [kind:Արագության մրցույթ] [min:12]
+Ո՞վ ամենաարագը կստեղծի Պոմոդորո ժամաչափ՝ 25:00 հետհաշվարկ «Սկսել/Կանգնեցնել» կոճակով։ 0-ին հասնելիս՝ alert «Հանգստի ժամանակն է ☕»։
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [left, setLeft] = useState(25 * 60);
+  const [running, setRunning] = useState(false);
+  useEffect(() => {
+    if (!running) return;
+    if (left === 0) {
+      alert("Հանգստի ժամանակն է ☕");
+      setRunning(false);
+      return;
+    }
+    const id = setTimeout(() => setLeft(left - 1), 1000);
+    return () => clearTimeout(id);
+  }, [running, left]);
+  const mm = String(Math.floor(left / 60)).padStart(2, "0");
+  const ss = String(left % 60).padStart(2, "0");
+  return (
+    <div style={{ textAlign: "center", width: "260px", padding: "20px", background: "tomato", color: "white", borderRadius: "20px" }}>
+      <h1 style={{ fontSize: "56px", margin: "10px" }}>{mm}:{ss}</h1>
+      <button onClick={() => setRunning(!running)}>{running ? "Կանգնեցնել" : "Սկսել"}</button>
+    </div>
+  );
+}
+end
+test:
+eq(text("h1"), "25:00");
+await click("button");
+await tick(61000);
+eq(text("h1"), "23:59");
+end
+@ Իմ կենդանի էջը [kind:Ազատ թեմա]
+Ստեղծիր «կենդանի» էջ՝ ժամացույց, որը փոխում է ֆոնը ըստ ժամի (առավոտ/ցերեկ/գիշեր), վերնագրում ցույց է տալիս վայրկյանները և մկնիկի հետևից շարժվող էմոջի։

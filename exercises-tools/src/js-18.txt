@@ -1,0 +1,978 @@
+# easy
+@ Առաջին կոճակը
+Ստեղծիր կոճակ։ Սեղմելիս `alert`-ով գրիր «Սեղմեցիր»։ Օգտագործիր `onclick`։
+html:
+<button>Սեղմիր</button>
+end
+sol:
+document.querySelector("button").onclick = function () {
+  alert("Սեղմեցիր");
+};
+end
+test:
+eq(alerts.length, 0);
+click("button");
+eq(alerts[0], "Սեղմեցիր");
+end
+@ Փոխիր տեքստը
+Կոճակը սեղմելիս `p`-ի տեքստը դառնում է «Բարև»։
+html:
+<p>...</p>
+<button>Բարևիր</button>
+end
+sol:
+document.querySelector("button").onclick = function () {
+  document.querySelector("p").innerHTML = "Բարև";
+};
+end
+test:
+eq($("p").innerHTML, "...");
+click("button");
+eq($("p").innerHTML, "Բարև");
+end
+@ Ֆոնը կոճակով
+Կոճակը սեղմելիս էջի ֆոնը դառնում է դեղին։
+html:
+<button>Դեղին</button>
+end
+sol:
+document.querySelector("button").onclick = function () {
+  document.querySelector("body").style.backgroundColor = "yellow";
+};
+end
+test:
+click("button");
+eq(document.body.style.backgroundColor, "yellow");
+end
+@ HTML-ի onclick
+Կոճակին տուր `onclick="hello()"` ատրիբուտ։ JS-ում գրիր `hello` ֆունկցիա, որը տպում է «Բարև» կոնսոլում։
+html:
+<button onclick="hello()">Բարև</button>
+end
+sol:
+function hello() {
+  console.log("Բարև");
+}
+end
+test:
+click("button");
+eq(logs[0], "Բարև");
+end
+@ Հաշվիչ
+`h1`-ում 0 է։ Ամեն սեղմելիս ավելանում է 1։
+html:
+<h1>0</h1>
+<button>+1</button>
+end
+sol:
+let count = 0;
+document.querySelector("button").onclick = function () {
+  count++;
+  document.querySelector("h1").innerHTML = count;
+};
+end
+test:
+click("button");
+click("button");
+click("button");
+eq($("h1").innerHTML, "3");
+end
+@ Գումարած և հանած
+Հաշվիչ 2 կոճակով՝ «+» և «−»։
+html:
+<h1 id="n">0</h1>
+<button id="plus">+</button>
+<button id="minus">−</button>
+end
+sol:
+let n = 0;
+let h = document.querySelector("#n");
+document.querySelector("#plus").onclick = function () {
+  n++;
+  h.innerHTML = n;
+};
+document.querySelector("#minus").onclick = function () {
+  n--;
+  h.innerHTML = n;
+};
+end
+test:
+click("#plus");
+click("#plus");
+click("#minus");
+eq($("#n").innerHTML, "1");
+end
+@ Զրոյացրու
+Ավելացրու նախորդ հաշվիչին «Զրո» կոճակ, որը վերադարձնում է 0։
+html:
+<h1 id="n">0</h1>
+<button id="plus">+</button>
+<button id="reset">Զրո</button>
+end
+sol:
+let n = 0;
+let h = document.querySelector("#n");
+document.querySelector("#plus").onclick = function () {
+  n++;
+  h.innerHTML = n;
+};
+document.querySelector("#reset").onclick = function () {
+  n = 0;
+  h.innerHTML = n;
+};
+end
+test:
+click("#plus");
+click("#plus");
+click("#reset");
+eq($("#n").innerHTML, "0");
+click("#plus");
+eq($("#n").innerHTML, "1");
+end
+@ Մեծացրու տեքստը
+Ամեն սեղմելիս `p`-ի տառաչափը մեծանում է 4px-ով՝ սկսած 16-ից։
+html:
+<p>Ես մեծանում եմ</p>
+<button>Մեծացրու</button>
+end
+sol:
+let size = 16;
+document.querySelector("button").onclick = function () {
+  size += 4;
+  document.querySelector("p").style.fontSize = size + "px";
+};
+end
+test:
+click("button");
+click("button");
+eq($("p").style.fontSize, "24px");
+end
+@ 3 գույնի կոճակ
+3 կոճակ՝ կարմիր, կանաչ, կապույտ։ Ամեն մեկը էջի ֆոնը դարձնում է իր գույնը։
+html:
+<button id="r">Կարմիր</button>
+<button id="g">Կանաչ</button>
+<button id="b">Կապույտ</button>
+end
+sol:
+let body = document.querySelector("body");
+document.querySelector("#r").onclick = function () {
+  body.style.backgroundColor = "red";
+};
+document.querySelector("#g").onclick = function () {
+  body.style.backgroundColor = "green";
+};
+document.querySelector("#b").onclick = function () {
+  body.style.backgroundColor = "blue";
+};
+end
+test:
+click("#g");
+eq(document.body.style.backgroundColor, "green");
+click("#b");
+eq(document.body.style.backgroundColor, "blue");
+end
+@ Ցույց տուր և թաքցրու
+2 կոճակ՝ «Թաքցնել» և «Ցույց տալ»։ Դրանք թաքցնում և ցույց են տալիս նկարը։
+html:
+<img src="cat.svg" alt="Կատու" width="120">
+<button id="hide">Թաքցնել</button>
+<button id="show">Ցույց տալ</button>
+end
+sol:
+let img = document.querySelector("img");
+document.querySelector("#hide").onclick = function () {
+  img.style.display = "none";
+};
+document.querySelector("#show").onclick = function () {
+  img.style.display = "inline";
+};
+end
+test:
+click("#hide");
+eq($("img").style.display, "none");
+click("#show");
+eq($("img").style.display, "inline");
+end
+@ Բարև ինփութից
+Ինփութ և կոճակ։ Սեղմելիս `h2`-ում գրիր `Բարև, ` և ինփութի արժեքը։
+html:
+<input placeholder="Անուն">
+<button>Բարևել</button>
+<h2></h2>
+end
+sol:
+document.querySelector("button").onclick = function () {
+  let n = document.querySelector("input").value;
+  document.querySelector("h2").innerHTML = `Բարև, ${n}`;
+};
+end
+test:
+type("input", "Լևոն");
+click("button");
+eq($("h2").innerHTML, "Բարև, Լևոն");
+end
+@ Մաքրիր ինփութը
+Ինփութ և «Մաքրել» կոճակ։ Սեղմելիս ինփութը դատարկվում է։
+html:
+<input value="Ինչ որ բան">
+<button>Մաքրել</button>
+end
+sol:
+document.querySelector("button").onclick = function () {
+  document.querySelector("input").value = "";
+};
+end
+test:
+click("button");
+eq($("input").value, "");
+end
+@ Զառ կոճակով
+Կոճակը սեղմելիս `h1`-ում հայտնվում է պատահական թիվ 1-ից 6։
+html:
+<h1>?</h1>
+<button>Գցել</button>
+end
+sol:
+document.querySelector("button").onclick = function () {
+  document.querySelector("h1").innerHTML = Math.floor(Math.random() * 6) + 1;
+};
+end
+test:
+for (let i = 0; i < 20; i++) {
+  click("button");
+  let n = Number($("h1").innerHTML);
+  ok(n >= 1 && n <= 6, "սխալ թիվ " + n);
+}
+end
+@ Պատահական գույն
+Կոճակը սեղմելիս էջի ֆոնը դառնում է պատահական գույն `colors` զանգվածից։
+html:
+<button>Նոր գույն</button>
+end
+sol:
+let colors = ["pink", "lightblue", "lightgreen", "khaki", "orange"];
+document.querySelector("button").onclick = function () {
+  document.querySelector("body").style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+};
+end
+test:
+click("button");
+ok(["pink", "lightblue", "lightgreen", "khaki", "orange"].includes(document.body.style.backgroundColor), "գույնը զանգվածից չէ");
+end
+@ Գումարման հաշվիչ
+2 ինփութ և կոճակ։ Սեղմելիս գրիր գումարը `#result`-ում։
+html:
+<input id="a">
+<input id="b">
+<button>=</button>
+<p id="result"></p>
+end
+sol:
+document.querySelector("button").onclick = function () {
+  let a = Number(document.querySelector("#a").value);
+  let b = Number(document.querySelector("#b").value);
+  document.querySelector("#result").innerHTML = a + b;
+};
+end
+test:
+type("#a", "4");
+type("#b", "6");
+click("button");
+eq($("#result").innerHTML, "10");
+end
+@ Ավելացրու class
+CSS-ում ստեղծիր `.big { font-size: 40px; color: red; }`։ Կոճակը սեղմելիս `p`-ին ավելացրու այդ class-ը `classList.add`-ով։
+html:
+<style>.big { font-size: 40px; color: red; }</style>
+<p>Տեքստ</p>
+<button>Մեծ դարձրու</button>
+end
+sol:
+document.querySelector("button").onclick = function () {
+  document.querySelector("p").classList.add("big");
+};
+end
+test:
+ok(!$("p").classList.contains("big"), "class-ը սկզբից կա");
+click("button");
+ok($("p").classList.contains("big"), "class չավելացավ");
+end
+@ Հեռացրու class
+`p`-ն սկզբից ունի `class="highlight"` (դեղին ֆոն)։ Կոճակը սեղմելիս հեռացրու այն `classList.remove`-ով։
+html:
+<style>.highlight { background-color: yellow; }</style>
+<p class="highlight">Կարևոր</p>
+<button>Հանել</button>
+end
+sol:
+document.querySelector("button").onclick = function () {
+  document.querySelector("p").classList.remove("highlight");
+};
+end
+test:
+click("button");
+ok(!$("p").classList.contains("highlight"), "class չհեռացավ");
+end
+@ Մութ ռեժիմ
+CSS-ում `.dark { background-color: black; color: white; }`։ Կոճակը `body`-ի վրա միացնում և անջատում է `.dark`-ը՝ `toggle`-ով։
+html:
+<style>.dark { background-color: black; color: white; }</style>
+<h1>Իմ էջը</h1>
+<button>Մութ / Լույս</button>
+end
+sol:
+document.querySelector("button").onclick = function () {
+  document.querySelector("body").classList.toggle("dark");
+};
+end
+test:
+click("button");
+ok(document.body.classList.contains("dark"), "չմթնեց");
+click("button");
+ok(!document.body.classList.contains("dark"), "չլուսավորվեց");
+end
+@ Գաղտնի հաղորդագրություն
+`p`-ն ունի `.hidden { display: none; }`։ Կոճակը `toggle`-ով ցույց է տալիս և թաքցնում։
+html:
+<style>.hidden { display: none; }</style>
+<button>Գաղտնիք</button>
+<p class="hidden">Ես սիրում եմ կոդ գրել</p>
+end
+sol:
+document.querySelector("button").onclick = function () {
+  document.querySelector("p").classList.toggle("hidden");
+};
+end
+test:
+click("button");
+ok(!$("p").classList.contains("hidden"), "չերևաց");
+click("button");
+ok($("p").classList.contains("hidden"), "չթաքնվեց");
+end
+@ Հավանել
+❤️ կոճակ։ Սեղմելիս թիվը ավելանում է, և կոճակը ստանում է `.liked` class-ը։
+html:
+<style>.liked { background-color: pink; }</style>
+<button>❤️ <span>0</span></button>
+end
+sol:
+let likes = 0;
+let b = document.querySelector("button");
+b.onclick = function () {
+  likes++;
+  b.innerHTML = `❤️ ${likes}`;
+  b.classList.add("liked");
+};
+end
+test:
+click("button");
+click("button");
+eq($("button").innerHTML, "❤️ 2");
+ok($("button").classList.contains("liked"), "liked չկա");
+end
+@ Լույսի լամպ
+Կոճակը միացնում և անջատում է լամպը։ Լամպը `div` է, `.on` class-ը այն դարձնում է դեղին։ Կոճակի տեքստը փոխվում է «Միացնել»/«Անջատել»։
+html:
+<style>.lamp { width: 100px; height: 100px; border-radius: 50px; background-color: gray; } .on { background-color: yellow; }</style>
+<div class="lamp"></div>
+<button>Միացնել</button>
+end
+sol:
+let lamp = document.querySelector(".lamp");
+let b = document.querySelector("button");
+b.onclick = function () {
+  lamp.classList.toggle("on");
+  if (lamp.classList.contains("on")) {
+    b.innerHTML = "Անջատել";
+  } else {
+    b.innerHTML = "Միացնել";
+  }
+};
+end
+test:
+click("button");
+ok($(".lamp").classList.contains("on"), "չմիացավ");
+eq($("button").innerHTML, "Անջատել");
+click("button");
+eq($("button").innerHTML, "Միացնել");
+end
+@ Ակտիվ կոճակ
+2 կոճակ՝ «Ամսական», «Տարեկան»։ Սեղմվածը ստանում է `.active`, իսկ մյուսից այն հեռանում է։
+html:
+<style>.active { background-color: #3399ff; color: white; }</style>
+<button id="m" class="active">Ամսական</button>
+<button id="y">Տարեկան</button>
+end
+sol:
+let m = document.querySelector("#m");
+let y = document.querySelector("#y");
+m.onclick = function () {
+  m.classList.add("active");
+  y.classList.remove("active");
+};
+y.onclick = function () {
+  y.classList.add("active");
+  m.classList.remove("active");
+};
+end
+test:
+click("#y");
+ok($("#y").classList.contains("active") && !$("#m").classList.contains("active"), "Տարեկան չակտիվացավ");
+click("#m");
+ok($("#m").classList.contains("active") && !$("#y").classList.contains("active"), "Ամսական չակտիվացավ");
+end
+@ Աստղեր ավելացրու
+Ամեն սեղմելիս `p`-ին ավելանում է «⭐»։ 5-ից հետո կոճակը ոչինչ չի անում։
+html:
+<p></p>
+<button>Աստղ</button>
+end
+sol:
+let c = 0;
+document.querySelector("button").onclick = function () {
+  if (c < 5) {
+    c++;
+    document.querySelector("p").innerHTML += "⭐";
+  }
+};
+end
+test:
+for (let i = 0; i < 7; i++) {
+  click("button");
+}
+eq($("p").innerHTML, "⭐⭐⭐⭐⭐");
+end
+@ Ցուցակին ավելացրու
+Ինփութ և կոճակ։ Սեղմելիս ինփութի տեքստը ավելանում է `ul`-ին որպես `li`, իսկ ինփութը դատարկվում է։
+html:
+<input>
+<button>Ավելացնել</button>
+<ul></ul>
+end
+sol:
+document.querySelector("button").onclick = function () {
+  let i = document.querySelector("input");
+  document.querySelector("ul").innerHTML += `<li>${i.value}</li>`;
+  i.value = "";
+};
+end
+test:
+type("input", "հաց");
+click("button");
+type("input", "կաթ");
+click("button");
+eq($$("li").length, 2);
+eq($$("li")[1].innerHTML, "կաթ");
+eq($("input").value, "");
+end
+@ Զույգ, թե կենտ
+Ինփութ և կոճակ։ Սեղմելիս գրիր «Զույգ» կամ «Կենտ» և `p`-ի գույնը դարձրու կապույտ կամ նարնջագույն։
+html:
+<input>
+<button>Ստուգել</button>
+<p></p>
+end
+sol:
+document.querySelector("button").onclick = function () {
+  let n = Number(document.querySelector("input").value);
+  let p = document.querySelector("p");
+  if (n % 2 === 0) {
+    p.innerHTML = "Զույգ";
+    p.style.color = "blue";
+  } else {
+    p.innerHTML = "Կենտ";
+    p.style.color = "orange";
+  }
+};
+end
+test:
+type("input", "8");
+click("button");
+eq($("p").innerHTML, "Զույգ");
+type("input", "3");
+click("button");
+eq($("p").style.color, "orange");
+end
+@ Տարիքի ստուգիչ
+Ինփութ, կոճակ։ 18 և ավել՝ «Թույլատրված է» կանաչ class-ով (`.ok`), այլապես «Փակ է» կարմիր class-ով (`.no`)։ Մյուս class-ը հեռացրու։
+html:
+<style>.ok { color: green; } .no { color: red; }</style>
+<input>
+<button>Ստուգել</button>
+<p></p>
+end
+sol:
+document.querySelector("button").onclick = function () {
+  let a = Number(document.querySelector("input").value);
+  let p = document.querySelector("p");
+  if (a >= 18) {
+    p.innerHTML = "Թույլատրված է";
+    p.classList.add("ok");
+    p.classList.remove("no");
+  } else {
+    p.innerHTML = "Փակ է";
+    p.classList.add("no");
+    p.classList.remove("ok");
+  }
+};
+end
+test:
+type("input", "10");
+click("button");
+ok($("p").classList.contains("no"), "no չկա");
+type("input", "20");
+click("button");
+ok($("p").classList.contains("ok") && !$("p").classList.contains("no"), "class-երը սխալ են");
+end
+@ Մեքենան գնում է
+`div` մեքենա `position: relative`-ով։ Ամեն սեղմելիս գնում է 20px աջ՝ `style.left`-ով։
+html:
+<div id="car" style="position: relative; left: 0px; width: 60px; height: 30px; background-color: blue;"></div>
+<button>Առաջ</button>
+end
+sol:
+let x = 0;
+document.querySelector("button").onclick = function () {
+  x += 20;
+  document.querySelector("#car").style.left = x + "px";
+};
+end
+test:
+click("button");
+click("button");
+click("button");
+eq($("#car").style.left, "60px");
+end
+@ Մետաղադրամ
+Կոճակը նետում է մետաղադրամ։ Գրիր «Գիր» կամ «Պատկեր» և ավելացրու համապատասխան հաշվիչին։
+html:
+<h2 id="side">?</h2>
+<p>Գիր՝ <span id="a">0</span>, Պատկեր՝ <span id="b">0</span></p>
+<button>Նետել</button>
+end
+sol:
+let a = 0;
+let b = 0;
+document.querySelector("button").onclick = function () {
+  if (Math.floor(Math.random() * 2) === 0) {
+    a++;
+    document.querySelector("#side").innerHTML = "Գիր";
+  } else {
+    b++;
+    document.querySelector("#side").innerHTML = "Պատկեր";
+  }
+  document.querySelector("#a").innerHTML = a;
+  document.querySelector("#b").innerHTML = b;
+};
+end
+test:
+for (let i = 0; i < 10; i++) {
+  click("button");
+}
+eq(Number($("#a").innerHTML) + Number($("#b").innerHTML), 10);
+end
+# medium
+@ Հաշվիչ 4 գործողությամբ
+2 ինփութ և 4 կոճակ (+, −, ×, ÷)։ Ամեն կոճակը գրում է արդյունքը `#result`-ում։ Կրկնվող կոդի համար գրիր ֆունկցիա `getA()`, `getB()`։
+html:
+<input id="a">
+<input id="b">
+<button id="plus">+</button>
+<button id="minus">−</button>
+<button id="times">×</button>
+<button id="div">÷</button>
+<h2 id="result"></h2>
+end
+sol:
+function getA() {
+  return Number(document.querySelector("#a").value);
+}
+function getB() {
+  return Number(document.querySelector("#b").value);
+}
+function show(v) {
+  document.querySelector("#result").innerHTML = v;
+}
+document.querySelector("#plus").onclick = function () {
+  show(getA() + getB());
+};
+document.querySelector("#minus").onclick = function () {
+  show(getA() - getB());
+};
+document.querySelector("#times").onclick = function () {
+  show(getA() * getB());
+};
+document.querySelector("#div").onclick = function () {
+  show(getA() / getB());
+};
+end
+test:
+type("#a", "12");
+type("#b", "4");
+click("#times");
+eq($("#result").innerHTML, "48");
+click("#div");
+eq($("#result").innerHTML, "3");
+click("#minus");
+eq($("#result").innerHTML, "8");
+end
+@ Գուշակիր թիվը
+Ծրագիրը մտապահում է պատահական թիվ 1-ից 10։ Ինփութ և կոճակ։ Ասա «Մեծ է», «Փոքր է» կամ «Գտար»։ Հաշվիր փորձերը։
+html:
+<input>
+<button>Ստուգել</button>
+<p id="msg"></p>
+<p>Փորձեր՝ <span id="tries">0</span></p>
+end
+sol:
+let secret = Math.floor(Math.random() * 10) + 1;
+let tries = 0;
+document.querySelector("button").onclick = function () {
+  let g = Number(document.querySelector("input").value);
+  tries++;
+  document.querySelector("#tries").innerHTML = tries;
+  let m = document.querySelector("#msg");
+  if (g === secret) {
+    m.innerHTML = "Գտար";
+  } else if (g > secret) {
+    m.innerHTML = "Մեծ է";
+  } else {
+    m.innerHTML = "Փոքր է";
+  }
+};
+end
+test:
+for (let i = 1; i <= 10; i++) {
+  type("input", String(i));
+  click("button");
+  if ($("#msg").innerHTML === "Գտար") break;
+}
+eq($("#msg").innerHTML, "Գտար");
+ok(Number($("#tries").innerHTML) >= 1, "փորձերը չեն հաշվվում");
+end
+@ Քվիզ կոճակներով
+`h2`-ում հարց կա, ներքևում՝ 3 պատասխանի կոճակ։ Ճիշտը սեղմելիս կոճակը ստանում է `.right` (կանաչ), սխալը՝ `.wrong` (կարմիր)։
+html:
+<style>.right { background-color: lightgreen; } .wrong { background-color: salmon; }</style>
+<h2>Հայաստանի մայրաքաղաքը</h2>
+<button id="a1">Գյումրի</button>
+<button id="a2">Երևան</button>
+<button id="a3">Վանաձոր</button>
+end
+sol:
+document.querySelector("#a1").onclick = function () {
+  document.querySelector("#a1").classList.add("wrong");
+};
+document.querySelector("#a2").onclick = function () {
+  document.querySelector("#a2").classList.add("right");
+};
+document.querySelector("#a3").onclick = function () {
+  document.querySelector("#a3").classList.add("wrong");
+};
+end
+test:
+click("#a1");
+ok($("#a1").classList.contains("wrong"), "սխալը կարմիր չէ");
+click("#a2");
+ok($("#a2").classList.contains("right"), "ճիշտը կանաչ չէ");
+end
+@ Քար, թուղթ, մկրատ
+3 կոճակ։ Սեղմելիս համակարգիչը պատահական է ընտրում։ Ցույց տուր երկու ընտրությունը և արդյունքը։ Պահիր հաշիվը։
+html:
+<button id="rock">Քար</button>
+<button id="paper">Թուղթ</button>
+<button id="scissors">Մկրատ</button>
+<p id="moves"></p>
+<h2 id="result"></h2>
+<p>Ես՝ <span id="me">0</span> | Համակարգիչ՝ <span id="pc">0</span></p>
+end
+sol:
+let names = ["Քար", "Թուղթ", "Մկրատ"];
+let me = 0;
+let pc = 0;
+function play(u) {
+  let c = Math.floor(Math.random() * 3);
+  document.querySelector("#moves").innerHTML = `${names[u]} - ${names[c]}`;
+  let r = document.querySelector("#result");
+  if (u === c) {
+    r.innerHTML = "Ոչ-ոքի";
+  } else if ((u === 0 && c === 2) || (u === 1 && c === 0) || (u === 2 && c === 1)) {
+    r.innerHTML = "Հաղթեցիր";
+    me++;
+  } else {
+    r.innerHTML = "Պարտվեցիր";
+    pc++;
+  }
+  document.querySelector("#me").innerHTML = me;
+  document.querySelector("#pc").innerHTML = pc;
+}
+document.querySelector("#rock").onclick = function () {
+  play(0);
+};
+document.querySelector("#paper").onclick = function () {
+  play(1);
+};
+document.querySelector("#scissors").onclick = function () {
+  play(2);
+};
+end
+test:
+for (let i = 0; i < 12; i++) {
+  click(["#rock", "#paper", "#scissors"][i % 3]);
+  ok(["Ոչ-ոքի", "Հաղթեցիր", "Պարտվեցիր"].includes($("#result").innerHTML), "սխալ արդյունք");
+}
+ok(Number($("#me").innerHTML) + Number($("#pc").innerHTML) <= 12, "հաշիվը սխալ է");
+end
+@ Նկարների սլայդեր
+`images` զանգվածում 3 նկարի անուն։ «Հաջորդ» և «Նախորդ» կոճակները փոխում են `#slide` տեքստը։ Վերջից հետո վերադառնում է սկիզբ։
+html:
+<h2 id="slide">Կատու</h2>
+<button id="prev">Նախորդ</button>
+<button id="next">Հաջորդ</button>
+end
+sol:
+let images = ["Կատու", "Շուն", "Ձուկ"];
+let i = 0;
+function show() {
+  document.querySelector("#slide").innerHTML = images[i];
+}
+document.querySelector("#next").onclick = function () {
+  i++;
+  if (i === images.length) {
+    i = 0;
+  }
+  show();
+};
+document.querySelector("#prev").onclick = function () {
+  i--;
+  if (i < 0) {
+    i = images.length - 1;
+  }
+  show();
+};
+end
+test:
+click("#next");
+eq($("#slide").innerHTML, "Շուն");
+click("#next");
+click("#next");
+eq($("#slide").innerHTML, "Կատու");
+click("#prev");
+eq($("#slide").innerHTML, "Ձուկ");
+end
+@ Գնումների զամբյուղ
+3 ապրանք՝ ամեն մեկը «Ավելացնել» կոճակով (գնով)։ Ամեն սեղմելիս թարմացրու ապրանքների քանակը և ընդհանուր գումարը։
+html:
+<p>Հաց — 300 <button id="bread">Ավելացնել</button></p>
+<p>Կաթ — 500 <button id="milk">Ավելացնել</button></p>
+<p>Պանիր — 1200 <button id="cheese">Ավելացնել</button></p>
+<h3>Ապրանքներ՝ <span id="count">0</span>, գումար՝ <span id="total">0</span></h3>
+end
+sol:
+let count = 0;
+let total = 0;
+function add(price) {
+  count++;
+  total += price;
+  document.querySelector("#count").innerHTML = count;
+  document.querySelector("#total").innerHTML = total;
+}
+document.querySelector("#bread").onclick = function () {
+  add(300);
+};
+document.querySelector("#milk").onclick = function () {
+  add(500);
+};
+document.querySelector("#cheese").onclick = function () {
+  add(1200);
+};
+end
+test:
+click("#bread");
+click("#milk");
+click("#bread");
+eq($("#count").innerHTML, "3");
+eq($("#total").innerHTML, "1100");
+end
+@ Լուսացույց կոճակով
+Լուսացույցը 3 `div` է։ Կոճակը փոխում է ակտիվ լույսը հերթով՝ կարմիր → դեղին → կանաչ → կարմիր։ Ակտիվը ունի `.on` class։
+html:
+<style>.light { width: 60px; height: 60px; margin: 4px; border-radius: 30px; background-color: #444; } .on { background-color: yellow; }</style>
+<div class="light on" id="l0"></div>
+<div class="light" id="l1"></div>
+<div class="light" id="l2"></div>
+<button>Հաջորդ</button>
+end
+sol:
+let i = 0;
+document.querySelector("button").onclick = function () {
+  document.querySelector(`#l${i}`).classList.remove("on");
+  i++;
+  if (i === 3) {
+    i = 0;
+  }
+  document.querySelector(`#l${i}`).classList.add("on");
+};
+end
+test:
+click("button");
+ok($("#l1").classList.contains("on") && !$("#l0").classList.contains("on"), "չանցավ դեղինին");
+click("button");
+click("button");
+ok($("#l0").classList.contains("on"), "չվերադարձավ կարմիրին");
+end
+@ Անելիքների ցուցակ
+Ինփութ, «Ավելացնել» և «Ջնջել վերջինը» կոճակներ։ Պահիր անելիքները զանգվածում։ Ամեն փոփոխությունից հետո ցուցակը նորից գրիր `ul`-ում։ Դատարկ տեքստ մի ավելացրու։
+html:
+<input>
+<button id="add">Ավելացնել</button>
+<button id="del">Ջնջել վերջինը</button>
+<ul></ul>
+end
+sol:
+let todos = [];
+function render() {
+  let html = "";
+  todos.forEach(function (t) {
+    html += `<li>${t}</li>`;
+  });
+  document.querySelector("ul").innerHTML = html;
+}
+document.querySelector("#add").onclick = function () {
+  let i = document.querySelector("input");
+  if (i.value.length > 0) {
+    todos.push(i.value);
+    i.value = "";
+    render();
+  }
+};
+document.querySelector("#del").onclick = function () {
+  todos.pop();
+  render();
+};
+end
+test:
+type("input", "Դաս");
+click("#add");
+click("#add");
+type("input", "Խաղ");
+click("#add");
+eq($$("li").length, 2);
+click("#del");
+eq($$("li").length, 1);
+eq($$("li")[0].innerHTML, "Դաս");
+end
+# extra
+@ Քանի՞ է հաշվիչը [kind:Գուշակիր արդյունքը]
+Կոճակը սեղմում են 3 անգամ։ Առանց աշխատեցնելու ասա՝ ինչ կերևա `h1`-ում։ Հետո ստուգիր։
+code:
+let n = 1;
+document.querySelector("button").onclick = function () {
+  n *= 2;
+  if (n > 5) {
+    n = n - 3;
+  }
+  document.querySelector("h1").innerHTML = n;
+  console.log(n);
+};
+end
+html:
+<h1>1</h1>
+<button>Սեղմիր</button>
+end
+test:
+click("button");
+click("button");
+click("button");
+eq($("h1").innerHTML, "5");
+end
+@ Չաշխատող կոճակ [kind:Գտիր սխալը]
+Կոճակը պետք է մութ ռեժիմ միացնի։ Գտիր 4 սխալը։
+code:
+<style>.dark { background-color: black; }</style>
+<button id="btn">Մութ</button>
+<script>
+  document.querySelector("btn").onClick = function {
+    document.querySelector("body").classList.toogle(".dark");
+  };
+</script>
+end
+html:
+<style>.dark { background-color: black; }</style>
+<button id="btn">Մութ</button>
+end
+sol:
+document.querySelector("#btn").onclick = function () {
+  document.querySelector("body").classList.toggle("dark");
+};
+end
+test:
+click("#btn");
+ok(document.body.classList.contains("dark"), "չմթնեց");
+end
+@ Արագ սեղմիր [kind:Մինի խաղ]
+Կոճակը սեղմելիս միավորը ավելանում է, իսկ կոճակը տեղափոխվում է պատահական տեղ (`position: relative`, `left` և `top` 0-ից 300)։ Ով 10 միավոր կհավաքի ամենաարագը։
+html:
+<h2>Միավոր՝ <span id="score">0</span></h2>
+<button id="target" style="position: relative;">Բռնիր ինձ</button>
+end
+sol:
+let score = 0;
+let b = document.querySelector("#target");
+b.onclick = function () {
+  score++;
+  document.querySelector("#score").innerHTML = score;
+  b.style.left = Math.floor(Math.random() * 300) + "px";
+  b.style.top = Math.floor(Math.random() * 300) + "px";
+};
+end
+test:
+click("#target");
+click("#target");
+eq($("#score").innerHTML, "2");
+ok($("#target").style.left.endsWith("px"), "չտեղափոխվեց");
+end
+@ Արագ հաշվիչ [kind:Արագության մրցույթ] [min:5]
+Ո՞վ կգրի ամենաարագը։ Հաշվիչ «+», «−», «Զրո» կոճակներով։ Բացասականի դեպքում թիվը կարմիր է՝ `.negative` class-ով։
+html:
+<style>.negative { color: red; }</style>
+<h1 id="n">0</h1>
+<button id="plus">+</button>
+<button id="minus">−</button>
+<button id="reset">Զրո</button>
+end
+sol:
+let n = 0;
+function show() {
+  let h = document.querySelector("#n");
+  h.innerHTML = n;
+  if (n < 0) {
+    h.classList.add("negative");
+  } else {
+    h.classList.remove("negative");
+  }
+}
+document.querySelector("#plus").onclick = function () {
+  n++;
+  show();
+};
+document.querySelector("#minus").onclick = function () {
+  n--;
+  show();
+};
+document.querySelector("#reset").onclick = function () {
+  n = 0;
+  show();
+};
+end
+test:
+click("#minus");
+ok($("#n").classList.contains("negative"), "կարմիր չէ");
+click("#plus");
+click("#plus");
+eq($("#n").innerHTML, "1");
+ok(!$("#n").classList.contains("negative"), "դեռ կարմիր է");
+end
+@ Իմ կառավարման վահանակը [kind:Ազատ թեմա]
+Ստեղծիր էջ առնվազն 5 կոճակով, որոնք փոխում են էջը՝ գույներ, տեքստեր, թաքցնել/ցույց տալ, հաշվիչ։ Օգտագործիր `classList`։

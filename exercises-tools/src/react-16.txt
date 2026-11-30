@@ -1,0 +1,707 @@
+# easy
+@ Լռելյայն պարամետր
+`const power = (n, p = 2) => n ** p`։ Տպիր `power(5)` և `power(2, 10)`։
+> => 25 | 1024
+sol:
+const power = (n, p = 2) => n ** p;
+console.log(power(5));
+console.log(power(2, 10));
+end
+@ map օբյեկտներից
+`[{ city: "Երևան", t: 30 }, { city: "Գյումրի", t: 22 }]`։ `map`-ով ստացիր `["Երևան 30°", "Գյումրի 22°"]`։
+> => ["Երևան 30°", "Գյումրի 22°"]
+sol:
+const w = [{ city: "Երևան", t: 30 }, { city: "Գյումրի", t: 22 }];
+console.log(w.map((x) => `${x.city} ${x.t}°`));
+end
+@ Spread օբյեկտներ միացնել
+`const a = { name: "Մարի" }`, `const b = { age: 10, city: "Երևան" }`։ Միացրու մեկ օբյեկտում։
+> => {name: "Մարի", age: 10, city: "Երևան"}
+sol:
+const a = { name: "Մարի" };
+const b = { age: 10, city: "Երևան" };
+console.log({ ...a, ...b });
+end
+@ JSX պայման &&
+`const unread = 3`։ Ցույց տուր «📩 3 նոր նամակ» միայն եթե `unread > 0`։
+sol:
+export default function App() {
+  const unread = 3;
+  return <div>{unread > 0 && <p>📩 {unread} նոր նամակ</p>}</div>;
+}
+end
+test:
+eq(text("p"), "📩 3 նոր նամակ");
+end
+@ Inline style օբյեկտը փոփոխականում
+`const card = { padding: "20px", background: "lavender", borderRadius: "12px" }`։ Տուր այն `div`-ին `style={card}`։
+sol:
+export default function App() {
+  const card = { padding: "20px", background: "lavender", borderRadius: "12px", width: "200px" };
+  return <div style={card}>Ես քարտ եմ 🃏</div>;
+}
+end
+test:
+eq($("#root div").style.backgroundColor, "lavender");
+end
+@ Prompt և պայման
+Հարցրու գաղտնաբառը։ «react123»-ի դեպքում՝ «🔓 Բաց է», հակառակ դեպքում՝ «🔒 Փակ է»։
+> react123 => 🔓 Բաց է
+> 1111 => 🔒 Փակ է
+sol:
+export default function App() {
+  const pass = prompt("Գաղտնաբառ");
+  return <h1>{pass === "react123" ? "🔓 Բաց է" : "🔒 Փակ է"}</h1>;
+}
+end
+test:
+eq(text("h1"), "🔓 Բաց է");
+end
+@ Կոմպոնենտ ներսում կոմպոնենտ
+`Wheel` (⚙️) և `Bike`, որը 2 անիվ ունի մեջտեղում 🚲։
+sol:
+const Wheel = () => <span style={{ fontSize: "40px" }}>⚙️</span>;
+
+function Bike() {
+  return (
+    <div>
+      <Wheel />
+      <span style={{ fontSize: "40px" }}>🚲</span>
+      <Wheel />
+    </div>
+  );
+}
+
+export default function App() {
+  return <Bike />;
+}
+end
+test:
+eq($$("span").length, 3);
+end
+@ Props թիվ և բազմապատկում
+`Table({ n })` ցույց է տալիս n-ի բազմապատկման առաջին 5 տողը (`[1, 2, 3, 4, 5].map`)։
+sol:
+function Table({ n }) {
+  return (
+    <ul>
+      {[1, 2, 3, 4, 5].map((i) => (
+        <li key={i}>{n} × {i} = {n * i}</li>
+      ))}
+    </ul>
+  );
+}
+
+export default function App() {
+  return <Table n={7} />;
+}
+end
+test:
+eq($$("li")[4].textContent, "7 × 5 = 35");
+end
+@ Children և վերնագիր
+`Panel({ title, children })`։ Վերնագիրը թավ, children-ը տակը։ Ստեղծիր 2 պանել։
+sol:
+function Panel({ title, children }) {
+  return (
+    <section style={{ border: "1px solid #ccc", margin: "6px", padding: "8px" }}>
+      <b>{title}</b>
+      <div>{children}</div>
+    </section>
+  );
+}
+
+export default function App() {
+  return (
+    <div>
+      <Panel title="Լուրեր">Վաղը էքսկուրսիա է 🚌</Panel>
+      <Panel title="Եղանակ">☀️ 25°</Panel>
+    </div>
+  );
+}
+end
+test:
+eq($$("section b")[1].textContent, "Եղանակ");
+end
+@ Toggle թեմա
+Կոճակ, որ ֆոնը փոխում է 3 թեմայի միջև՝ սպիտակ → սև → կապույտ → սպիտակ։
+sol:
+import { useState } from "react";
+
+const themes = ["white", "black", "navy"];
+
+export default function App() {
+  const [i, setI] = useState(0);
+  return (
+    <div style={{ background: themes[i], padding: "40px" }}>
+      <button onClick={() => setI((i + 1) % themes.length)}>🎨 Թեմա</button>
+    </div>
+  );
+}
+end
+test:
+await click("button");
+await click("button");
+eq($("#root div").style.backgroundColor, "navy");
+end
+@ Ջնջիր ըստ id-ի
+Նամակների ցուցակ (id, տեքստ)։ Ամեն նամակի կողքին 🗑️, որ `filter`-ով ջնջում է։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [mails, setMails] = useState([
+    { id: 1, text: "Բարև" },
+    { id: 2, text: "Գովազդ 🙄" },
+    { id: 3, text: "Տնային" },
+  ]);
+  return (
+    <ul>
+      {mails.map((m) => (
+        <li key={m.id}>
+          {m.text} <button onClick={() => setMails(mails.filter((x) => x.id !== m.id))}>🗑️</button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+end
+test:
+await click($$("button")[1]);
+eq($$("li").length, 2);
+ok(!document.body.textContent.includes("Գովազդ"), "գովազդը չջնջվեց");
+end
+@ Hover նկար
+Նկար, որը մկնիկը վրան տանելիս փոխվում է `sun.svg` → `moon.svg`։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [over, setOver] = useState(false);
+  return <img src={over ? "@/moon.svg" : "@/sun.svg"} width="150" alt="" onMouseEnter={() => setOver(true)} onMouseLeave={() => setOver(false)} />;
+}
+end
+test:
+await hover("img");
+ok($("img").src.endsWith("moon.svg"), "նկարը չփոխվեց");
+end
+@ Ստեղն պատուհանում
+`useEffect`-ով լսիր `keydown`-ը։ «r» ստեղնը ֆոնը դարձնում է կարմիր, «b»-ն՝ կապույտ։
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [bg, setBg] = useState("white");
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === "r") setBg("red");
+      if (e.key === "b") setBg("blue");
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+  return <div style={{ background: bg, height: "150px" }}>Սեղմիր r կամ b</div>;
+}
+end
+test:
+await key("b");
+eq($("#root div").style.backgroundColor, "blue");
+end
+@ Հետհաշվարկ 5-ից
+5-ից 0 հետհաշվարկ, որից հետո «🎆»։
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [n, setN] = useState(5);
+  useEffect(() => {
+    if (n === 0) return;
+    const id = setTimeout(() => setN(n - 1), 1000);
+    return () => clearTimeout(id);
+  }, [n]);
+  return <h1 style={{ fontSize: "70px" }}>{n === 0 ? "🎆" : n}</h1>;
+}
+end
+test:
+await tick(5000);
+eq(text("h1"), "🎆");
+end
+@ Checkbox ցուցակ
+3 checkbox (HTML, CSS, JS)։ Տակը՝ «Գիտեմ՝ HTML, JS»։
+sol:
+import { useState } from "react";
+
+const langs = ["HTML", "CSS", "JS"];
+
+export default function App() {
+  const [known, setKnown] = useState([]);
+  const toggle = (l) => setKnown(known.includes(l) ? known.filter((x) => x !== l) : [...known, l]);
+  return (
+    <div>
+      {langs.map((l) => (
+        <label key={l} style={{ marginRight: "10px" }}>
+          <input type="checkbox" checked={known.includes(l)} onChange={() => toggle(l)} /> {l}
+        </label>
+      ))}
+      <p>Գիտեմ՝ {known.join(", ")}</p>
+    </div>
+  );
+}
+end
+test:
+await click($$("input")[0]);
+await click($$("input")[2]);
+eq(text("p"), "Գիտեմ՝ HTML, JS");
+end
+@ Ֆորմայի ստուգում
+Էլ. փոստի input։ Ուղարկելիս, եթե չկա «@»՝ կարմիր «Սխալ փոստ», հակառակ դեպքում՝ կանաչ «✅ Բաժանորդագրվեցիր»։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [email, setEmail] = useState("");
+  const [msg, setMsg] = useState(null);
+  const send = (e) => {
+    e.preventDefault();
+    setMsg(email.includes("@") ? { text: "✅ Բաժանորդագրվեցիր", color: "green" } : { text: "Սխալ փոստ", color: "red" });
+  };
+  return (
+    <form onSubmit={send}>
+      <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="email" />
+      <button>OK</button>
+      {msg && <p style={{ color: msg.color }}>{msg.text}</p>}
+    </form>
+  );
+}
+end
+test:
+await type("input", "abc");
+await submit("form");
+eq($("p").style.color, "red");
+await type("input", "a@b.am");
+await submit("form");
+eq(text("p"), "✅ Բաժանորդագրվեցիր");
+end
+@ NavLink ակտիվ
+2 էջ NavLink-ով։ Ակտիվը ընդգծված (`textDecoration: "underline"`), մյուսը՝ ոչ։
+sol:
+import { BrowserRouter, Routes, Route, NavLink } from "react-router-dom";
+
+const s = ({ isActive }) => ({ textDecoration: isActive ? "underline" : "none", marginRight: "10px" });
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <NavLink style={s} to="/">Տուն</NavLink>
+      <NavLink style={s} to="/shop">Խանութ</NavLink>
+      <Routes>
+        <Route path="/" element={<h1>🏠</h1>} />
+        <Route path="/shop" element={<h1>🛍️</h1>} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+end
+test:
+await click("a[href='/shop']");
+eq($("a[href='/shop']").style.textDecoration, "underline");
+eq($("a[href='/']").style.textDecoration, "none");
+end
+@ Fetch կոճակով կատակ
+«😂 Կատակ» կոճակ՝ `https://official-joke-api.appspot.com/random_joke`։ Ցույց տուր `setup` և `punchline`։
+api: https://official-joke-api.appspot.com/random_joke => {"setup":"Why do bees have sticky hair?","punchline":"They use honeycombs."}
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [joke, setJoke] = useState(null);
+  const load = () => {
+    fetch("https://official-joke-api.appspot.com/random_joke")
+      .then((r) => r.json())
+      .then(setJoke);
+  };
+  return (
+    <div>
+      <button onClick={load}>😂 Կատակ</button>
+      {joke && (
+        <div>
+          <p>{joke.setup}</p>
+          <b>{joke.punchline}</b>
+        </div>
+      )}
+    </div>
+  );
+}
+end
+test:
+await click("button");
+await flush();
+eq(text("b"), "They use honeycombs.");
+end
+@ useRef scroll
+Կոճակ «⬆ Վերև», որը `ref`-ով բարձրանում է էջի վերնագրին։
+sol:
+import { useRef } from "react";
+
+export default function App() {
+  const top = useRef(null);
+  return (
+    <div>
+      <h1 ref={top}>📜 Վերնագիր</h1>
+      <div style={{ height: "1600px" }}></div>
+      <button onClick={() => top.current.scrollIntoView()}>⬆ Վերև</button>
+    </div>
+  );
+}
+end
+test:
+scrollTo(0, 1500);
+await click("button");
+ok(scrollY < 100, "վերև չբարձրացավ");
+end
+# medium
+@ Աստղային գնահատում ֆիլմերի համար
+`Movie({ title })` կոմպոնենտ իր `rating` state-ով և 5 աստղ-կոճակով։ `App`-ում՝ 3 ֆիլմ, ամեն մեկը իր գնահատականով։
+sol:
+import { useState } from "react";
+
+function Movie({ title }) {
+  const [rating, setRating] = useState(0);
+  return (
+    <p className="movie">
+      {title}{" "}
+      {[1, 2, 3, 4, 5].map((n) => (
+        <button key={n} onClick={() => setRating(n)} style={{ border: "none", background: "none", fontSize: "20px" }}>
+          {n <= rating ? "★" : "☆"}
+        </button>
+      ))}
+    </p>
+  );
+}
+
+export default function App() {
+  return (
+    <div>
+      <Movie title="Շրեկ" />
+      <Movie title="Մոանա" />
+      <Movie title="Զոոպոլիս" />
+    </div>
+  );
+}
+end
+test:
+await click($$(".movie")[1].querySelectorAll("button")[3]);
+eq($$(".movie")[1].textContent.split("★").length - 1, 4);
+eq($$(".movie")[0].textContent.split("★").length - 1, 0);
+end
+@ Context + state զամբյուղ
+`CartContext`։ `Shop`-ում 3 ապրանք «+» կոճակով, `Cart`-ում ցուցակը և ընդհանուր գինը։ Ոչ մի props։
+sol:
+import { useState, createContext, useContext } from "react";
+
+const CartContext = createContext(null);
+const items = [
+  { id: 1, name: "🧸 Արջուկ", price: 3000 },
+  { id: 2, name: "🪀 Յո-յո", price: 800 },
+  { id: 3, name: "🎲 Զառ", price: 200 },
+];
+
+function Shop() {
+  const { add } = useContext(CartContext);
+  return (
+    <div>
+      {items.map((i) => (
+        <p key={i.id}>
+          {i.name} {i.price} <button onClick={() => add(i)}>+</button>
+        </p>
+      ))}
+    </div>
+  );
+}
+
+function Cart() {
+  const { cart } = useContext(CartContext);
+  return <h3>🛒 {cart.length} · {cart.reduce((s, i) => s + i.price, 0)} դրամ</h3>;
+}
+
+export default function App() {
+  const [cart, setCart] = useState([]);
+  return (
+    <CartContext.Provider value={{ cart, add: (i) => setCart([...cart, i]) }}>
+      <Shop />
+      <Cart />
+    </CartContext.Provider>
+  );
+}
+end
+test:
+await click($$("button")[0]);
+await click($$("button")[2]);
+eq(text("h3"), "🛒 2 · 3200 դրամ");
+end
+@ Լուսանկարների ալբոմ API-ից
+`https://jsonplaceholder.typicode.com/albums/1/photos`։ Ցույց տուր առաջին 6-ի վերնագրերը (`slice(0, 6)`) և «Ցույց տալ բոլորը» կոճակ։
+api: https://jsonplaceholder.typicode.com/albums/1/photos => [{"id":1,"title":"a"},{"id":2,"title":"b"},{"id":3,"title":"c"},{"id":4,"title":"d"},{"id":5,"title":"e"},{"id":6,"title":"f"},{"id":7,"title":"g"},{"id":8,"title":"h"}]
+sol:
+import { useState, useEffect } from "react";
+
+export default function App() {
+  const [photos, setPhotos] = useState([]);
+  const [all, setAll] = useState(false);
+  useEffect(() => {
+    fetch("https://jsonplaceholder.typicode.com/albums/1/photos")
+      .then((r) => r.json())
+      .then(setPhotos);
+  }, []);
+  const shown = all ? photos : photos.slice(0, 6);
+  return (
+    <div>
+      <ol>
+        {shown.map((p) => (
+          <li key={p.id}>{p.title}</li>
+        ))}
+      </ol>
+      {!all && <button onClick={() => setAll(true)}>Ցույց տալ բոլորը ({photos.length})</button>}
+    </div>
+  );
+}
+end
+test:
+await flush();
+eq($$("li").length, 6);
+await click("button");
+eq($$("li").length, 8);
+end
+@ Նշումների հավելված
+Նշումներ՝ վերնագիր + տեքստ ֆորմայով։ Ամեն նշում քարտ է՝ ❌ ջնջումով։ Վերևում որոնում, որը ֆիլտրում է վերնագրով։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [notes, setNotes] = useState([]);
+  const [form, setForm] = useState({ title: "", text: "" });
+  const [q, setQ] = useState("");
+  const add = (e) => {
+    e.preventDefault();
+    if (form.title === "") return;
+    setNotes([...notes, { id: notes.length + 1, ...form }]);
+    setForm({ title: "", text: "" });
+  };
+  return (
+    <div>
+      <input className="search" placeholder="🔍" value={q} onChange={(e) => setQ(e.target.value)} />
+      <form onSubmit={add}>
+        <input className="title" placeholder="Վերնագիր" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} />
+        <input className="text" placeholder="Տեքստ" value={form.text} onChange={(e) => setForm({ ...form, text: e.target.value })} />
+        <button>Պահել</button>
+      </form>
+      {notes
+        .filter((n) => n.title.includes(q))
+        .map((n) => (
+          <div key={n.id} className="note" style={{ background: "#fff9db", padding: "8px", margin: "6px 0" }}>
+            <b>{n.title}</b> {n.text} <button onClick={() => setNotes(notes.filter((x) => x.id !== n.id))}>❌</button>
+          </div>
+        ))}
+    </div>
+  );
+}
+end
+test:
+await type(".title", "Գնումներ");
+await type(".text", "հաց");
+await submit("form");
+await type(".title", "Դասեր");
+await submit("form");
+eq($$(".note").length, 2);
+await type(".search", "Դաս");
+eq($$(".note").length, 1);
+end
+# extra
+@ Երկու սխալ effect-ում և մեկը router-ում [kind:Գտիր սխալը]
+Էջը չի բացվում, ժամացույցը չի կանգնում։ Գտիր 3 սխալը։
+code:
+import { useState, useEffect } from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
+function Clock() {
+  const [t, setT] = useState(0);
+  useEffect(() => {
+    setInterval(() => setT((x) => x + 1), 1000);
+  }, []);
+  return <h1>{t}</h1>;
+}
+
+export default function App() {
+  return (
+    <Routes>
+      <Route path="/" element={Clock} />
+    </Routes>
+  );
+}
+end
+sol:
+import { useState, useEffect } from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
+function Clock() {
+  const [t, setT] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => setT((x) => x + 1), 1000);
+    return () => clearInterval(id);
+  }, []);
+  return <h1>{t}</h1>;
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Clock />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+end
+test:
+await tick(2000);
+eq(text("h1"), "2");
+end
+@ Props, state, թե context [kind:Գուշակիր արդյունքը]
+Կոճակին սեղմում ենք 2 անգամ։ Ի՞նչ կգրվի երեք `p`-երում։
+code:
+import { useState, createContext, useContext } from "react";
+
+const Ctx = createContext(0);
+
+function A({ n }) {
+  return <p>A: {n}</p>;
+}
+
+function B() {
+  const n = useContext(Ctx);
+  return <p>B: {n}</p>;
+}
+
+function C() {
+  const [n, setN] = useState(10);
+  return <p>C: {n}</p>;
+}
+
+export default function App() {
+  const [n, setN] = useState(1);
+  return (
+    <div>
+      <button onClick={() => setN(n + n)}>×2</button>
+      <A n={n} />
+      <B />
+      <Ctx.Provider value={n * 10}>
+        <C />
+      </Ctx.Provider>
+    </div>
+  );
+}
+end
+test:
+await click("button");
+await click("button");
+eq($$("p").map((p) => p.textContent).join("|"), "A: 4|B: 0|C: 10");
+end
+@ Տիկ-տակ-տո [kind:Մինի խաղ]
+3×3 ցանց (`map`)։ X և O հերթով։ Լցված վանդակին նորից սեղմել չի կարելի։ Վերևում՝ «Հերթը՝ X» և «Նորից» կոճակ։
+sol:
+import { useState } from "react";
+
+export default function App() {
+  const [cells, setCells] = useState(Array(9).fill(""));
+  const [turn, setTurn] = useState("X");
+  const play = (i) => {
+    if (cells[i] !== "") return;
+    setCells(cells.map((c, j) => (j === i ? turn : c)));
+    setTurn(turn === "X" ? "O" : "X");
+  };
+  return (
+    <div>
+      <h3>Հերթը՝ {turn}</h3>
+      <div style={{ display: "flex", flexWrap: "wrap", width: "186px" }}>
+        {cells.map((c, i) => (
+          <button key={i} className="cell" onClick={() => play(i)} style={{ width: "60px", height: "60px", fontSize: "28px", margin: "1px" }}>{c}</button>
+        ))}
+      </div>
+      <button onClick={() => { setCells(Array(9).fill("")); setTurn("X"); }}>Նորից</button>
+    </div>
+  );
+}
+end
+test:
+await click($$(".cell")[0]);
+await click($$(".cell")[0]);
+await click($$(".cell")[4]);
+eq($$(".cell")[0].textContent + $$(".cell")[4].textContent, "XO");
+eq(text("h3"), "Հերթը՝ X");
+end
+@ Վերջնական մրցույթ [kind:Արագության մրցույթ] [min:20]
+Ո՞վ ամենաարագը կստեղծի «Մինի Instagram»՝ 2 էջ (Լրահոս, Պրոֆիլ) router-ով, գրառումներ (նկար + ❤️ հաշվիչ), նոր գրառման ֆորմա և `ThemeContext` մութ ռեժիմով։
+sol:
+import { useState, createContext, useContext } from "react";
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+
+const ThemeContext = createContext("light");
+
+function Post({ post, onLike }) {
+  const theme = useContext(ThemeContext);
+  return (
+    <div className="post" style={{ background: theme === "dark" ? "#333" : "#fff", color: theme === "dark" ? "#fff" : "#000", padding: "8px", margin: "6px 0", border: "1px solid #ccc" }}>
+      <img src={post.img} width="120" alt="" />
+      <p>{post.text}</p>
+      <button onClick={onLike}>❤️ {post.likes}</button>
+    </div>
+  );
+}
+
+export default function App() {
+  const [dark, setDark] = useState(false);
+  const [posts, setPosts] = useState([{ id: 1, img: "@/mountain.svg", text: "Արագած 🏔️", likes: 0 }]);
+  const [text, setText] = useState("");
+  const like = (id) => setPosts(posts.map((p) => (p.id === id ? { ...p, likes: p.likes + 1 } : p)));
+  const add = (e) => {
+    e.preventDefault();
+    setPosts([{ id: posts.length + 1, img: "@/sea.svg", text, likes: 0 }, ...posts]);
+    setText("");
+  };
+  return (
+    <ThemeContext.Provider value={dark ? "dark" : "light"}>
+      <BrowserRouter>
+        <Link to="/">Լրահոս</Link> | <Link to="/me">Պրոֆիլ</Link> <button onClick={() => setDark(!dark)}>🌓</button>
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <div>
+                <form onSubmit={add}>
+                  <input value={text} onChange={(e) => setText(e.target.value)} />
+                  <button>Հրապարակել</button>
+                </form>
+                {posts.map((p) => (
+                  <Post key={p.id} post={p} onLike={() => like(p.id)} />
+                ))}
+              </div>
+            }
+          />
+          <Route path="/me" element={<h2>👤 Իմ էջը · {posts.length} գրառում</h2>} />
+        </Routes>
+      </BrowserRouter>
+    </ThemeContext.Provider>
+  );
+}
+end
+test:
+await type("input", "Սևան 🌊");
+await submit("form");
+eq($$(".post").length, 2);
+await click(".post button");
+eq(text(".post button"), "❤️ 1");
+await click("a[href='/me']");
+eq(text("h2"), "👤 Իմ էջը · 2 գրառում");
+end
+@ Իմ վերջնական նախագիծը [kind:Ազատ թեմա]
+Ստեղծիր քո սեփական React հավելվածը, որտեղ կա ամեն ինչ, ինչ սովորել ես՝ կոմպոնենտներ, props, state, ցուցակներ, event-ներ, useEffect, input-ներ, router, API և context։ Ներկայացրու այն դասարանին։

@@ -1,0 +1,757 @@
+# easy
+@ Greeting
+`Greeting` կոմպոնենտը ստանում է `name` prop և ցույց տալիս «Բարև, {name}!»։ `App`-ում՝ `<Greeting name="Աննա" />` և `<Greeting name="Դավիթ" />`։
+sol:
+function Greeting(props) {
+  return <h2>Բարև, {props.name}!</h2>;
+}
+
+export default function App() {
+  return (
+    <div>
+      <Greeting name="Աննա" />
+      <Greeting name="Դավիթ" />
+    </div>
+  );
+}
+end
+test:
+eq($$("h2").map((h) => h.textContent).join("|"), "Բարև, Աննա!|Բարև, Դավիթ!");
+end
+@ Destructuring props
+Նույնը գրիր `function Greeting({ name })` ձևով։ Օգտագործիր 3 անունով։
+sol:
+function Greeting({ name }) {
+  return <h2>Բարև, {name}!</h2>;
+}
+
+export default function App() {
+  return (
+    <div>
+      <Greeting name="Լիլիթ" />
+      <Greeting name="Արամ" />
+      <Greeting name="Մարի" />
+    </div>
+  );
+}
+end
+test:
+eq($$("h2").length, 3);
+end
+@ Ապրանք
+`Product` ստանում է `title` և `price`։ Ցույց տուր «Գնդակ — 3000 դրամ»։ Օգտագործիր 2 ապրանքով։
+sol:
+function Product({ title, price }) {
+  return <p>{title} — {price} դրամ</p>;
+}
+
+export default function App() {
+  return (
+    <div>
+      <Product title="Գնդակ" price={3000} />
+      <Product title="Գրիչ" price={200} />
+    </div>
+  );
+}
+end
+test:
+eq(text("p"), "Գնդակ — 3000 դրամ");
+end
+@ Ավատար
+`Avatar` ստանում է `src` և ցույց է տալիս կլոր նկար։ Օգտագործիր `avatar-a.svg` և `avatar-b.svg`-ով։
+sol:
+function Avatar({ src }) {
+  return <img src={src} width="90" height="90" alt="" style={{ borderRadius: "50%", margin: "6px" }} />;
+}
+
+export default function App() {
+  return (
+    <div>
+      <Avatar src="@/avatar-a.svg" />
+      <Avatar src="@/avatar-b.svg" />
+    </div>
+  );
+}
+end
+test:
+eq($$("img").length, 2);
+ok($$("img")[1].src.endsWith("avatar-b.svg"), "երկրորդ նկարը սխալ է");
+end
+@ Գունավոր տուփ
+`ColorBox` ստանում է `color` և ցույց է տալիս 80×80 քառակուսի այդ գույնով։ Ստեղծիր կարմիր, կանաչ, կապույտ։
+sol:
+function ColorBox({ color }) {
+  return <div style={{ width: "80px", height: "80px", background: color, display: "inline-block", margin: "4px" }}></div>;
+}
+
+export default function App() {
+  return (
+    <div>
+      <ColorBox color="red" />
+      <ColorBox color="green" />
+      <ColorBox color="blue" />
+    </div>
+  );
+}
+end
+test:
+eq($$("#root div div")[1].style.backgroundColor, "green");
+end
+@ Կոճակի պիտակ
+`Button` ստանում է `label` և ցույց տալիս կոճակ այդ տեքստով։ Ստեղծիր «Մուտք», «Գրանցում», «Ելք»։
+sol:
+function Button({ label }) {
+  return <button style={{ margin: "4px", padding: "8px 16px" }}>{label}</button>;
+}
+
+export default function App() {
+  return (
+    <div>
+      <Button label="Մուտք" />
+      <Button label="Գրանցում" />
+      <Button label="Ելք" />
+    </div>
+  );
+}
+end
+test:
+eq($$("button").map((b) => b.textContent).join(","), "Մուտք,Գրանցում,Ելք");
+end
+@ Կենդանու ձայնը
+`Animal` ստանում է `type` և `sound`։ Ցույց տուր «Շունն ասում է Հաֆ»։ Ստեղծիր 3 կենդանի։
+sol:
+function Animal({ type, sound }) {
+  return <p>{type}ն ասում է {sound}</p>;
+}
+
+export default function App() {
+  return (
+    <div>
+      <Animal type="Շուն" sound="Հաֆ" />
+      <Animal type="Կատու" sound="Մյաու" />
+      <Animal type="Կով" sound="Մուու" />
+    </div>
+  );
+}
+end
+test:
+eq(text("p"), "Շունն ասում է Հաֆ");
+end
+@ Ֆիլմ
+`Movie` ստանում է `title`, `year`, `rating`։ Ցույց տուր քարտով։
+sol:
+function Movie({ title, year, rating }) {
+  return (
+    <div style={{ border: "1px solid #ccc", borderRadius: "10px", padding: "10px", width: "220px", margin: "6px" }}>
+      <h3>{title}</h3>
+      <p>{year} · ⭐ {rating}</p>
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <div>
+      <Movie title="Զոոպոլիս" year={2016} rating={8} />
+      <Movie title="Վալլի" year={2008} rating={9} />
+    </div>
+  );
+}
+end
+test:
+eq($$("h3").length, 2);
+end
+@ Թիվ որպես prop
+`Square` ստանում է `n` թիվ (`n={4}`) և ցույց տալիս «4² = 16»։
+sol:
+function Square({ n }) {
+  return <p>{n}² = {n * n}</p>;
+}
+
+export default function App() {
+  return (
+    <div>
+      <Square n={4} />
+      <Square n={9} />
+    </div>
+  );
+}
+end
+test:
+eq(text("p"), "4² = 16");
+end
+@ Լայնություն և բարձրություն
+`Box` ստանում է `width` և `height` (թվեր) և ցույց տալիս նարնջագույն ուղղանկյուն։
+sol:
+function Box({ width, height }) {
+  return <div style={{ width: width + "px", height: height + "px", background: "orange", marginBottom: "6px" }}></div>;
+}
+
+export default function App() {
+  return (
+    <div>
+      <Box width={200} height={40} />
+      <Box width={80} height={80} />
+    </div>
+  );
+}
+end
+test:
+eq($$("#root div div")[0].offsetWidth, 200);
+end
+@ Տառաչափ prop-ով
+`SizedText` ստանում է `size` և `text`։ Ցույց տուր նույն բառը 3 չափով (14, 24, 40)։
+sol:
+function SizedText({ size, text }) {
+  return <p style={{ fontSize: size + "px", margin: "4px" }}>{text}</p>;
+}
+
+export default function App() {
+  return (
+    <div>
+      <SizedText size={14} text="React" />
+      <SizedText size={24} text="React" />
+      <SizedText size={40} text="React" />
+    </div>
+  );
+}
+end
+test:
+eq($$("p")[2].style.fontSize, "40px");
+end
+@ Ամբողջական անուն
+`FullName` ստանում է `firstName` և `lastName` և ցույց տալիս դրանք միասին։
+sol:
+function FullName({ firstName, lastName }) {
+  return <h2>{firstName} {lastName}</h2>;
+}
+
+export default function App() {
+  return <FullName firstName="Լևոն" lastName="Արոնյան" />;
+}
+end
+test:
+eq(text("h2"), "Լևոն Արոնյան");
+end
+@ Զույգ թե կենտ prop
+`EvenOdd` ստանում է `number` և ցույց տալիս «8 — զույգ» կամ «7 — կենտ»։
+sol:
+function EvenOdd({ number }) {
+  return <p>{number} — {number % 2 === 0 ? "զույգ" : "կենտ"}</p>;
+}
+
+export default function App() {
+  return (
+    <div>
+      <EvenOdd number={8} />
+      <EvenOdd number={7} />
+    </div>
+  );
+}
+end
+test:
+eq($$("p")[1].textContent, "7 — կենտ");
+end
+@ Տարիքը տարեթվից
+`Age` ստանում է `birthYear` և ցույց տալիս տարիքը (`2026 - birthYear`)։
+sol:
+function Age({ birthYear }) {
+  return <p>Դու {2026 - birthYear} տարեկան ես</p>;
+}
+
+export default function App() {
+  return <Age birthYear={2015} />;
+}
+end
+test:
+eq(text("p"), "Դու 11 տարեկան ես");
+end
+@ Առցանց կարգավիճակ
+`Status` ստանում է `online` (true/false) և ցույց տալիս 🟢 «Առցանց» կամ 🔴 «Անցանց»։
+sol:
+function Status({ online }) {
+  return <p>{online ? "🟢 Առցանց" : "🔴 Անցանց"}</p>;
+}
+
+export default function App() {
+  return (
+    <div>
+      <Status online={true} />
+      <Status online={false} />
+    </div>
+  );
+}
+end
+test:
+eq($$("p")[1].textContent, "🔴 Անցանց");
+end
+@ Պահեստում կա՞
+`Stock` ստանում է `quantity`։ 0-ից մեծ՝ «Առկա է (5 հատ)», հակառակ դեպքում կարմիր «Վաճառված է»։
+sol:
+function Stock({ quantity }) {
+  return quantity > 0 ? <p>Առկա է ({quantity} հատ)</p> : <p style={{ color: "red" }}>Վաճառված է</p>;
+}
+
+export default function App() {
+  return (
+    <div>
+      <Stock quantity={5} />
+      <Stock quantity={0} />
+    </div>
+  );
+}
+end
+test:
+eq($$("p")[1].style.color, "red");
+end
+@ VIP աստղ
+`User` ստանում է `name` և `isVIP`։ VIP-ների անվան կողքին ⭐ երևա (`&&`)։
+sol:
+function User({ name, isVIP }) {
+  return <p>{name} {isVIP && "⭐"}</p>;
+}
+
+export default function App() {
+  return (
+    <div>
+      <User name="Արամ" isVIP={true} />
+      <User name="Լիլիթ" isVIP={false} />
+    </div>
+  );
+}
+end
+test:
+ok($$("p")[0].textContent.includes("⭐") && !$$("p")[1].textContent.includes("⭐"), "աստղը սխալ է");
+end
+@ Գնահատական աստղերով
+`Rating` ստանում է `stars` (1–5) և ցույց տալիս այդքան ⭐ (`"⭐".repeat(stars)`)։
+sol:
+function Rating({ stars }) {
+  return <p>{"⭐".repeat(stars)}</p>;
+}
+
+export default function App() {
+  return (
+    <div>
+      <Rating stars={5} />
+      <Rating stars={2} />
+    </div>
+  );
+}
+end
+test:
+eq($$("p")[1].textContent, "⭐⭐");
+end
+@ Օբյեկտ որպես prop
+`PersonCard` ստանում է `person={{ name: "Մարի", age: 12 }}` և ցույց տալիս անունն ու տարիքը։
+sol:
+function PersonCard({ person }) {
+  return (
+    <div>
+      <h3>{person.name}</h3>
+      <p>{person.age} տարեկան</p>
+    </div>
+  );
+}
+
+export default function App() {
+  return <PersonCard person={{ name: "Մարի", age: 12 }} />;
+}
+end
+test:
+eq(text("p"), "12 տարեկան");
+end
+@ Զանգված որպես prop
+`Hobbies` ստանում է 3 հոբբիի զանգված և ցույց տալիս `ul`-ում (`hobbies[0]`, `hobbies[1]`, `hobbies[2]`)։
+sol:
+function Hobbies({ hobbies }) {
+  return (
+    <ul>
+      <li>{hobbies[0]}</li>
+      <li>{hobbies[1]}</li>
+      <li>{hobbies[2]}</li>
+    </ul>
+  );
+}
+
+export default function App() {
+  return <Hobbies hobbies={["Շախմատ", "Լող", "Նկարչություն"]} />;
+}
+end
+test:
+eq($$("li")[2].textContent, "Նկարչություն");
+end
+@ Card children-ով
+`Card` կոմպոնենտը ցույց է տալիս իր `children`-ը շրջանակի մեջ։ Մեջը դիր `h3` և `p`։
+sol:
+function Card({ children }) {
+  return <div style={{ border: "2px solid #3399ff", borderRadius: "12px", padding: "12px", width: "260px" }}>{children}</div>;
+}
+
+export default function App() {
+  return (
+    <Card>
+      <h3>Գաղտնի նամակ</h3>
+      <p>Վաղը դաս չկա 🎉</p>
+    </Card>
+  );
+}
+end
+test:
+ok($("#root div h3") && $("#root div p"), "children չերևաց");
+end
+@ Highlight
+`Highlight` կոմպոնենտը իր `children`-ին տալիս է դեղին ֆոն։ Օգտագործիր նախադասության մեջ։
+sol:
+function Highlight({ children }) {
+  return <span style={{ background: "yellow", padding: "0 4px" }}>{children}</span>;
+}
+
+export default function App() {
+  return <p>React-ում ամեն ինչ <Highlight>կոմպոնենտ</Highlight> է։</p>;
+}
+end
+test:
+eq(text("span"), "կոմպոնենտ");
+end
+@ Լռելյայն արժեք
+`Hello` ստանում է `name`, իսկ եթե չի փոխանցվել՝ «հյուր» (`{ name = "հյուր" }`)։
+sol:
+function Hello({ name = "հյուր" }) {
+  return <p>Բարև, {name}</p>;
+}
+
+export default function App() {
+  return (
+    <div>
+      <Hello name="Անի" />
+      <Hello />
+    </div>
+  );
+}
+end
+test:
+eq($$("p")[1].textContent, "Բարև, հյուր");
+end
+@ Լրացրու props-ը [kind:Լրացրու բացերը]
+Լրացրու, որ էկրանին լինի «🍎 Խնձոր — 300 դրամ»։
+code:
+function Fruit({ ___, price, emoji }) {
+  return <p>{___} {name} — {___} դրամ</p>;
+}
+
+export default function App() {
+  return <Fruit name="Խնձոր" ___={300} emoji="🍎" />;
+}
+end
+sol:
+function Fruit({ name, price, emoji }) {
+  return <p>{emoji} {name} — {price} դրամ</p>;
+}
+
+export default function App() {
+  return <Fruit name="Խնձոր" price={300} emoji="🍎" />;
+}
+end
+test:
+eq(text("p"), "🍎 Խնձոր — 300 դրամ");
+end
+# medium
+@ Ջերմաստիճան
+`Temperature` ստանում է `value`։ Ցույց տուր «28°C», գույնը՝ 25-ից բարձր կարմիր, 10-ից ցածր կապույտ, այլապես՝ կանաչ։
+sol:
+function Temperature({ value }) {
+  let color = "green";
+  if (value > 25) color = "red";
+  else if (value < 10) color = "blue";
+  return <h2 style={{ color }}>{value}°C</h2>;
+}
+
+export default function App() {
+  return (
+    <div>
+      <Temperature value={28} />
+      <Temperature value={5} />
+      <Temperature value={18} />
+    </div>
+  );
+}
+end
+test:
+eq($$("h2").map((h) => h.style.color).join(","), "red,blue,green");
+end
+@ Տրամադրություն
+`Mood` ստանում է `mood` («ուրախ», «տխուր», «զայրացած», «քնկոտ») և ցույց տալիս համապատասխան մեծ էմոջի։
+sol:
+function Mood({ mood }) {
+  const emojis = { ուրախ: "😄", տխուր: "😢", զայրացած: "😡", քնկոտ: "😴" };
+  return (
+    <span style={{ fontSize: "50px" }} title={mood}>
+      {emojis[mood]}
+    </span>
+  );
+}
+
+export default function App() {
+  return (
+    <div>
+      <Mood mood="ուրախ" />
+      <Mood mood="քնկոտ" />
+    </div>
+  );
+}
+end
+test:
+eq($$("span").map((s) => s.textContent).join(""), "😄😴");
+end
+@ ProgressBar prop-ով
+`ProgressBar` ստանում է `percent` և `color`։ Ցույց տուր 3 տարբեր բար (30%, 70%, 100%)։
+sol:
+function ProgressBar({ percent, color }) {
+  return (
+    <div style={{ width: "300px", height: "22px", background: "#eee", borderRadius: "11px", margin: "8px 0", overflow: "hidden" }}>
+      <div style={{ width: percent + "%", height: "100%", background: color }}></div>
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <div>
+      <ProgressBar percent={30} color="tomato" />
+      <ProgressBar percent={70} color="orange" />
+      <ProgressBar percent={100} color="green" />
+    </div>
+  );
+}
+end
+test:
+eq($$("#root > div > div > div")[1].style.width, "70%");
+end
+@ Մոլորակներ
+`Planet` ստանում է `name`, `size` և `color` և նկարում է կլոր մոլորակ անվամբ տակը։ Ստեղծիր Երկիր, Մարս, Յուպիտեր տարբեր չափերով։
+sol:
+function Planet({ name, size, color }) {
+  return (
+    <div style={{ display: "inline-block", textAlign: "center", margin: "10px", verticalAlign: "bottom" }}>
+      <div style={{ width: size + "px", height: size + "px", borderRadius: "50%", background: color, margin: "0 auto" }}></div>
+      <p>{name}</p>
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <div style={{ background: "#0b1020", color: "white", padding: "16px" }}>
+      <Planet name="Երկիր" size={60} color="dodgerblue" />
+      <Planet name="Մարս" size={40} color="orangered" />
+      <Planet name="Յուպիտեր" size={120} color="burlywood" />
+    </div>
+  );
+}
+end
+test:
+eq($$("p").length, 3);
+end
+@ Badge կոմպոնենտ
+`Badge` ստանում է `text`, `background` և `big` (true/false)։ `big`-ի դեպքում տառերը 2 անգամ մեծ։ Ստեղծիր «Նոր», «-50%», «HIT»։
+sol:
+function Badge({ text, background, big }) {
+  return <span style={{ background, color: "white", padding: "4px 10px", borderRadius: "12px", margin: "4px", fontSize: big ? "28px" : "14px" }}>{text}</span>;
+}
+
+export default function App() {
+  return (
+    <div>
+      <Badge text="Նոր" background="green" big={false} />
+      <Badge text="-50%" background="red" big={true} />
+      <Badge text="HIT" background="purple" big={false} />
+    </div>
+  );
+}
+end
+test:
+eq($$("span")[1].style.fontSize, "28px");
+end
+@ Props-ը ներքև [kind:Բաժանիր կոմպոնենտների]
+`App`-ում կա `const user = { name: "Տիգրան", avatar: "/avatar-c.svg", city: "Գյումրի" }`։ Ստեղծիր `Profile` → `ProfileImage` + `ProfileInfo`, և `user`-ը փոխանցիր props-ով մինչև ամենաներքևի կոմպոնենտները։
+sol:
+function ProfileImage({ src }) {
+  return <img src={src} width="90" alt="" style={{ borderRadius: "50%" }} />;
+}
+
+function ProfileInfo({ name, city }) {
+  return (
+    <div>
+      <h3>{name}</h3>
+      <p>📍 {city}</p>
+    </div>
+  );
+}
+
+function Profile({ user }) {
+  return (
+    <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
+      <ProfileImage src={user.avatar} />
+      <ProfileInfo name={user.name} city={user.city} />
+    </div>
+  );
+}
+
+export default function App() {
+  const user = { name: "Տիգրան", avatar: "@/avatar-c.svg", city: "Գյումրի" };
+  return <Profile user={user} />;
+}
+end
+test:
+eq(text("h3"), "Տիգրան");
+eq(text("p"), "📍 Գյումրի");
+end
+@ Layout children-ով
+`Layout` կոմպոնենտ, որը ունի `title` prop և `children`։ Ցույց տուր վերնագիրը կապույտ գոտում, իսկ children-ը՝ տակը։ Օգտագործիր 2 տարբեր էջի համար։
+sol:
+function Layout({ title, children }) {
+  return (
+    <section style={{ border: "1px solid #ccc", borderRadius: "10px", overflow: "hidden", marginBottom: "12px", width: "320px" }}>
+      <h2 style={{ background: "#3399ff", color: "white", margin: 0, padding: "8px 12px" }}>{title}</h2>
+      <div style={{ padding: "12px" }}>{children}</div>
+    </section>
+  );
+}
+
+export default function App() {
+  return (
+    <div>
+      <Layout title="Լուրեր">
+        <p>Վաղը մրցույթ է 🏆</p>
+      </Layout>
+      <Layout title="Կապ">
+        <p>📞 010 000 000</p>
+      </Layout>
+    </div>
+  );
+}
+end
+test:
+eq($$("section").length, 2);
+eq($$("h2")[1].textContent, "Կապ");
+end
+# extra
+@ Ինչո՞ւ undefined [kind:Գտիր սխալը]
+Էկրանին գրված է «Բարև, » առանց անվան և գինը չի հաշվվում։ Գտիր 3 սխալը։
+code:
+function Hello(name) {
+  return <h2>Բարև, {name.name}</h2>;
+}
+
+function Price({ price }) {
+  return <p>Զեղչով՝ {price - 100}</p>;
+}
+
+export default function App() {
+  return (
+    <div>
+      <Hello nmae="Արա" />
+      <Price price="1000" />
+    </div>
+  );
+}
+end
+sol:
+function Hello({ name }) {
+  return <h2>Բարև, {name}</h2>;
+}
+
+function Price({ price }) {
+  return <p>Զեղչով՝ {price - 100}</p>;
+}
+
+export default function App() {
+  return (
+    <div>
+      <Hello name="Արա" />
+      <Price price={1000} />
+    </div>
+  );
+}
+end
+test:
+eq(text("h2"), "Բարև, Արա");
+eq(text("p"), "Զեղչով՝ 900");
+end
+@ Ի՞նչ կերևա [kind:Գուշակիր արդյունքը]
+Գրիր, թե ինչ կերևա 3 պարբերություններում։
+code:
+function Box({ a, b = 5, children }) {
+  return <p>{a + b} {children}</p>;
+}
+
+export default function App() {
+  return (
+    <div>
+      <Box a={1} />
+      <Box a={1} b={1}>🍎</Box>
+      <Box a="1">🍌</Box>
+    </div>
+  );
+}
+end
+test:
+eq($$("p").map((p) => p.textContent).join("|"), "6 |2 🍎|15 🍌");
+end
+@ Pokemon քարտեր [kind:Մինի խաղ]
+`PokeCard` ստանում է `name`, `hp`, `type` և `emoji`։ Ստեղծիր 3 քարտ։ `type`-ից կախված ֆոնի գույն (կրակ՝ նարնջագույն, ջուր՝ կապույտ, խոտ՝ կանաչ)։ Ամենաշատ `hp`-ով քարտի վրա 👑։
+sol:
+function PokeCard({ name, hp, type, emoji, king }) {
+  const colors = { կրակ: "#ffb066", ջուր: "#74c0fc", խոտ: "#8ce99a" };
+  return (
+    <div style={{ background: colors[type], width: "150px", padding: "12px", borderRadius: "14px", textAlign: "center", display: "inline-block", margin: "6px" }}>
+      <div style={{ fontSize: "50px" }}>{emoji}</div>
+      <h3>{name} {king && "👑"}</h3>
+      <p>❤️ {hp} · {type}</p>
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <div>
+      <PokeCard name="Կրակիկ" hp={60} type="կրակ" emoji="🦎" king={false} />
+      <PokeCard name="Կաթիլ" hp={90} type="ջուր" emoji="🐢" king={true} />
+      <PokeCard name="Տերևիկ" hp={70} type="խոտ" emoji="🌱" king={false} />
+    </div>
+  );
+}
+end
+test:
+ok($$("h3")[1].textContent.includes("👑"), "թագը սխալ տեղում է");
+end
+@ Props մրցույթ [kind:Արագության մրցույթ] [min:8]
+Ո՞վ ամենաարագը կստեղծի `Weather` կոմպոնենտ (`city`, `temp`, `icon`) և կցույց տա 4 քաղաքի եղանակ՝ Երևան, Գյումրի, Վանաձոր, Դիլիջան։
+sol:
+function Weather({ city, temp, icon }) {
+  return (
+    <div style={{ display: "inline-block", width: "120px", textAlign: "center", padding: "10px", margin: "4px", background: "#e7f5ff", borderRadius: "10px" }}>
+      <div style={{ fontSize: "36px" }}>{icon}</div>
+      <b>{city}</b>
+      <p>{temp}°</p>
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <div>
+      <Weather city="Երևան" temp={30} icon="☀️" />
+      <Weather city="Գյումրի" temp={22} icon="⛅" />
+      <Weather city="Վանաձոր" temp={18} icon="🌧️" />
+      <Weather city="Դիլիջան" temp={16} icon="🌲" />
+    </div>
+  );
+}
+end
+test:
+eq($$("b").length, 4);
+end
+@ Իմ թիմը [kind:Ազատ թեմա]
+Ստեղծիր `Player` կոմպոնենտ քո երազանքի ֆուտբոլային (կամ e-sport) թիմի համար։ Props՝ անուն, համար, դիրք, նկար, `isCaptain`։ Հավաքիր թիմը և ձևավորիր։
